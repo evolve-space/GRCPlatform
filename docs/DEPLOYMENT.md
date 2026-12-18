@@ -167,6 +167,20 @@ Copia el campo `token` de la respuesta (solo se muestra una vez) a
 docker compose -f docker-compose.prod.yml --env-file .env.prod up -d mcp
 ```
 
+### Recuperación de emergencia del MFA
+
+Si el único administrador pierde su dispositivo y sus códigos de recuperación,
+nadie puede hacer el step-up necesario para restablecer su MFA por la API. En
+ese caso, y solo con acceso al servidor:
+
+```bash
+docker compose -f docker-compose.prod.yml exec backend \
+  python -m app.cli reset-mfa --email admin@tu-dominio.example --reason "Motivo verificado por otra vía"
+```
+
+El comando limpia el MFA del usuario, revoca sus sesiones y deja un evento
+`mfa_reset_by_cli` en el registro de auditoría con el motivo y el operador.
+
 ## 10. Backups
 
 Ver [scripts/backup.sh](../scripts/backup.sh) y

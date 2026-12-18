@@ -340,6 +340,38 @@ def test_el_endpoint_antiguo_de_reset_sin_step_up_ya_no_existe(client: TestClien
     assert respuesta.status_code in (404, 405)
 
 
+# ============================================================ H3b: reset de emergencia (CLI)
+
+
+def test_el_reset_de_emergencia_limpia_el_mfa_revoca_sesiones_y_audita(
+    client: TestClient, db_session: Session, viewer_org_a: User, reloj: Reloj
+):
+    from app.cli import reset_mfa
+
+    secreto, _ = activar_mfa(client, viewer_org_a, reloj)
+    sesion = _sesion_con_mfa(client, viewer_org_a, secreto, reloj)
+
+    reset_mfa(db_session, viewer_org_a.email, "Pérdida de dispositivo verificada por teléfono.")
+
+    db_session.refresh(viewer_org_a)
+    assert viewer_org_a.mfa_enabled is False
+    assert client.get(f"{AUTH}/me", headers=_bearer(sesion)).status_code == 401
+    eventos = _auditoria(db_session, "mfa_reset_by_cli")
+    assert len(eventos) == 1 and eventos[0].user_id is None
+    assert eventos[0].details["reason"] == "Pérdida de dispositivo verificada por teléfono."
+
+
+def test_el_reset_de_emergencia_exige_usuario_existente_y_motivo(db_session: Session, viewer_org_a: User):
+    import pytest
+
+    from app.cli import reset_mfa
+
+    with pytest.raises(ValueError):
+        reset_mfa(db_session, "no-existe@example.com", "Motivo suficientemente largo.")
+    with pytest.raises(ValueError):
+        reset_mfa(db_session, viewer_org_a.email, "corto")
+
+
 # ============================================================ H4: códigos de recuperación
 
 
