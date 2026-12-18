@@ -29,6 +29,7 @@ import { VendorDetailPage } from "./pages/vendors/VendorDetailPage";
 import { VendorFormPage } from "./pages/vendors/VendorFormPage";
 import { VendorsListPage } from "./pages/vendors/VendorsListPage";
 import { AuditLogPage } from "./pages/audit/AuditLogPage";
+import { SecurityPage } from "./pages/account/SecurityPage";
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/" element={<PanelPage />} />
+          <Route path="/cuenta/seguridad" element={<SecurityPage />} />
 
           <Route path="/activos" element={<AssetsListPage />} />
           <Route path="/activos/nuevo" element={<AssetFormPage modo="crear" />} />

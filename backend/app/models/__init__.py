@@ -26,13 +26,15 @@ from app.models.integration_token import VALID_SCOPES, IntegrationToken
 from app.models.organization import Organization
 from app.models.remediation_action import ActionStatus, RemediationAction
 from app.models.risk import Risk, RiskStatus, RiskTreatment
-from app.models.user import User, UserRole
+from app.models.user import MfaChallenge, MfaRecoveryCode, User, UserRole
 from app.models.vendor import Vendor, VendorDueDiligenceStatus, VendorStatus
 
 __all__ = [
     "Organization",
     "User",
     "UserRole",
+    "MfaRecoveryCode",
+    "MfaChallenge",
     "Asset",
     "AssetType",
     "AssetCriticality",

@@ -50,5 +50,6 @@ class LimitadorDeVentanaFija:
 # Instancias de proceso, una por superficie protegida — mantenerlas
 # separadas evita que el abuso de una consuma el margen de la otra.
 limitador_login = LimitadorDeVentanaFija()
+limitador_mfa = LimitadorDeVentanaFija()
 limitador_api_key_por_ip = LimitadorDeVentanaFija()
 limitador_api_key_por_token = LimitadorDeVentanaFija()

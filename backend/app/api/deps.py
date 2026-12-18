@@ -54,7 +54,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         raise _credenciales_invalidas() from None
 
     user_id = payload.get("sub")
-    if user_id is None:
+    if user_id is None or payload.get("typ") is not None:
         raise _credenciales_invalidas()
 
     try:
@@ -64,6 +64,12 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
 
     if user is None or not user.is_active:
         raise _credenciales_invalidas()
+    if payload.get("tv", 0) != user.token_version:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="La sesión ya no es válida. Vuelve a iniciar sesión.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 
     return user
 

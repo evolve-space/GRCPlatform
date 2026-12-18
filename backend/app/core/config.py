@@ -31,6 +31,14 @@ class Settings(BaseSettings):
     EVIDENCE_STORAGE_PATH: str = "storage/evidence"
     MAX_EVIDENCE_FILE_SIZE_MB: int = 20
 
+    # MFA: bloqueo persistente por usuario, intentos por desafío y caducidades.
+    MFA_LOCKOUT_MAX_FAILURES: int = 5
+    MFA_LOCKOUT_MINUTES: int = 15
+    MFA_CHALLENGE_MAX_ATTEMPTS: int = 3
+    MFA_CHALLENGE_MINUTES: int = 5
+    # Coste de bcrypt para los códigos de recuperación (4 es el mínimo; los tests lo bajan).
+    RECOVERY_CODE_BCRYPT_ROUNDS: int = 10
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]

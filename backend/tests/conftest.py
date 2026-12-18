@@ -11,18 +11,27 @@ modelos son la fuente de verdad del esquema.
 import hashlib
 import shutil
 import tempfile
-from collections.abc import Generator
+import threading
+from collections.abc import Callable, Generator
+from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+import uuid as uuid_module
+
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import settings
 from app.core.database import Base, get_db
-from app.core.rate_limit import limitador_api_key_por_ip, limitador_api_key_por_token, limitador_login
+from app.core.rate_limit import (
+    limitador_api_key_por_ip,
+    limitador_api_key_por_token,
+    limitador_login,
+    limitador_mfa,
+)
 from app.core.security import create_access_token, hash_password
 from app.core.storage import storage_service
 from app.main import app
@@ -37,6 +46,8 @@ from app.models.risk import Risk, RiskStatus, RiskTreatment
 from app.models.user import User, UserRole
 from app.models.integration_token import IntegrationToken
 from app.models.vendor import Vendor, VendorDueDiligenceStatus, VendorStatus
+
+settings.RECOVERY_CODE_BCRYPT_ROUNDS = 4  # bcrypt barato: la suite genera cientos de juegos de códigos
 
 TEST_DB_NAME = "grcplatform_test"
 
@@ -100,6 +111,7 @@ def _limitadores_de_peticiones_reiniciados() -> None:
     (que comparte una única "IP" de origen) podrían empezar a fallar con
     429 según el orden de ejecución de la suite completa."""
     limitador_login.reiniciar()
+    limitador_mfa.reiniciar()
     limitador_api_key_por_ip.reiniciar()
     limitador_api_key_por_token.reiniciar()
 
@@ -505,8 +517,130 @@ def integration_token_org_b(db_session: Session, organizacion_b: Organization) -
 
 
 def token_para(usuario: User) -> str:
-    return create_access_token(subject=str(usuario.id))
+    return create_access_token(subject=str(usuario.id), token_version=getattr(usuario, "token_version", 0))
 
 
 def auth_headers(usuario: User) -> dict:
     return {"Authorization": f"Bearer {token_para(usuario)}"}
+
+
+# ---------------------------------------------------------------- MFA (compartido)
+
+PASSWORD_DE_PRUEBA = "Password123!"
+
+
+class Reloj:
+    """Reloj TOTP controlado: permite emitir varios códigos válidos y distintos
+    en una misma prueba sin esperar 30 segundos reales."""
+
+    def __init__(self) -> None:
+        self.paso = 1_000_000
+
+    def codigo(self, secreto: str, desfase: int = 0) -> str:
+        from app.core.mfa import codigo_totp
+
+        return codigo_totp(secreto, self.paso + desfase)
+
+    def avanzar(self, pasos: int = 1) -> None:
+        self.paso += pasos
+
+
+@pytest.fixture()
+def reloj(monkeypatch: pytest.MonkeyPatch) -> Reloj:
+    r = Reloj()
+    monkeypatch.setattr("app.core.mfa.paso_actual", lambda ahora=None: r.paso)
+    return r
+
+
+def activar_mfa(client: TestClient, usuario: User, reloj: Reloj) -> tuple[str, list[str]]:
+    """Activa el MFA de un usuario por la API y devuelve (secreto, códigos de recuperación)."""
+    headers = auth_headers(usuario)
+    setup = client.post("/api/v1/auth/mfa/setup", json={"password": PASSWORD_DE_PRUEBA}, headers=headers)
+    assert setup.status_code == 200, setup.text
+    secreto = setup.json()["secret"]
+    enable = client.post("/api/v1/auth/mfa/enable", json={"code": reloj.codigo(secreto)}, headers=headers)
+    assert enable.status_code == 200, enable.text
+    reloj.avanzar()
+    return secreto, enable.json()["recovery_codes"]
+
+
+@pytest.fixture()
+def cliente_bd_real() -> Generator[Callable[[], TestClient], None, None]:
+    """Fábrica de clientes cuya sesión de BD es NUEVA por petición y hace commit
+    de verdad (a diferencia de ``client``, que comparte una transacción que se
+    revierte). Necesario para probar concurrencia real entre peticiones."""
+
+    def _override() -> Generator[Session, None, None]:
+        sesion = TestingSessionLocal()
+        try:
+            yield sesion
+        finally:
+            sesion.close()
+
+    app.dependency_overrides[get_db] = _override
+    yield lambda: TestClient(app)
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture()
+def usuario_bd_real() -> Generator[Callable[[str], tuple[Organization, User]], None, None]:
+    """Crea organización y usuario con commit real y los elimina al terminar
+    (la baja de la organización arrastra en cascada todo lo demás)."""
+    creadas: list[uuid_module.UUID] = []
+
+    def _crear(email: str) -> tuple[Organization, User]:
+        with TestingSessionLocal() as sesion:
+            org = Organization(name=f"Organización concurrente {email}")
+            sesion.add(org)
+            sesion.flush()
+            usuario = User(
+                organization_id=org.id,
+                email=email,
+                hashed_password=hash_password(PASSWORD_DE_PRUEBA),
+                full_name="Usuario concurrente",
+                role=UserRole.ADMIN,
+            )
+            sesion.add(usuario)
+            sesion.commit()
+            sesion.refresh(org)
+            sesion.refresh(usuario)
+            creadas.append(org.id)
+            sesion.expunge_all()
+            return org, usuario
+
+    yield _crear
+
+    with TestingSessionLocal() as sesion:
+        for org_id in creadas:
+            org = sesion.get(Organization, org_id)
+            if org is not None:
+                sesion.delete(org)
+        sesion.commit()
+
+
+@contextmanager
+def forzar_solapamiento(tabla: str, partes: int = 2) -> Generator[None, None, None]:
+    """Hace que ``partes`` hilos esperen entre sí justo después de su primer
+    SELECT sobre ``tabla``. Garantiza que todos lean el estado ANTERIOR a la
+    escritura de cualquiera de ellos: reproduce de forma determinista una
+    condición de carrera de tipo lectura-comprobación-escritura."""
+    barrera = threading.Barrier(partes, timeout=10)
+    local = threading.local()
+    patron = f"FROM {tabla.upper()}"
+
+    def _despues(conn, cursor, statement, parameters, context, executemany):  # noqa: ANN001
+        if getattr(local, "hecho", False):
+            return
+        sentencia = statement.lstrip().upper()
+        if sentencia.startswith("SELECT") and patron in sentencia:
+            local.hecho = True
+            try:
+                barrera.wait()
+            except threading.BrokenBarrierError:
+                pass
+
+    event.listen(engine, "after_cursor_execute", _despues)
+    try:
+        yield
+    finally:
+        event.remove(engine, "after_cursor_execute", _despues)

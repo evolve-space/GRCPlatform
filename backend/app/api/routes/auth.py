@@ -1,12 +1,22 @@
+from datetime import timedelta
+
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.core.config import settings
 from app.core.database import get_db
+from app.core.mfa import crear_desafio
 from app.core.rate_limit import limitador_login
-from app.core.security import create_access_token, verify_password
+from app.core.security import (
+    MFA_CHALLENGE_TYP,
+    create_access_token,
+    create_typed_token,
+    verify_password,
+)
 from app.models.user import User
+from app.schemas.mfa import MfaChallenge
 from app.schemas.user import Token, UserRead
 
 router = APIRouter()
@@ -30,13 +40,18 @@ def _limitar_intentos_de_login(request: Request) -> None:
         )
 
 
-@router.post("/login", response_model=Token)
+@router.post("/login", response_model=Token | MfaChallenge)
 def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db),
     _limite: None = Depends(_limitar_intentos_de_login),
-) -> Token:
-    """Inicia sesión con email (como 'username') y contraseña, y devuelve un token JWT."""
+) -> Token | MfaChallenge:
+    """Inicia sesión con email (como 'username') y contraseña.
+
+    Sin MFA devuelve el token JWT de acceso. Con MFA activado devuelve un
+    desafío (`mfa_required` + `mfa_token`): el token de acceso solo se emite
+    tras verificar el segundo factor en `POST /auth/mfa/verify`.
+    """
     user = db.query(User).filter(User.email == form_data.username).first()
 
     if user is None or not verify_password(form_data.password, user.hashed_password):
@@ -51,7 +66,19 @@ def login(
             detail="El usuario está desactivado.",
         )
 
-    access_token = create_access_token(subject=str(user.id))
+    if user.mfa_enabled:
+        desafio = crear_desafio(db, user.id, "login", settings.MFA_CHALLENGE_MINUTES)
+        token = create_typed_token(
+            str(user.id),
+            MFA_CHALLENGE_TYP,
+            str(desafio.id),
+            timedelta(minutes=settings.MFA_CHALLENGE_MINUTES),
+            token_version=user.token_version,
+        )
+        db.commit()
+        return MfaChallenge(mfa_token=token)
+
+    access_token = create_access_token(subject=str(user.id), token_version=user.token_version)
     return Token(access_token=access_token)
 
 

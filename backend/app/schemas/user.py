@@ -22,6 +22,7 @@ class UserRead(BaseModel):
     full_name: str
     role: UserRole
     is_active: bool
+    mfa_enabled: bool = False
     created_at: datetime
 
 

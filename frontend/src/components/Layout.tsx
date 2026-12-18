@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../context/auth-context";
 import { ETIQUETAS_ROL } from "../lib/labels";
 import type { UserRole } from "../types";
@@ -66,6 +66,12 @@ export function Layout() {
                 <p className="font-medium text-slate-900">{usuario.full_name}</p>
                 <p className="text-slate-500">{ETIQUETAS_ROL[usuario.role]}</p>
               </div>
+              <Link
+                to="/cuenta/seguridad"
+                className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+              >
+                Seguridad
+              </Link>
               <button
                 onClick={cerrarSesion}
                 className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100"

@@ -13,6 +13,7 @@ from app.api.routes import (
     frameworks,
     integration_tokens,
     mappings,
+    mfa,
     organizations,
     remediation_actions,
     requirements,
@@ -43,6 +44,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router, prefix="/api/v1/auth", tags=["Autenticación"])
+app.include_router(mfa.router, prefix="/api/v1/auth/mfa", tags=["Autenticación"])
 app.include_router(users.router, prefix="/api/v1/users", tags=["Usuarios"])
 app.include_router(organizations.router, prefix="/api/v1/organizations", tags=["Organizaciones"])
 app.include_router(assets.router, prefix="/api/v1/assets", tags=["Activos"])
