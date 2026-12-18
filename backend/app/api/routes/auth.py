@@ -1,22 +1,24 @@
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
+from app.api.routes.mfa import auditar, exigir_segundo_factor, limitar_contrasena, limitar_por_ip
 from app.core.config import settings
 from app.core.database import get_db
-from app.core.mfa import crear_desafio
+from app.core.mfa import crear_desafio, revocar_sesiones
 from app.core.rate_limit import limitador_login
 from app.core.security import (
     MFA_CHALLENGE_TYP,
     create_access_token,
     create_typed_token,
+    hash_password,
     verify_password,
 )
 from app.models.user import User
-from app.schemas.mfa import MfaChallenge
+from app.schemas.mfa import ChangePasswordRequest, MfaChallenge
 from app.schemas.user import Token, UserRead
 
 router = APIRouter()
@@ -85,3 +87,42 @@ def login(
 @router.get("/me", response_model=UserRead)
 def read_current_user(current_user: User = Depends(get_current_user)) -> User:
     return current_user
+
+
+@router.post("/change-password", response_model=Token)
+def change_password(
+    payload: ChangePasswordRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> Token:
+    """Cambia la contraseña y revoca TODAS las sesiones del usuario (también la
+    actual: se devuelve un token nuevo). Si tiene MFA activado, exige además un
+    segundo factor válido."""
+    limitar_por_ip(request)
+    limitar_contrasena(current_user.id)
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="La contraseña actual es incorrecta.")
+    if payload.new_password == payload.current_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="La contraseña nueva debe ser distinta de la actual."
+        )
+    if current_user.mfa_enabled:
+        exigir_segundo_factor(
+            db,
+            request,
+            current_user,
+            code=payload.code,
+            recovery_code=payload.recovery_code,
+            contexto="change_password",
+            estado_fallo=status.HTTP_400_BAD_REQUEST,
+        )
+
+    current_user.hashed_password = hash_password(payload.new_password)
+    current_user.password_changed_at = datetime.now(timezone.utc)
+    db.flush()
+    revocar_sesiones(db, current_user)
+    auditar(db, request, current_user, "password_changed", {"sessions_revoked": True})
+    db.commit()
+    db.refresh(current_user)
+    return Token(access_token=create_access_token(subject=str(current_user.id), token_version=current_user.token_version))

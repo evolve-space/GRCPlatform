@@ -168,6 +168,64 @@ def test_un_token_sin_la_version_correcta_es_rechazado(client: TestClient, db_se
     assert client.get(f"{AUTH}/me", headers=_bearer(viejo)).status_code == 401
 
 
+# ============================================================ cambio de contraseña
+
+
+def test_cambiar_la_contrasena_revoca_las_sesiones_anteriores(client: TestClient, viewer_org_a: User):
+    token_antiguo = _login(client, viewer_org_a).json()["access_token"]
+    respuesta = client.post(
+        f"{AUTH}/change-password",
+        json={"current_password": PASSWORD_DE_PRUEBA, "new_password": "OtraClave456!"},
+        headers=_bearer(token_antiguo),
+    )
+    assert respuesta.status_code == 200
+    assert client.get(f"{AUTH}/me", headers=_bearer(token_antiguo)).status_code == 401
+    assert client.get(f"{AUTH}/me", headers=_bearer(respuesta.json()["access_token"])).status_code == 200
+    assert _login(client, viewer_org_a, "OtraClave456!").status_code == 200
+    assert _login(client, viewer_org_a).status_code == 401
+
+
+def test_cambiar_la_contrasena_exige_la_actual_y_una_nueva_distinta(client: TestClient, viewer_org_a: User):
+    headers = auth_headers(viewer_org_a)
+    mala = client.post(
+        f"{AUTH}/change-password", json={"current_password": "equivocada", "new_password": "OtraClave456!"}, headers=headers
+    )
+    assert mala.status_code == 400
+    igual = client.post(
+        f"{AUTH}/change-password",
+        json={"current_password": PASSWORD_DE_PRUEBA, "new_password": PASSWORD_DE_PRUEBA},
+        headers=headers,
+    )
+    assert igual.status_code == 400
+    corta = client.post(
+        f"{AUTH}/change-password", json={"current_password": PASSWORD_DE_PRUEBA, "new_password": "corta"}, headers=headers
+    )
+    assert corta.status_code == 422
+
+
+def test_con_mfa_activo_cambiar_la_contrasena_exige_un_codigo_valido(
+    client: TestClient, viewer_org_a: User, reloj: Reloj
+):
+    secreto, _ = activar_mfa(client, viewer_org_a, reloj)
+    token = _sesion_con_mfa(client, viewer_org_a, secreto, reloj)
+    cuerpo = {"current_password": PASSWORD_DE_PRUEBA, "new_password": "OtraClave456!"}
+    sin_codigo = client.post(f"{AUTH}/change-password", json=cuerpo, headers=_bearer(token))
+    assert sin_codigo.status_code == 400
+    con_codigo = client.post(
+        f"{AUTH}/change-password", json={**cuerpo, "code": reloj.codigo(secreto)}, headers=_bearer(token)
+    )
+    assert con_codigo.status_code == 200
+
+
+def test_el_cambio_de_contrasena_queda_auditado(client: TestClient, db_session: Session, viewer_org_a: User):
+    client.post(
+        f"{AUTH}/change-password",
+        json={"current_password": PASSWORD_DE_PRUEBA, "new_password": "OtraClave456!"},
+        headers=auth_headers(viewer_org_a),
+    )
+    assert len(_auditoria(db_session, "password_changed")) == 1
+
+
 # ============================================================ H3: step-up y reset administrativo
 
 

@@ -4,6 +4,7 @@ import { useAuth } from "../../context/auth-context";
 import { obtenerMensajeError, setToken } from "../../lib/api";
 import {
   activarMfa,
+  cambiarContrasena,
   desactivarMfa,
   iniciarConfiguracionMfa,
   obtenerEstadoMfa,
@@ -80,6 +81,81 @@ function CodigosDeRecuperacion({ codigos, alTerminar }: { codigos: string[]; alT
   );
 }
 
+
+function CambiarContrasena({ mfaActivo, alCambiar }: { mfaActivo: boolean; alCambiar: () => Promise<void> }) {
+  const [actual, setActual] = useState("");
+  const [nueva, setNueva] = useState("");
+  const [repetida, setRepetida] = useState("");
+  const [codigo, setCodigo] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [mensaje, setMensaje] = useState<string | null>(null);
+  const [trabajando, setTrabajando] = useState(false);
+
+  async function enviar(evento: FormEvent) {
+    evento.preventDefault();
+    setError(null);
+    setMensaje(null);
+    if (nueva !== repetida) {
+      setError("Las contraseñas nuevas no coinciden.");
+      return;
+    }
+    setTrabajando(true);
+    try {
+      const tokenNuevo = await cambiarContrasena(actual, nueva, mfaActivo ? { code: codigo.trim() } : undefined);
+      setToken(tokenNuevo);
+      setActual("");
+      setNueva("");
+      setRepetida("");
+      setCodigo("");
+      setMensaje("Contraseña cambiada. Se han cerrado el resto de tus sesiones.");
+      await alCambiar();
+    } catch (err) {
+      setError(obtenerMensajeError(err));
+    } finally {
+      setTrabajando(false);
+    }
+  }
+
+  return (
+    <section className="rounded-lg border border-slate-200 bg-white p-6">
+      <h2 className="text-lg font-semibold text-slate-900">Cambiar contraseña</h2>
+      <p className="mt-1 text-sm text-slate-600">Al cambiarla se cierran todas las demás sesiones abiertas de tu cuenta.</p>
+      <form onSubmit={enviar} className="mt-4 space-y-3">
+        <div>
+          <label htmlFor="password-actual" className="block text-sm font-medium text-slate-700">
+            Contraseña actual
+          </label>
+          <input id="password-actual" type="password" required autoComplete="current-password" value={actual} onChange={(e) => setActual(e.target.value)} className={CLASE_INPUT} />
+        </div>
+        <div>
+          <label htmlFor="password-nueva" className="block text-sm font-medium text-slate-700">
+            Contraseña nueva (mínimo 8 caracteres)
+          </label>
+          <input id="password-nueva" type="password" required minLength={8} autoComplete="new-password" value={nueva} onChange={(e) => setNueva(e.target.value)} className={CLASE_INPUT} />
+        </div>
+        <div>
+          <label htmlFor="password-repetida" className="block text-sm font-medium text-slate-700">
+            Repite la contraseña nueva
+          </label>
+          <input id="password-repetida" type="password" required minLength={8} autoComplete="new-password" value={repetida} onChange={(e) => setRepetida(e.target.value)} className={CLASE_INPUT} />
+        </div>
+        {mfaActivo && (
+          <div>
+            <label htmlFor="password-codigo" className="block text-sm font-medium text-slate-700">
+              Código de la aplicación autenticadora
+            </label>
+            <input id="password-codigo" type="text" required autoComplete="one-time-code" inputMode="numeric" maxLength={7} value={codigo} onChange={(e) => setCodigo(e.target.value)} className={`${CLASE_INPUT} tracking-widest`} />
+          </div>
+        )}
+        {error && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+        {mensaje && <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{mensaje}</p>}
+        <button type="submit" disabled={trabajando} className={CLASE_BOTON_PRIMARIO}>
+          {trabajando ? "Guardando…" : "Cambiar contraseña"}
+        </button>
+      </form>
+    </section>
+  );
+}
 
 export function SecurityPage() {
   const { recargarUsuario } = useAuth();
@@ -412,6 +488,8 @@ export function SecurityPage() {
           )}
         </div>
       </section>
+
+      <CambiarContrasena mfaActivo={!!estado?.enabled} alCambiar={recargarUsuario} />
     </div>
   );
 }

@@ -36,6 +36,19 @@ export async function desactivarMfa(password: string, segundoFactor: SegundoFact
   return respuesta.data.access_token;
 }
 
+export async function cambiarContrasena(
+  actual: string,
+  nueva: string,
+  segundoFactor?: SegundoFactor,
+): Promise<string> {
+  const respuesta = await api.post<{ access_token: string }>("/api/v1/auth/change-password", {
+    current_password: actual,
+    new_password: nueva,
+    ...segundoFactor,
+  });
+  return respuesta.data.access_token;
+}
+
 export async function regenerarCodigosRecuperacion(code: string): Promise<string[]> {
   const respuesta = await api.post<{ recovery_codes: string[] }>("/api/v1/auth/mfa/recovery-codes", { code });
   return respuesta.data.recovery_codes;
