@@ -131,12 +131,6 @@ en el registro de auditoría, que alimenta el Compliance Score global.
   tratamiento, vinculación a activos y controles.
 - **Controles** y **Marcos de cumplimiento** (ISO 27001, NIST CSF de
   ejemplo) — requisitos, mapeo cruzado entre marcos.
-- **Evidencias** — subida de archivos con validación, hash SHA-256,
-  clasificación, caducidad.
-- **Hallazgos** y **Acciones de remediación** — severidad, responsable,
-  fecha límite, cierre controlado por el backend.
-- **Proveedores (TPRM)** — criticidad, due diligence, contrato, riesgo
-  compartido con la entidad `Risk` (sin motor de scoring duplicado).
 - **Registro de auditoría** — inmutable, sin endpoints de escritura,
   distingue actor humano de actor de integración.
 - **Dashboard GRC + Compliance Score** — todo calculado en tiempo real
@@ -144,7 +138,7 @@ en el registro de auditoría, que alimenta el Compliance Score global.
 
 ### Seguridad
 
-Autenticación JWT + bcrypt, RBAC por rol, aislamiento multi-tenant
+Autenticación JWT + bcrypt con verificación en dos pasos opcional (TOTP), RBAC por rol, aislamiento multi-tenant
 verificado (un recurso ajeno responde `404`, nunca `403`), API keys de
 integración con scopes de mínimo privilegio y expiración/revocación, rate
 limiting (login y API keys), validación de entrada en dos capas,
@@ -231,7 +225,7 @@ infraestructura pública real. No se presenta como "100% seguro" ni como
 
 **Limitaciones conocidas**, sin rodeos:
 
-- Sin autenticación multifactor (MFA).
+- MFA (TOTP) opcional por usuario: no existe una política que lo exija por rol u organización, ni soporte de WebAuthn/passkeys.
 - Sin motor de antivirus/antimalware real sobre archivos subidos.
 - Rate limiting por IP/credencial, no todavía por usuario JWT autenticado.
 - Sin automatización periódica de backups (el procedimiento manual está
@@ -422,7 +416,7 @@ sin mockear la lógica de negocio.
 
 No implementado en esta fase — posibles evoluciones futuras:
 
-- Autenticación multifactor (MFA).
+- MFA obligatorio por política (rol u organización) y WebAuthn/passkeys.
 - Motor de antivirus/antimalware real para Evidence Vault.
 - Rate limiting por usuario JWT autenticado.
 - Automatización periódica de backups (cron/systemd timer).

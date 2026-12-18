@@ -33,6 +33,27 @@ mismo registro de auditoría se aplican a ambos:
 | Organización | `User.organization_id` | `IntegrationToken.organization_id` |
 | Auditoría | `AuditLog.user_id` | `AuditLog.integration_token_id` |
 
+### Verificación en dos pasos (MFA)
+
+Si un usuario tiene el MFA activado, `POST /api/v1/auth/login` responde
+`{"mfa_required": true, "mfa_token": "..."}` en lugar de un token de acceso.
+
+| Endpoint | Descripción |
+|---|---|
+| `POST /api/v1/auth/mfa/verify` | Canjea `mfa_token` (un solo uso) + `code` (TOTP) o `recovery_code` por el token de acceso |
+| `GET /api/v1/auth/mfa/status` | Estado del MFA y códigos de recuperación restantes |
+| `POST /api/v1/auth/mfa/setup` | Con la contraseña actual en el cuerpo, genera el secreto y la URI `otpauth://` (pendiente de confirmar) |
+| `POST /api/v1/auth/mfa/enable` | Confirma con un código y devuelve los códigos de recuperación (una sola vez) |
+| `POST /api/v1/auth/mfa/disable` | Desactiva (contraseña + código TOTP o de recuperación), revoca todas las sesiones y devuelve un token nuevo |
+| `POST /api/v1/auth/mfa/recovery-codes` | Regenera los códigos de recuperación (requiere código TOTP) |
+| `POST /api/v1/auth/mfa/step-up` | Reautenticación con TOTP; devuelve un token de un solo uso (5 min) para acciones sensibles |
+| `POST /api/v1/auth/change-password` | Cambia la contraseña (y exige un código si hay MFA), revoca las sesiones y devuelve un token nuevo |
+| `POST /api/v1/users/{id}/mfa/reset` | Restablece el MFA de otro usuario: solo Admin, misma organización, con `step_up_token` y `reason` |
+
+Un usuario bloqueado por demasiados fallos recibe `429` con la cabecera `Retry-After`.
+
+Detalle de diseño y límites en [SECURITY.md](SECURITY.md#verificación-en-dos-pasos-mfa-totp).
+
 Un endpoint puede aceptar solo JWT (la mayoría, sin cambios respecto a fases
 anteriores), o ambos (los que necesita el servidor MCP: listados/detalle de
 riesgos, controles, evidencias, hallazgos, acciones, proveedores, resumen de

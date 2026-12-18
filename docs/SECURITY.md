@@ -25,6 +25,77 @@
   python -c "import secrets; print(secrets.token_urlsafe(32))"
   ```
 
+### Verificación en dos pasos (MFA, TOTP)
+
+Opcional y activable por cada usuario desde **Seguridad de la cuenta** (`/cuenta/seguridad`).
+Implementado en `app/core/mfa.py` y `app/api/routes/mfa.py`. Modelo de amenazas,
+hallazgos y su corrección en [security/mfa-threat-model.md](security/mfa-threat-model.md).
+
+- **Algoritmo**: TOTP (RFC 6238) con HMAC-SHA1, 6 dígitos y paso de 30 s,
+  compatible con Google Authenticator, Microsoft Authenticator o FreeOTP.
+  Se implementa con la biblioteca estándar y se valida con los vectores
+  de prueba oficiales de los RFC 4226 y 6238 (`tests/test_mfa_core.py`).
+- **Login en dos pasos**: con MFA activado, `POST /auth/login` no devuelve
+  un token de acceso sino un desafío (`mfa_required` + `mfa_token`). El
+  desafío es **de un solo uso**: su `jti` se registra en la tabla
+  `mfa_challenges`, caduca a los 5 minutos, admite 3 intentos y se consume de
+  forma atómica al verificar. El token de acceso solo se emite en
+  `POST /auth/mfa/verify`. El token de desafío lleva el claim `typ` y
+  `get_current_user` lo rechaza: no sirve como token de acceso.
+- **Reautenticación al activar**: `setup` exige la contraseña actual, para que
+  una sesión robada no pueda registrar un autenticador del atacante.
+- **Secreto cifrado en reposo**: el secreto TOTP no puede guardarse como
+  hash, así que se cifra con Fernet usando una clave derivada de
+  `SECRET_KEY` (HKDF). Un volcado de la base de datos por sí solo no revela
+  los secretos. Consecuencia: **rotar `SECRET_KEY` invalida los secretos
+  TOTP existentes**; los usuarios entran con un código de recuperación o un
+  administrador restablece su MFA.
+- **Antirreplay atómico**: el último paso TOTP aceptado se actualiza con un
+  único `UPDATE ... WHERE mfa_last_used_step IS NULL OR mfa_last_used_step < :paso`
+  y se comprueba `rowcount`. Dos peticiones simultáneas con el mismo código no
+  pueden aceptarse a la vez (prueba con hilos y base de datos real).
+- **Códigos de recuperación**: 10 por usuario, de un solo uso, con formato
+  `AAAA-BBBBBB-CCCCCC-DDDDDD` (18 caracteres secretos, unos 88 bits). Se guardan
+  con **bcrypt** más un identificador público para localizar la fila. Se
+  consumen con un `UPDATE ... WHERE used_at IS NULL` atómico. Se muestran una
+  única vez al activar o al regenerarlos; regenerar invalida los anteriores.
+- **Bloqueo persistente**: 5 fallos seguidos de segundo factor bloquean al
+  usuario 15 minutos (`429` con `Retry-After`). El contador y el bloqueo están
+  en la base de datos (`users.mfa_failed_attempts`, `mfa_locked_until`), así
+  que sobreviven a reinicios y valen con varias réplicas. Cada intento se
+  cuenta **antes** de comprobarlo, de modo que una ráfaga paralela no adivina
+  más códigos que el límite. El límite por IP (20 por minuto) y el de
+  comprobaciones de contraseña (5 cada 15 minutos) siguen en memoria de proceso.
+- **Revocación de sesiones**: cada usuario tiene `token_version` y el JWT lleva
+  el claim `tv`. Si no coincide, la petición se rechaza con `401`. La versión
+  sube al desactivar el MFA, al restablecerlo (administrador o comando de
+  emergencia) y al cambiar la contraseña. Coste: un entero más en el JWT y una
+  comparación sobre el usuario que ya se carga en cada petición.
+- **Operaciones sensibles**: desactivar el MFA exige contraseña y segundo
+  factor; regenerar los códigos exige un código TOTP vigente; cambiar la
+  contraseña exige la actual (y un código si hay MFA). Los errores en estas
+  operaciones responden `400` (no `401`) para no cerrar la sesión.
+- **Reset administrativo con step-up**: `POST /api/v1/users/{id}/mfa/reset`
+  (solo Admin, solo usuarios de su organización; otra organización responde
+  `404`). Exige un token de **step-up** (`POST /auth/mfa/step-up` con un código
+  TOTP del propio administrador, un solo uso, 5 minutos) y un motivo de al menos
+  10 caracteres. Un administrador sin MFA no puede hacer step-up, y no puede
+  restablecerse a sí mismo por esta vía. Revoca las sesiones del afectado.
+- **Reset de emergencia**: si no queda ningún administrador con MFA operativo,
+  `docker compose exec backend python -m app.cli reset-mfa --email ... --reason "..."`.
+  Exige acceso al servidor, revoca las sesiones y queda auditado como
+  `mfa_reset_by_cli` con el operador del sistema.
+- **Auditoría**: `mfa_enabled`, `mfa_disabled`, `mfa_verify_failed` (con el
+  contexto), `mfa_locked`, `mfa_recovery_code_used`,
+  `mfa_recovery_codes_regenerated`, `mfa_step_up`, `mfa_reset_by_admin` (actor,
+  objetivo, motivo, IP), `mfa_reset_by_cli` y `password_changed`. Nunca se
+  registran secretos ni códigos.
+- **Límites conocidos**: el MFA es opcional (no hay política que lo exija por
+  rol u organización); solo soporta TOTP (sin WebAuthn/passkeys); un atacante que
+  conozca la contraseña puede bloquear temporalmente la verificación de un
+  usuario (riesgo aceptado, el bloqueo no es permanente); el límite por IP está en
+  memoria de proceso.
+
 ## Autorización basada en roles (RBAC)
 
 Roles soportados: `admin`, `grc_manager`, `analyst`, `viewer`.
@@ -450,13 +521,14 @@ verificado en un entorno real · **[P]** pendiente · **[NA]** no aplica.
 | Backups | [V] |
 | Restauración | [V] |
 | CI/CD (comandos verificados individualmente) | [NV] — no ejecutado en GitHub Actions real |
-| MFA | [P] |
+| MFA opcional por usuario (TOTP, secreto cifrado, desafío de un solo uso, antirreplay atómico, bloqueo persistente, revocación de sesiones, step-up para el reset de administrador) | [V] |
+| MFA obligatorio por política (por rol u organización) y WebAuthn/passkeys | [P] |
 | Rate limiting por usuario JWT (no solo por IP) | [P] |
 | Automatización periódica de backups (cron) | [P] |
 
 ## Pendiente (fases posteriores)
 
-- Autenticación multifactor (MFA) para usuarios humanos.
+- MFA obligatorio por política (por rol u organización) y soporte de WebAuthn/passkeys. El MFA TOTP opcional ya está implementado.
 - Integración real de antivirus/antimalware para archivos subidos.
 - Rate limiting también para usuarios JWT autenticados (no solo login/API key).
 - Automatización periódica de backups (cron/systemd timer) — el

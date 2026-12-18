@@ -23,7 +23,7 @@
 | Amenaza | Superficie | Control implementado | Riesgo residual |
 |---|---|---|---|
 | Fuerza bruta contra `/auth/login` | Formulario de login | Rate limiting por IP: 10 intentos/60s (`app/core/rate_limit.py`), verificado en tests y en vivo contra Docker (10x 401 → 11º intento 429) | Un atacante distribuido (muchas IPs) no está cubierto — mitigación completa requeriría un WAF/CDN delante, fuera del alcance de este proyecto |
-| Credenciales robadas (contraseña filtrada) | Login | bcrypt (coste por defecto), contraseña nunca en logs/respuestas, mínimo 8 caracteres | Sin MFA — aceptado, documentado como mejora futura |
+| Credenciales robadas (contraseña filtrada) | Login | bcrypt (coste por defecto), contraseña nunca en logs/respuestas, mínimo 8 caracteres; MFA opcional (TOTP) con login en dos pasos, secreto cifrado en reposo, códigos de recuperación (bcrypt, 88 bits), antirreplay atómico, bloqueo persistente y revocación de sesiones (modelo completo en [security/mfa-threat-model.md](security/mfa-threat-model.md)) | El MFA es opcional: un usuario que no lo active sigue protegido solo por su contraseña. No hay política que lo exija ni WebAuthn |
 | JWT robado (XSS, dispositivo comprometido) | `localStorage` del frontend | Expiración corta (60 min por defecto), `SECRET_KEY` obligatorio sin valor por defecto inseguro, algoritmo fijado explícitamente (`algorithms=[...]`, sin aceptar `alg=none`) | `localStorage` es accesible por JS — un XSS real robaría el token; mitigado en parte por CSP y por no tener `dangerouslySetInnerHTML` en el frontend (verificado, cero usos) |
 | Fuerza bruta / spray contra API keys de integración | Cabecera `X-API-Key` | Rate limiting por IP (30/60s) antes incluso de mirar la base de datos, más rate limiting por credencial válida (120/60s) — verificado en tests y en vivo | Igual que el login: atacante multi-IP no cubierto |
 
@@ -86,7 +86,7 @@
 
 ## Resumen de riesgo residual aceptado (explícito, no oculto)
 
-- Sin MFA para usuarios humanos.
+- MFA opcional (TOTP), no obligatorio por política; sin WebAuthn/passkeys.
 - `localStorage` para el JWT (XSS residual si se introdujera uno en el futuro).
 - Sin antivirus/antimalware real sobre Evidence Vault.
 - Rate limiting por IP, no por usuario autenticado con JWT (bajo impacto: ya tiene acceso legítimo).
