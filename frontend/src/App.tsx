@@ -30,6 +30,9 @@ import { VendorFormPage } from "./pages/vendors/VendorFormPage";
 import { VendorsListPage } from "./pages/vendors/VendorsListPage";
 import { AuditLogPage } from "./pages/audit/AuditLogPage";
 import { SecurityPage } from "./pages/account/SecurityPage";
+import { EnsSystemDetailPage } from "./pages/ens/EnsSystemDetailPage";
+import { EnsSystemFormPage } from "./pages/ens/EnsSystemFormPage";
+import { EnsSystemsListPage } from "./pages/ens/EnsSystemsListPage";
 
 function App() {
   return (
@@ -40,6 +43,11 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<PanelPage />} />
           <Route path="/cuenta/seguridad" element={<SecurityPage />} />
+
+          <Route path="/ens" element={<EnsSystemsListPage />} />
+          <Route path="/ens/sistemas/nuevo" element={<EnsSystemFormPage modo="crear" />} />
+          <Route path="/ens/sistemas/:id" element={<EnsSystemDetailPage />} />
+          <Route path="/ens/sistemas/:id/editar" element={<EnsSystemFormPage modo="editar" />} />
 
           <Route path="/activos" element={<AssetsListPage />} />
           <Route path="/activos/nuevo" element={<AssetFormPage modo="crear" />} />

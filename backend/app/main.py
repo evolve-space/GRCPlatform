@@ -8,6 +8,7 @@ from app.api.routes import (
     auth,
     controls,
     dashboard,
+    ens,
     evidence,
     findings,
     frameworks,
@@ -58,6 +59,7 @@ app.include_router(findings.router, prefix="/api/v1/findings", tags=["Hallazgos"
 app.include_router(
     remediation_actions.router, prefix="/api/v1/remediation-actions", tags=["Acciones de remediación"]
 )
+app.include_router(ens.router, prefix="/api/v1/ens", tags=["ENS"])
 app.include_router(vendors.router, prefix="/api/v1/vendors", tags=["Proveedores"])
 app.include_router(audit_logs.router, prefix="/api/v1/audit-logs", tags=["Registro de auditoría"])
 app.include_router(dashboard.router, prefix="/api/v1/dashboard", tags=["Dashboard"])

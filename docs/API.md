@@ -60,6 +60,12 @@ riesgos, controles, evidencias, hallazgos, acciones, proveedores, resumen de
 dashboard, cumplimiento, y creación de riesgos). Nunca al revés: no hay
 ningún endpoint que acepte API key pero no JWT.
 
+## ENS
+
+El paquete del Esquema Nacional de Seguridad (catálogo, sistemas de información,
+Declaración de Aplicabilidad y exclusiones justificadas) cuelga de
+`/api/v1/ens`. Solo acepta JWT de usuario. Detalle completo en [ENS.md](ENS.md).
+
 ## Paginación
 
 Todos los listados devuelven el mismo sobre:

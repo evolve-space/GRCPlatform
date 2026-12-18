@@ -8,7 +8,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](frontend/package.json)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](docker-compose.yml)
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
-[![Backend tests](https://img.shields.io/badge/backend%20tests-365%20passing-brightgreen)](backend/tests)
+[![Backend tests](https://img.shields.io/badge/backend%20tests-537%20passing-brightgreen)](backend/tests)
 [![MCP tests](https://img.shields.io/badge/MCP%20tests-15%20passing-brightgreen)](mcp/tests)
 [![CI](https://github.com/evolve-space/GRCPlatform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evolve-space/GRCPlatform/actions)
 
@@ -65,11 +65,12 @@ GRCPlatform/
 │   ├── app/
 │   │   ├── api/                 Routers y dependencias (auth, RBAC, scopes)
 │   │   ├── core/                  Configuración, seguridad, rate limiting, Compliance Score
+│   │   ├── data/                   Catálogo oficial de medidas del ENS (JSON generado desde el BOE)
 │   │   ├── db/                     Seed de datos de demostración
 │   │   ├── models/                 Modelos SQLAlchemy
 │   │   └── schemas/                Esquemas Pydantic (request/response)
 │   ├── alembic/                 Migraciones de base de datos
-│   └── tests/                    365 tests (pytest)
+│   └── tests/                    537 tests (pytest)
 ├── frontend/                 Aplicación web (React + TypeScript + Vite + Tailwind)
 │   └── src/
 │       ├── components/           Layout, gráficos, tarjetas del dashboard
@@ -81,7 +82,7 @@ GRCPlatform/
 │   ├── schemas/                  Tipos que reflejan los enums de la API
 │   └── tests/                     15 tests (unitarios + prueba arquitectónica)
 ├── nginx/                    Imagen de producción (build del frontend + reverse proxy)
-├── scripts/                  backup.sh / restore.sh
+├── scripts/                  backup.sh / restore.sh / generar_catalogo_ens.py
 ├── docs/                     Documentación técnica y de producto
 ├── .github/workflows/         CI (tests, lint, mypy, build)
 ├── docker-compose.yml         Orquestación de desarrollo
@@ -131,6 +132,16 @@ en el registro de auditoría, que alimenta el Compliance Score global.
   tratamiento, vinculación a activos y controles.
 - **Controles** y **Marcos de cumplimiento** (ISO 27001, NIST CSF de
   ejemplo) — requisitos, mapeo cruzado entre marcos.
+- **Esquema Nacional de Seguridad (ENS, RD 311/2022)** — catálogo oficial de
+  las 73 medidas del Anexo II generado desde el BOE, categorización de
+  sistemas de información y Declaración de Aplicabilidad con exclusiones
+  justificadas y exportación a CSV. Ver [docs/ENS.md](docs/ENS.md).
+- **Evidencias** — subida de archivos con validación, hash SHA-256,
+  clasificación, caducidad.
+- **Hallazgos** y **Acciones de remediación** — severidad, responsable,
+  fecha límite, cierre controlado por el backend.
+- **Proveedores (TPRM)** — criticidad, due diligence, contrato, riesgo
+  compartido con la entidad `Risk` (sin motor de scoring duplicado).
 - **Registro de auditoría** — inmutable, sin endpoints de escritura,
   distingue actor humano de actor de integración.
 - **Dashboard GRC + Compliance Score** — todo calculado en tiempo real
@@ -384,6 +395,7 @@ datos e **integridad SHA-256** de una evidencia restaurada) — ver
 | Documento | Contenido |
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Por qué el frontend y el servidor MCP comparten el mismo camino hacia PostgreSQL |
+| [docs/ENS.md](docs/ENS.md) | Esquema Nacional de Seguridad: catálogo, categorización de sistemas y Declaración de Aplicabilidad |
 | [docs/API.md](docs/API.md) | Autenticación, paginación, errores, credenciales de integración, scopes |
 | [docs/MCP.md](docs/MCP.md) | Servidor MCP: arquitectura, transporte, herramientas, seguridad |
 | [docs/SECURITY.md](docs/SECURITY.md) | Modelo de seguridad completo, con categorización verificado/pendiente |
@@ -395,7 +407,7 @@ datos e **integridad SHA-256** de una evidencia restaurada) — ver
 ## Tests y calidad
 
 ```
-Backend:  365/365 tests passed  ·  Ruff: sin incidencias  ·  mypy: sin incidencias (66 archivos)
+Backend:  537/537 tests passed  ·  Ruff: sin incidencias  ·  mypy: sin incidencias (74 archivos)
 MCP:       15/15  tests passed  ·  Ruff: sin incidencias  ·  mypy: sin incidencias (20 archivos)
 Frontend: build (tsc + Vite) OK ·  ESLint: sin incidencias
 ```

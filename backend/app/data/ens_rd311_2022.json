@@ -1,0 +1,5379 @@
+{
+  "source": {
+    "id": "BOE-A-2022-7191",
+    "title": "Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad. Anexo II, Medidas de Seguridad",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191",
+    "boe_updated": "20260803102601",
+    "generated_on": "2026-10-07",
+    "generator": "scripts/generar_catalogo_ens.py"
+  },
+  "groups": [
+    {
+      "code": "org",
+      "name": "Marco organizativo",
+      "parent": null
+    },
+    {
+      "code": "op",
+      "name": "Marco operacional",
+      "parent": null
+    },
+    {
+      "code": "op.pl",
+      "name": "Planificación",
+      "parent": "op"
+    },
+    {
+      "code": "op.acc",
+      "name": "Control de acceso",
+      "parent": "op"
+    },
+    {
+      "code": "op.exp",
+      "name": "Explotación",
+      "parent": "op"
+    },
+    {
+      "code": "op.ext",
+      "name": "Recursos externos",
+      "parent": "op"
+    },
+    {
+      "code": "op.nub",
+      "name": "Servicios en la nube",
+      "parent": "op"
+    },
+    {
+      "code": "op.cont",
+      "name": "Continuidad del servicio",
+      "parent": "op"
+    },
+    {
+      "code": "op.mon",
+      "name": "Monitorización del sistema",
+      "parent": "op"
+    },
+    {
+      "code": "mp",
+      "name": "Medidas de protección",
+      "parent": null
+    },
+    {
+      "code": "mp.if",
+      "name": "Protección de las instalaciones e infraestructuras",
+      "parent": "mp"
+    },
+    {
+      "code": "mp.per",
+      "name": "Gestión del personal",
+      "parent": "mp"
+    },
+    {
+      "code": "mp.eq",
+      "name": "Protección de los equipos",
+      "parent": "mp"
+    },
+    {
+      "code": "mp.com",
+      "name": "Protección de las comunicaciones",
+      "parent": "mp"
+    },
+    {
+      "code": "mp.si",
+      "name": "Protección de los soportes de información",
+      "parent": "mp"
+    },
+    {
+      "code": "mp.sw",
+      "name": "Protección de las aplicaciones informáticas",
+      "parent": "mp"
+    },
+    {
+      "code": "mp.info",
+      "name": "Protección de la información",
+      "parent": "mp"
+    },
+    {
+      "code": "mp.s",
+      "name": "Protección de los servicios",
+      "parent": "mp"
+    }
+  ],
+  "measures": [
+    {
+      "code": "org.1",
+      "name": "Política de seguridad",
+      "group": "org",
+      "subgroup": "org",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "La política de seguridad, que se aprobará de conformidad con lo dispuesto en el artículo 12 de este real decreto, se plasmará en un documento en el que, de forma clara, se precise, al menos, lo siguiente:"
+      ],
+      "requirements": [
+        {
+          "code": "org.1.1",
+          "text": "Los objetivos o misión de la organización."
+        },
+        {
+          "code": "org.1.2",
+          "text": "El marco legal y regulatorio en el que se desarrollarán las actividades."
+        },
+        {
+          "code": "org.1.3",
+          "text": "Los roles o funciones de seguridad, definiendo para cada uno los deberes y responsabilidades del cargo, así como el procedimiento para su designación y renovación."
+        },
+        {
+          "code": "org.1.4",
+          "text": "La estructura del comité o los comités para la gestión y coordinación de la seguridad, detallando su ámbito de responsabilidad, las personas integrantes y la relación con otros elementos de la organización."
+        },
+        {
+          "code": "org.1.5",
+          "text": "Las directrices para la estructuración de la documentación de seguridad del sistema, su gestión y acceso."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "org.2",
+      "name": "Normativa de seguridad",
+      "group": "org",
+      "subgroup": "org",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se dispondrá de una serie de documentos que describan:"
+      ],
+      "requirements": [
+        {
+          "code": "org.2.1",
+          "text": "El uso correcto de equipos, servicios e instalaciones, así como lo que se considerará uso indebido."
+        },
+        {
+          "code": "org.2.2",
+          "text": "La responsabilidad del personal con respecto al cumplimiento o violación de la normativa: derechos, deberes y medidas disciplinarias de acuerdo con la legislación vigente."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Documentos específicos",
+          "intro": [],
+          "items": [
+            {
+              "code": "org.2.r1.1",
+              "text": "Se dispondrá de una documentación de seguridad, desarrollada según lo reflejado en las guías CCN-STIC que resulten de aplicación."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "org.3",
+      "name": "Procedimientos de seguridad",
+      "group": "org",
+      "subgroup": "org",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se dispondrá de una serie de documentos que detallen de forma clara y precisa cómo operar los elementos del sistema de información:"
+      ],
+      "requirements": [
+        {
+          "code": "org.3.1",
+          "text": "Cómo llevar a cabo las tareas habituales."
+        },
+        {
+          "code": "org.3.2",
+          "text": "Quién debe hacer cada tarea."
+        },
+        {
+          "code": "org.3.3",
+          "text": "Cómo identificar y reportar comportamientos anómalos."
+        },
+        {
+          "code": "org.3.4",
+          "text": "La forma en que se ha de tratar la información en consideración al nivel de seguridad que requiere, precisando cómo efectuar:\na) Su control de acceso.\nb) Su almacenamiento.\nc) La realización de copias.\nd) El etiquetado de soportes.\ne) Su transmisión telemática.\nf) Cualquier otra actividad relacionada con dicha información."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Validación de procedimientos",
+          "intro": [],
+          "items": [
+            {
+              "code": "org.3.r1.1",
+              "text": "Se requerirá la validación de los procedimientos de seguridad por la autoridad correspondiente."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "org.4",
+      "name": "Proceso de autorización",
+      "group": "org",
+      "subgroup": "org",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se establecerá un proceso formal de autorizaciones que cubra todos los elementos del sistema de información concernidos:"
+      ],
+      "requirements": [
+        {
+          "code": "org.4.1",
+          "text": "Utilización de instalaciones, habituales y alternativas."
+        },
+        {
+          "code": "org.4.2",
+          "text": "Entrada de equipos en producción, en particular, equipos que involucren criptografía."
+        },
+        {
+          "code": "org.4.3",
+          "text": "Entrada de aplicaciones en producción."
+        },
+        {
+          "code": "org.4.4",
+          "text": "Establecimiento de enlaces de comunicaciones con otros sistemas."
+        },
+        {
+          "code": "org.4.5",
+          "text": "Utilización de medios de comunicación, habituales y alternativos."
+        },
+        {
+          "code": "org.4.6",
+          "text": "Utilización de soportes de información."
+        },
+        {
+          "code": "org.4.7",
+          "text": "Utilización de equipos móviles. Se entenderá por equipos móviles ordenadores portátiles, tabletas, teléfonos móviles u otros de naturaleza análoga."
+        },
+        {
+          "code": "org.4.8",
+          "text": "Utilización de servicios de terceros, bajo contrato o convenio, concesión, encargo, etc."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.pl.1",
+      "name": "Análisis de riesgos",
+      "group": "op",
+      "subgroup": "op.pl",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R2",
+          "reinforcements": [
+            "R2"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se realizará un análisis de riesgos informal, realizado en lenguaje natural. Es decir, una exposición textual que:"
+      ],
+      "requirements": [
+        {
+          "code": "op.pl.1.1",
+          "text": "Identifique los activos más valiosos del sistema. (Ver op.exp.1)."
+        },
+        {
+          "code": "op.pl.1.2",
+          "text": "Identifique las amenazas más probables."
+        },
+        {
+          "code": "op.pl.1.3",
+          "text": "Identifique las salvaguardas que protegen de dichas amenazas."
+        },
+        {
+          "code": "op.pl.1.4",
+          "text": "Identifique los principales riesgos residuales."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Análisis de riesgos semiformal",
+          "intro": [
+            "Se deberá realizar un análisis de riesgos semiformal, usando un lenguaje específico, con un catálogo básico de amenazas y una semántica definida. Es decir, una presentación con tablas que:"
+          ],
+          "items": [
+            {
+              "code": "op.pl.1.r1.1",
+              "text": "Valore cualitativamente los activos más valiosos del sistema."
+            },
+            {
+              "code": "op.pl.1.r1.2",
+              "text": "Cuantifique las amenazas más probables."
+            },
+            {
+              "code": "op.pl.1.r1.3",
+              "text": "Valore las salvaguardas que protegen de dichas amenazas."
+            },
+            {
+              "code": "op.pl.1.r1.4",
+              "text": "Valore el riesgo residual."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Análisis de riesgos formal",
+          "intro": [
+            "Se deberá realizar un análisis formal, usando un lenguaje específico, con un fundamento matemático reconocido internacionalmente, que:"
+          ],
+          "items": [
+            {
+              "code": "op.pl.1.r2.1",
+              "text": "Valore cualitativamente los activos más valiosos del sistema."
+            },
+            {
+              "code": "op.pl.1.r2.2",
+              "text": "Cuantifique las amenazas posibles."
+            },
+            {
+              "code": "op.pl.1.r2.3",
+              "text": "Valore y priorice las salvaguardas adecuadas."
+            },
+            {
+              "code": "op.pl.1.r2.4",
+              "text": "Valore y asuma formalmente el riesgo residual."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.pl.2",
+      "name": "Arquitectura de Seguridad",
+      "group": "op",
+      "subgroup": "op.pl",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "La seguridad del sistema será objeto de un planteamiento integral detallando, al menos, los siguientes aspectos:"
+      ],
+      "requirements": [
+        {
+          "code": "op.pl.2.1",
+          "text": "Documentación de las instalaciones, incluyendo áreas y puntos de acceso."
+        },
+        {
+          "code": "op.pl.2.2",
+          "text": "Documentación del sistema, incluyendo equipos, redes internas y conexiones al exterior, y puntos de acceso al sistema (puestos de trabajo y consolas de administración)."
+        },
+        {
+          "code": "op.pl.2.3",
+          "text": "Esquema de líneas de defensa, incluyendo puntos de interconexión a otros sistemas o a otras redes (en especial, si se trata de internet o redes públicas en general); cortafuegos, DMZ, etc.; y la utilización de tecnologías diferentes para prevenir vulnerabilidades que pudieran perforar simultáneamente varias líneas de defensa."
+        },
+        {
+          "code": "op.pl.2.4",
+          "text": "Sistema de identificación y autenticación de usuarios, incluyendo el uso de claves concertadas, contraseñas, tarjetas de identificación, biometría, u otras de naturaleza análoga, y el uso de ficheros o directorios para autenticar al usuario y determinar sus derechos de acceso."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Sistema de gestión",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.pl.2.r1.1",
+              "text": "Sistema de gestión, relativo a la planificación, organización y control de los recursos relativos a la seguridad de la información."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Sistema de gestión de la seguridad con mejora continua",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.pl.2.r2.1",
+              "text": "Sistema de gestión de la seguridad de la información, con actualización y aprobación periódica."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Validación de datos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.pl.2.r3.1",
+              "text": "Controles técnicos internos, incluyendo la validación de datos de entrada, salida y datos intermedios."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.pl.3",
+      "name": "Adquisición de nuevos componentes",
+      "group": "op",
+      "subgroup": "op.pl",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se establecerá un proceso formal para planificar la adquisición de nuevos componentes del sistema, proceso que:"
+      ],
+      "requirements": [
+        {
+          "code": "op.pl.3.1",
+          "text": "Atenderá a las conclusiones del análisis de riesgos ([op.pl.1])."
+        },
+        {
+          "code": "op.pl.3.2",
+          "text": "Será acorde a la arquitectura de seguridad escogida ([op.pl.2])."
+        },
+        {
+          "code": "op.pl.3.3",
+          "text": "Contemplará las necesidades técnicas, de formación y de financiación, de forma conjunta."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.pl.4",
+      "name": "Dimensionamiento/gestión de la capacidad",
+      "group": "op",
+      "subgroup": "op.pl",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Con carácter previo a la puesta en explotación, se realizará un estudio que cubrirá los siguientes aspectos:"
+      ],
+      "requirements": [
+        {
+          "code": "op.pl.4.1",
+          "text": "Necesidades de procesamiento."
+        },
+        {
+          "code": "op.pl.4.2",
+          "text": "Necesidades de almacenamiento de información: durante su procesamiento y durante el periodo que deba retenerse."
+        },
+        {
+          "code": "op.pl.4.3",
+          "text": "Necesidades de comunicación."
+        },
+        {
+          "code": "op.pl.4.4",
+          "text": "Necesidades de personal: cantidad y cualificación profesional."
+        },
+        {
+          "code": "op.pl.4.5",
+          "text": "Necesidades de instalaciones y medios auxiliares."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Mejora continua de la gestión de la capacidad",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.pl.4.r1.1",
+              "text": "Se realizará una previsión de la capacidad y se mantendrá actualizada durante todo el ciclo de vida del sistema."
+            },
+            {
+              "code": "op.pl.4.r1.2",
+              "text": "Se emplearán herramientas y recursos para la monitorización de la capacidad."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.pl.5",
+      "name": "Componentes certificados",
+      "group": "op",
+      "subgroup": "op.pl",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.pl.5.1",
+          "text": "Se utilizará el Catálogo de Productos y Servicios de Seguridad de las Tecnologías de la Información y Comunicación (CPSTIC) del CCN, para seleccionar los productos o servicios suministrados por un tercero que formen parte de la arquitectura de seguridad del sistema y aquellos que se referencien expresamente en las medidas de este real decreto.\nEn caso de que no existan productos o servicios en el CPSTIC que implementen las funcionalidades requeridas, se utilizarán productos certificados de acuerdo a lo descrito en el artículo 19.\nUna Instrucción Técnica de Seguridad detallará los criterios relativos a la adquisición de productos de seguridad."
+        },
+        {
+          "code": "op.pl.5.2",
+          "text": "Si el sistema suministra un servicio de seguridad a un tercero bajo el alcance del ENS, el producto o productos que en los que se sustente dicho servicio debe superar un proceso de cualificación y ser incluido en el CPSTIC, o aportar una certificación que cumpla con los requisitos funcionales de seguridad y de aseguramiento de acuerdo a lo establecido en el artículo 19."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Protección de emisiones electromagnéticas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.pl.5.r1.1",
+              "text": "La información deberá ser protegida frente a las amenazas TEMPEST de acuerdo con la normativa en vigor."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Lista de componentes software",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.pl.5.r2.1",
+              "text": "Cada producto y servicio incluirá en su descripción una lista de componentes software, acorde a lo especificado en [mp.sw.1.r5]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.acc.1",
+      "name": "Identificación",
+      "group": "op",
+      "subgroup": "op.acc",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "T",
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "La identificación de los usuarios del sistema se realizará de acuerdo con lo que se indica a continuación:"
+      ],
+      "requirements": [
+        {
+          "code": "op.acc.1.1",
+          "text": "Se podrá utilizar como identificador único los sistemas de identificación previstos en la normativa de aplicación, entre ellos, los sistemas de clave concertada y cualquier otro sistema que las administraciones consideren válido en los términos y condiciones establecidos en la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas."
+        },
+        {
+          "code": "op.acc.1.2",
+          "text": "Cuando el usuario tenga diferentes roles frente al sistema (como ciudadano o usuario final, como trabajador del organismo o como administrador de los sistemas, por ejemplo) recibirá identificadores singulares para cada perfil, de forma que se recaben siempre los correspondientes registros de actividad, delimitándose los privilegios correspondientes a cada perfil."
+        },
+        {
+          "code": "op.acc.1.3",
+          "text": "Cada entidad (entidad, usuario o proceso) que accede al sistema, contará con un identificador singular que permita conocer el destinatario de los mismos y los derechos de acceso que recibe, así como las acciones realizadas por cada entidad."
+        },
+        {
+          "code": "op.acc.1.4",
+          "text": "Las cuentas de usuario se gestionarán de la siguiente forma:\na) Cada cuenta (de entidad, usuario o proceso) estará asociada a un identificador único.\nb) Las cuentas deben ser inhabilitadas en los siguientes casos: cuando el usuario deja la organización; cuando el usuario cesa en la función para la cual se requería la cuenta de usuario; o, cuando la persona que la autorizó da orden en sentido contrario.\nc) Las cuentas se retendrán durante el periodo necesario para atender a las necesidades de trazabilidad de los registros de actividad asociados a las mismas. A este periodo se le denominará «periodo de retención»."
+        },
+        {
+          "code": "op.acc.1.5",
+          "text": "En los supuestos de comunicaciones electrónicas, las partes intervinientes se identificarán atendiendo a los mecanismos previstos en la legislación europea y nacional en la materia, con la siguiente correspondencia entre los niveles de la dimensión de autenticidad de los sistemas de información a los que se tiene acceso y los niveles de seguridad (bajo, sustancial, alto) de los sistemas de identificación electrónica previstos en el Reglamento (UE) n.º 910/2014, del Parlamento Europeo y del Consejo, de 23 de julio de 2014, relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior y por el que se deroga la Directiva 1999/93/CE y sus normas de desarrollo o ejecución que resulten de aplicación:\na) Si se requiere un nivel BAJO en la dimensión de autenticidad (anexo I): Nivel de seguridad bajo, sustancial o alto (artículo 8 del Reglamento (UE) n.º 910/2014).\nb) Si se requiere un nivel MEDIO en la dimensión de autenticidad (anexo I): Nivel de seguridad sustancial o alto (artículo 8 del Reglamento (UE) n.º 910/2014).\nc) Si se requiere un nivel ALTO en la dimensión de autenticidad (anexo I): Nivel de seguridad alto (artículo 8 del Reglamento (UE) n.º 910/2014)."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Identificación avanzada",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.1.r1.1",
+              "text": "La identificación del usuario permitirá al Responsable del Sistema, al Responsable de la Seguridad o a sus respectivos administradores delegados, singularizar a la persona asociada al mismo, así como sus responsabilidades en el sistema."
+            },
+            {
+              "code": "op.acc.1.r1.2",
+              "text": "Los datos de identificación serán utilizados por el sistema para determinar los privilegios del usuario conforme a los requisitos de control de acceso establecidos en la documentación de seguridad."
+            },
+            {
+              "code": "op.acc.1.r1.3",
+              "text": "Se asegurará la existencia de una lista actualizada de usuarios autorizados y mantenida por el administrador del sistema/de la seguridad del sistema."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.acc.2",
+      "name": "Requisitos de acceso",
+      "group": "op",
+      "subgroup": "op.acc",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C",
+        "I",
+        "T",
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.acc.2.1",
+          "text": "Los recursos del sistema se protegerán con algún mecanismo que impida su utilización, salvo a las entidades que disfruten de derechos de acceso suficientes."
+        },
+        {
+          "code": "op.acc.2.2",
+          "text": "Los derechos de acceso de cada recurso, se establecerán según las decisiones de la persona responsable del recurso, ateniéndose a la política y normativa de seguridad del sistema."
+        },
+        {
+          "code": "op.acc.2.3",
+          "text": "Particularmente, se controlará el acceso a los componentes del sistema operativo y a sus ficheros o registros de configuración."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Privilegios de acceso",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.2.r1.1",
+              "text": "Todos los usuarios autorizados deben tener un conjunto de atributos de seguridad (privilegios) que puedan ser mantenidos individualmente."
+            },
+            {
+              "code": "op.acc.2.r1.2",
+              "text": "Los privilegios de acceso se implementarán para restringir el tipo de acceso que un usuario puede tener (lectura, escritura, modificación, borrado, etc.)."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Control de acceso a dispositivos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.2.r2.1",
+              "text": "Se dispondrá de soluciones que permitan establecer controles de acceso a los dispositivos en función de la política de seguridad de la organización."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.acc.3",
+      "name": "Segregación de funciones y tareas",
+      "group": "op",
+      "subgroup": "op.acc",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C",
+        "I",
+        "T",
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "El sistema de control de acceso se organizará de forma que se exija la concurrencia de dos o más personas para realizar tareas críticas, anulando la posibilidad de que un solo individuo autorizado pueda abusar de sus derechos para cometer alguna acción ilícita o no autorizada."
+      ],
+      "requirements": [
+        {
+          "code": "op.acc.3.1",
+          "text": "Siempre que sea posible, las capacidades de desarrollo y operación no recaerán en la misma persona."
+        },
+        {
+          "code": "op.acc.3.2",
+          "text": "Siempre que sea posible, las personas que autorizan y controlan el uso serán distintas."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Segregación rigurosa",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.3.r1.1",
+              "text": "Siempre que sea posible, la misma persona no aunará funciones de configuración y mantenimiento del sistema."
+            },
+            {
+              "code": "op.acc.3.r1.2",
+              "text": "La misma persona no puede aunar funciones de auditoría o supervisión con cualquier otra función."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Privilegios de auditoría",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.3.r2.1",
+              "text": "Existirán cuentas con privilegios de auditoría estrictamente controladas y personalizadas."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Acceso a la información de seguridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.3.r3.1",
+              "text": "El acceso a la información de seguridad del sistema estará permitido únicamente a los administradores de seguridad/sistema autorizados, utilizando los mecanismos de acceso imprescindibles (consola, interfaz web, acceso remoto, etc.)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.acc.4",
+      "name": "Proceso de gestión de derechos de acceso",
+      "group": "op",
+      "subgroup": "op.acc",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C",
+        "I",
+        "T",
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Los derechos de acceso de cada entidad, usuario o proceso se limitarán atendiendo a los siguientes principios:"
+      ],
+      "requirements": [
+        {
+          "code": "op.acc.4.1",
+          "text": "Todo acceso estará prohibido, salvo autorización expresa."
+        },
+        {
+          "code": "op.acc.4.2",
+          "text": "Mínimo privilegio: los privilegios de cada entidad, usuario o proceso se reducirán al mínimo imprescindible para cumplir sus obligaciones o funciones."
+        },
+        {
+          "code": "op.acc.4.3",
+          "text": "Necesidad de conocer y responsabilidad de compartir: los privilegios se asignarán de forma que las entidades, usuarios o procesos sólo accederán al conocimiento de aquella información requerida para cumplir sus obligaciones o funciones. La información es patrimonio del organismo y toda aquella que resulte necesaria para el usuario estará a su disposición."
+        },
+        {
+          "code": "op.acc.4.4",
+          "text": "Capacidad de autorizar: Exclusivamente el personal con competencia para ello podrá conceder, alterar o anular la autorización de acceso a los recursos, conforme a los criterios establecidos por su responsable. Los permisos de acceso se revisarán de forma periódica."
+        },
+        {
+          "code": "op.acc.4.5",
+          "text": "Se establecerá una política específica de acceso remoto, requiriéndose autorización expresa."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.acc.5",
+      "name": "Mecanismo de autenticación (usuarios externos)",
+      "group": "op",
+      "subgroup": "op.acc",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C",
+        "I",
+        "T",
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "+ [R1 o R2 o R3 o R4]",
+          "reinforcements": [],
+          "reinforcement_choices": [
+            [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          ]
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ [R2 o R3 o R4] + R5",
+          "reinforcements": [
+            "R5"
+          ],
+          "reinforcement_choices": [
+            [
+              "R2",
+              "R3",
+              "R4"
+            ]
+          ]
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ [R2 o R3 o R4] + R5",
+          "reinforcements": [
+            "R5"
+          ],
+          "reinforcement_choices": [
+            [
+              "R2",
+              "R3",
+              "R4"
+            ]
+          ]
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.acc.5.1",
+          "text": "Antes de proporcionar las credenciales de autenticación a las entidades, usuarios o procesos, estos deberán haberse identificado y registrado de manera fidedigna ante el sistema o ante un Prestador Cualificado de Servicios de Confianza o un proveedor de identidad electrónica reconocido por las administraciones públicas, de conformidad con lo dispuesto en la Ley 39/2015, de 1 de octubre."
+        },
+        {
+          "code": "op.acc.5.2",
+          "text": "Antes de activar el mecanismo de autenticación, el usuario reconocerá que las ha recibido y que conoce y acepta las obligaciones que implica su tenencia, en particular, el deber de custodia diligente, la protección de su confidencialidad y el deber de notificación inmediata en caso de pérdida."
+        },
+        {
+          "code": "op.acc.5.3",
+          "text": "Las credenciales estarán bajo el control exclusivo del usuario y se activarán una vez estén bajo su control efectivo."
+        },
+        {
+          "code": "op.acc.5.4",
+          "text": "Las credenciales se cambiarán con una periodicidad marcada por la política de seguridad de la organización."
+        },
+        {
+          "code": "op.acc.5.5",
+          "text": "Las credenciales serán inhabilitadas -pudiendo ser regeneradas, en su caso-, cuando conste o se sospeche su pérdida, compromiso o revelación a entidades (personas, equipos o procesos) no autorizadas."
+        },
+        {
+          "code": "op.acc.5.6",
+          "text": "Las credenciales serán inhabilitadas cuando la entidad (persona, equipo o proceso) que autentican termina su relación con el sistema."
+        },
+        {
+          "code": "op.acc.5.7",
+          "text": "Antes de autorizar el acceso, la información presentada por el sistema será la mínima imprescindible para que el usuario se autentique, evitando todo aquello que pueda, directa o indirectamente, revelar información sobre el sistema o la cuenta, sus características, su operación o su estado. Las credenciales solamente se validarán cuando se tengan todos los datos necesarios y, si se rechaza, no se informará del motivo del rechazo."
+        },
+        {
+          "code": "op.acc.5.8",
+          "text": "El número de intentos permitidos será limitado, bloqueando la oportunidad de acceso una vez superado tal número, y requiriendo una intervención específica para reactivar la cuenta, que se describirá en la documentación."
+        },
+        {
+          "code": "op.acc.5.9",
+          "text": "El sistema informará al usuario de sus derechos u obligaciones inmediatamente después de obtener el acceso."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Contraseñas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.5.r1.1",
+              "text": "Se empleará una contraseña como mecanismo de autenticación."
+            },
+            {
+              "code": "op.acc.5.r1.2",
+              "text": "Se impondrán normas de complejidad mínima y robustez frente a ataques de adivinación (ver guías CCN-STIC)."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Contraseña + OTP",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.5.r2.1",
+              "text": "Se requerirá una contraseña de un solo uso (OTP, en inglés) como complemento a la contraseña de usuario."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.5.r3.1",
+              "text": "Se emplearán certificados cualificados como mecanismo de autenticación."
+            },
+            {
+              "code": "op.acc.5.r3.2",
+              "text": "El uso del certificado estará protegido por un segundo factor, del tipo PIN o biométrico."
+            },
+            {
+              "code": "op.acc.5.r3.3",
+              "text": "Las credenciales utilizadas deberán haber sido obtenidas tras un registro previo presencial, o bien telemático, usando un certificado electrónico cualificado."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Certificados en dispositivo físico",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.5.r4.1",
+              "text": "Se emplearán certificados cualificados como mecanismo de autenticación, en soporte físico (tarjeta o similar) usando algoritmos, parámetros y dispositivos autorizados por el CCN."
+            },
+            {
+              "code": "op.acc.5.r4.2",
+              "text": "El uso del certificado estará protegido por un segundo factor, del tipo PIN o biométrico."
+            },
+            {
+              "code": "op.acc.5.r4.3",
+              "text": "Las credenciales utilizadas deberán haber sido obtenidas tras un registro previo presencial, o bien telemático, usando certificado electrónico cualificado."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Registro",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.5.r5.1",
+              "text": "Se registrarán los accesos con éxito y los fallidos."
+            },
+            {
+              "code": "op.acc.5.r5.2",
+              "text": "Se informará al usuario del último acceso efectuado con su identidad."
+            }
+          ]
+        },
+        {
+          "code": "R6",
+          "name": "Limitación de la ventana de acceso",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.5.r6.1",
+              "text": "Se definirán aquellos puntos en los que el sistema requerirá una renovación de la autenticación del usuario, mediante identificación singular, no bastando con la sesión establecida."
+            }
+          ]
+        },
+        {
+          "code": "R7",
+          "name": "Suspensión por no utilización",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.5.r7.1",
+              "text": "Las credenciales se suspenderán tras un periodo definido de no utilización."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.acc.6",
+      "name": "Mecanismo de autenticación (usuarios de la organización)",
+      "group": "op",
+      "subgroup": "op.acc",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C",
+        "I",
+        "T",
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "+ [R1 o R2 o R3 o R4] + R8 + R9",
+          "reinforcements": [
+            "R8",
+            "R9"
+          ],
+          "reinforcement_choices": [
+            [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          ]
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ [R1 o R2 o R3 o R4] + R5 + R8 + R9",
+          "reinforcements": [
+            "R5",
+            "R8",
+            "R9"
+          ],
+          "reinforcement_choices": [
+            [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          ]
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ [R1 o R2 o R3 o R4] + R5 + R6 + R7 + R8 + R9",
+          "reinforcements": [
+            "R5",
+            "R6",
+            "R7",
+            "R8",
+            "R9"
+          ],
+          "reinforcement_choices": [
+            [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ]
+          ]
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.acc.6.1",
+          "text": "Antes de proporcionar las credenciales a los usuarios, estos deberán conocer y aceptar la política de seguridad del organismo en los aspectos que les afecten."
+        },
+        {
+          "code": "op.acc.6.2",
+          "text": "Antes de activar el mecanismo de autenticación, el usuario reconocerá que ha recibido las credenciales de acceso y que conoce y acepta las obligaciones que implica su tenencia, en particular, el deber de custodia diligente, la protección de su confidencialidad y el deber de notificación inmediata en caso de pérdida."
+        },
+        {
+          "code": "op.acc.6.3",
+          "text": "Las credenciales estarán bajo el control exclusivo del usuario y se activarán una vez estén bajo su control efectivo."
+        },
+        {
+          "code": "op.acc.6.4",
+          "text": "Las credenciales se cambiarán con una periodicidad marcada por la política de seguridad de la organización."
+        },
+        {
+          "code": "op.acc.6.5",
+          "text": "Las credenciales serán inhabilitadas -pudiendo ser regeneradas, en su caso-, cuando conste o se sospeche su pérdida, compromiso o revelación a entidades (personas, equipos o procesos) no autorizadas."
+        },
+        {
+          "code": "op.acc.6.6",
+          "text": "Las credenciales serán inhabilitadas cuando el usuario que autentican termina su relación con el sistema."
+        },
+        {
+          "code": "op.acc.6.7",
+          "text": "Antes de autorizar el acceso, la información presentada por el sistema será la mínima imprescindible para que el usuario se autentique, evitando todo aquello que pueda, directa o indirectamente, revelar información sobre el sistema o la cuenta, sus características, su operación o su estado. Las credenciales solamente se validarán cuando se tengan todos los datos necesarios y, si se rechaza, no se informará del motivo del rechazo."
+        },
+        {
+          "code": "op.acc.6.8",
+          "text": "El número de intentos permitidos será limitado, bloqueando la oportunidad de acceso una vez superado tal número, y requiriendo una intervención específica para reactivar la cuenta, que se describirá en la documentación."
+        },
+        {
+          "code": "op.acc.6.9",
+          "text": "El sistema informará al usuario de sus derechos u obligaciones inmediatamente después de obtener el acceso."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Contraseñas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.6.r1.1",
+              "text": "Se empleará una contraseña como mecanismo de autenticación cuando el acceso se realiza desde zonas controladas y sin atravesar zonas no controladas (véase refuerzo R8)."
+            },
+            {
+              "code": "op.acc.6.r1.2",
+              "text": "Se impondrán normas de complejidad mínima y robustez frente a ataques de adivinación (ver guías CCN-STIC)."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Contraseña + otro factor de autenticación",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.6.r2.1",
+              "text": "Se requerirá un segundo factor tal como «algo que se tiene», es decir, un dispositivo, una contraseña de un solo uso (OTP, en inglés) como complemento a la contraseña de usuario, o «algo que se es»."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.6.r3.1",
+              "text": "Se emplearán certificados cualificados como mecanismo de autenticación."
+            },
+            {
+              "code": "op.acc.6.r3.2",
+              "text": "El uso del certificado estará protegido por un segundo factor, del tipo PIN o biométrico."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Certificados en dispositivo físico",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.6.r4.1",
+              "text": "Se emplearán certificados cualificados como mecanismo de autenticación, en soporte físico (tarjeta o similar) usando algoritmos, parámetros y dispositivos autorizados por el CCN."
+            },
+            {
+              "code": "op.acc.6.r4.2",
+              "text": "El uso del certificado estará protegido por un segundo factor, del tipo PIN o biométrico."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Registro",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.6.r5.1",
+              "text": "Se registrarán los accesos con éxito y los fallidos."
+            },
+            {
+              "code": "op.acc.6.r5.2",
+              "text": "Se informará al usuario del último acceso efectuado con su identidad."
+            }
+          ]
+        },
+        {
+          "code": "R6",
+          "name": "Limitación de la ventana de acceso",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.6.r6.1",
+              "text": "Se definirán aquellos puntos en los que el sistema requerirá una renovación de la autenticación del usuario, mediante identificación singular, no bastando con la sesión establecida."
+            }
+          ]
+        },
+        {
+          "code": "R7",
+          "name": "Suspensión por no utilización",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.6.r7.1",
+              "text": "Las credenciales se suspenderán tras un periodo definido de no utilización."
+            }
+          ]
+        },
+        {
+          "code": "R8",
+          "name": "Doble factor para acceso desde o a través de zonas no controladas",
+          "intro": [
+            "Se denomina «zona controlada» aquella que no es de acceso público, requiriéndose que el usuario, antes de tener acceso al equipo, se haya autenticado previamente de alguna forma (control de acceso a las instalaciones), diferente del mecanismo de autenticación lógica frente al sistema. Un ejemplo de zona no controlada es Internet."
+          ],
+          "items": [
+            {
+              "code": "op.acc.6.r8.1",
+              "text": "Para el acceso desde o a través de zonas no controladas se requerirá un doble factor de autenticación: R2, R3 o R4."
+            }
+          ]
+        },
+        {
+          "code": "R9",
+          "name": "Acceso remoto (todos los niveles)",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.acc.6.r9.1",
+              "text": "Será de aplicación la ITS de Interconexión de sistemas de información."
+            },
+            {
+              "code": "op.acc.6.r9.2",
+              "text": "El acceso remoto deberá considerar los siguientes aspectos:\na) Ser autorizado por la autoridad correspondiente.\nb) El tráfico deberá ser cifrado.\nc) Si la utilización no se produce de manera constante, el acceso remoto deberá encontrarse inhabilitado y habilitarse únicamente cuando sea necesario.\nd) Deberán recogerse registros de auditoría de este tipo de conexiones."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.exp.1",
+      "name": "Inventario de activos",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.exp.1.1",
+          "text": "Se mantendrá un inventario actualizado de todos los elementos del sistema, detallando su naturaleza e identificando a su responsable; es decir, la persona que toma las decisiones relativas al mismo."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Inventario de etiquetado",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.1.r1.1",
+              "text": "El etiquetado del equipamiento y del cableado formará parte del inventario."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Identificación periódica de activos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.1.r2.1",
+              "text": "Se dispondrá de herramientas que permitan visualizar de forma continua el estado de todos los equipos en la red, en particular, los servidores y los dispositivos de red y de comunicaciones."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Identificación de activos críticos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.1.r3.1",
+              "text": "Se dispondrá de herramientas que permitan categorizar los activos críticos por contexto de la organización y riesgos de seguridad."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Lista de componentes software",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.1.r4.1",
+              "text": "Se mantendrá actualizada una relación formal de los componentes software de terceros empleados en el despliegue del sistema. Esta lista incluirá librerías software y los servicios requeridos para su despliegue (plataforma o entorno operacional). El contenido de la lista de componentes será equivalente a lo requerido en [mp.sw.1.r5]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.exp.2",
+      "name": "Configuración de seguridad",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se configurarán los equipos previamente a su entrada en operación, de forma que:"
+      ],
+      "requirements": [
+        {
+          "code": "op.exp.2.1",
+          "text": "Se retiren cuentas y contraseñas estándar."
+        },
+        {
+          "code": "op.exp.2.2",
+          "text": "Se aplicará la regla de «mínima funcionalidad», es decir:\na) El sistema debe proporcionar la funcionalidad mínima imprescindible para que la organización alcance sus objetivos.\nb) No proporcionará funciones injustificadas (de operación, administración o auditoría) al objeto de reducir al mínimo su perímetro de exposición, eliminándose o desactivándose aquellas funciones que sean innecesarias o inadecuadas al fin que se persigue."
+        },
+        {
+          "code": "op.exp.2.3",
+          "text": "Se aplicará la regla de «seguridad por defecto», es decir:\na) Las medidas de seguridad serán respetuosas con el usuario y protegerán a éste, salvo que se exponga conscientemente a un riesgo.\nb) Para reducir la seguridad, el usuario tendrá que realizar acciones conscientes.\nc) El uso natural, en los casos que el usuario no ha consultado el manual, será un uso seguro."
+        },
+        {
+          "code": "op.exp.2.4",
+          "text": "Las máquinas virtuales estarán configuradas y gestionadas de un modo seguro. La gestión del parcheado, cuentas de usuarios, software antivirus, etc. se realizará como si se tratara de máquinas físicas, incluyendo la máquina anfitriona."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.exp.3",
+      "name": "Gestión de la configuración de seguridad",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se gestionará de forma continua la configuración de los componentes del sistema, de forma que:"
+      ],
+      "requirements": [
+        {
+          "code": "op.exp.3.1",
+          "text": "Se mantenga en todo momento la regla de \"funcionalidad mínima\" ([op.exp.2])."
+        },
+        {
+          "code": "op.exp.3.2",
+          "text": "Se mantenga en todo momento la regla de \"mínimo privilegio\" ([op.exp.2])."
+        },
+        {
+          "code": "op.exp.3.3",
+          "text": "El sistema se adapte a las nuevas necesidades, previamente autorizadas. (Ver [op.acc.4])."
+        },
+        {
+          "code": "op.exp.3.4",
+          "text": "El sistema reaccione a vulnerabilidades notificadas. (Ver [op.exp.4])."
+        },
+        {
+          "code": "op.exp.3.5",
+          "text": "El sistema reaccione a incidentes. (Ver [op.exp.7])."
+        },
+        {
+          "code": "op.exp.3.6",
+          "text": "La configuración de seguridad solamente podrá editarse por personal debidamente autorizado."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Mantenimiento regular de la configuración",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.3.r1.1",
+              "text": "Existirán configuraciones hardware/software, autorizadas y mantenidas regularmente, para los servidores, elementos de red y estaciones de trabajo."
+            },
+            {
+              "code": "op.exp.3.r1.2",
+              "text": "Se verificará periódicamente la configuración hardware/software del sistema para asegurar que no se han introducido ni instalado elementos no autorizados."
+            },
+            {
+              "code": "op.exp.3.r1.3",
+              "text": "Se mantendrá una lista de servicios autorizados para servidores y estaciones de trabajo."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Responsabilidad de la configuración",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.3.r2.1",
+              "text": "La configuración de seguridad del sistema operativo y aplicaciones, tanto de estaciones y servidores como de la electrónica de red del sistema, será responsabilidad de un número muy limitado de administradores del sistema."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Copias de seguridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.3.r3.1",
+              "text": "Se realizarán copias de seguridad de la configuración del sistema de forma que sea posible reconstruirlo en parte o en su totalidad tras un incidente."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Aplicación de la configuración",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.3.r4.1",
+              "text": "La configuración de seguridad del sistema operativo y de las aplicaciones se mantendrá actualizada a través de una aplicación o procedimiento manual que permita la instalación de las correspondientes modificaciones de versión y actualizaciones de seguridad oportunas."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Control del estado de seguridad de la Configuración",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.3.r5.1",
+              "text": "Se dispondrá de herramientas que permitan conocer de forma periódica el estado de seguridad de la configuración de los dispositivos de red y, en el caso de que resulte deficiente, permitir su corrección."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.exp.4",
+      "name": "Mantenimiento y actualizaciones de seguridad",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Para mantener el equipamiento físico y lógico que constituye el sistema, se aplicará lo siguiente:"
+      ],
+      "requirements": [
+        {
+          "code": "op.exp.4.1",
+          "text": "Se atenderá a las especificaciones de los fabricantes en lo relativo a instalación y mantenimiento de los sistemas, lo que incluirá un seguimiento continuo de los anuncios de defectos."
+        },
+        {
+          "code": "op.exp.4.2",
+          "text": "Se dispondrá de un procedimiento para analizar, priorizar y determinar cuándo aplicar las actualizaciones de seguridad, parches, mejoras y nuevas versiones. La priorización tendrá en cuenta la variación del riesgo en función de la implantación o no de la actualización."
+        },
+        {
+          "code": "op.exp.4.3",
+          "text": "El mantenimiento solo podrá realizarse por personal debidamente autorizado."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Pruebas en preproducción",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.4.r1.1",
+              "text": "Antes de poner en producción una nueva versión o una versión parcheada, se comprobará en un entorno de prueba controlado y consistente en configuración al entorno de producción, que la nueva instalación funciona correctamente y no disminuye la eficacia de las funciones necesarias para el trabajo diario."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Prevención de fallos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.4.r2.1",
+              "text": "Antes de la aplicación de las configuraciones, parches y actualizaciones de seguridad se preverá un mecanismo para revertirlos en caso de aparición de efectos adversos."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Actualizaciones y pruebas periódicas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.4.r3.1",
+              "text": "Se deberá comprobar de forma periódica la integridad del firmware utilizado en los dispositivos hardware del sistema (infraestructura de red, BIOS, etc.). La periodicidad de estas comprobaciones seguirá las recomendaciones de la Guía CCN-STIC que sea de aplicación."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Monitorización continua",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.4.r4.1",
+              "text": "Se desplegará a nivel de sistema una estrategia de monitorización continua de amenazas y vulnerabilidades. Esta estrategia detallará:\n1. Los indicadores críticos de seguridad a emplear.\n2. La política de aplicación de parches de seguridad de los componentes software relacionados en las listas de [op.exp.1.r4], [op.ext.3.r3] y [mp.sw.1.r5]).\n3. Los criterios de revisión regular y excepcional de las amenazas sobre el sistema."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.exp.5",
+      "name": "Gestión de cambios",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se mantendrá un control continuo de los cambios realizados en el sistema, de forma que:"
+      ],
+      "requirements": [
+        {
+          "code": "op.exp.5.1",
+          "text": "Los cambios se planificarán para reducir el impacto sobre la prestación de los servicios afectados. Para ello, todas las peticiones de cambio se registrarán asignando un número de referencia que permita su seguimiento, de forma equivalente al registro de los incidentes."
+        },
+        {
+          "code": "op.exp.5.2",
+          "text": "La información a registrar para cada petición de cambio será suficiente para que quien deba autorizarlos no tenga dudas al respecto y permita gestionarlo hasta su desestimación o implementación."
+        },
+        {
+          "code": "op.exp.5.3",
+          "text": "Las pruebas de preproducción, siempre que sea posible realizarlas, se efectuarán en equipos equivalentes a los de producción, al menos en los aspectos específicos del cambio."
+        },
+        {
+          "code": "op.exp.5.4",
+          "text": "Mediante un análisis de riesgos se determinará si los cambios son relevantes para la seguridad del sistema. Aquellos cambios que impliquen un riesgo de nivel ALTO deberán ser aprobados, explícitamente, de forma previa a su implantación, por el Responsable de la Seguridad."
+        },
+        {
+          "code": "op.exp.5.5",
+          "text": "Una vez implementado el cambio, se realizarán las pruebas de aceptación convenientes. Si son positivas, se actualizará la documentación de configuración (diagramas de red, manuales, el inventario, etc.), siempre que proceda."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Prevención de fallos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.5.r1.1",
+              "text": "Antes de la aplicación de los cambios, se deberá tener en cuenta la posibilidad de revertirlos en caso de la aparición de efectos adversos."
+            },
+            {
+              "code": "op.exp.5.r1.2",
+              "text": "Todos los fallos en el software y hardware deberán ser comunicados al responsable designado en la organización de la seguridad."
+            },
+            {
+              "code": "op.exp.5.r1.3",
+              "text": "Todos los cambios en el sistema deberán documentarse, incluyendo una valoración del impacto que dicho cambio supone en la seguridad del sistema."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.exp.6",
+      "name": "Protección frente a código dañino",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3 + R4",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.exp.6.1",
+          "text": "Se dispondrá de mecanismos de prevención y reacción frente a código dañino, incluyendo el correspondiente mantenimiento de acuerdo a las recomendaciones del fabricante."
+        },
+        {
+          "code": "op.exp.6.2",
+          "text": "Se instalará software de protección frente a código dañino en todos los equipos: puestos de usuario, servidores y elementos perimetrales."
+        },
+        {
+          "code": "op.exp.6.3",
+          "text": "Todo fichero procedente de fuentes externas será analizado antes de trabajar con él."
+        },
+        {
+          "code": "op.exp.6.4",
+          "text": "Las bases de datos de detección de código dañino permanecerán permanentemente actualizadas."
+        },
+        {
+          "code": "op.exp.6.5",
+          "text": "El software de detección de código dañino instalado en los puestos de usuario deberá estar configurado de forma adecuada e implementará protección en tiempo real de acuerdo a las recomendaciones del fabricante."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Escaneo periódico",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.6.r1.1",
+              "text": "Todo el sistema se escaneará regularmente para detectar código dañino."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Revisión preventiva del sistema",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.6.r2.1",
+              "text": "Las funciones críticas se analizarán al arrancar el sistema en prevención de modificaciones no autorizadas."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Lista blanca",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.6.r3.1",
+              "text": "Solamente se podrán ejecutar aquellas aplicaciones previamente autorizadas. Se implementará una lista blanca para impedir la ejecución de aplicaciones no autorizadas."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Capacidad de respuesta en caso de incidente",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.6.r4.1",
+              "text": "Se emplearán herramientas de seguridad orientadas a detectar, investigar y resolver actividades sospechosas en puestos de usuario y servidores (EDR - Endpoint Detection and Response)."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Configuración de la herramienta de detección de código dañino",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.6.r5.1",
+              "text": "El software de detección de código dañino permitirá realizar configuraciones avanzadas y revisar el sistema en el arranque y cada vez que se conecte un dispositivo extraíble."
+            },
+            {
+              "code": "op.exp.6.r5.2",
+              "text": "El software de detección de código dañino instalado en servidores y elementos perimetrales deberá estar configurado de forma adecuada e implementará protección en tiempo real de acuerdo a las recomendaciones del fabricante."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.exp.7",
+      "name": "Gestión de incidentes",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.exp.7.1",
+          "text": "Se dispondrá de un proceso integral para hacer frente a los incidentes que puedan tener un impacto en la seguridad del sistema, que incluya el informe de eventos de seguridad y debilidades, detallando los criterios de clasificación y el escalado de la notificación."
+        },
+        {
+          "code": "op.exp.7.2",
+          "text": "La gestión de incidentes que afecten a datos personales tendrá en cuenta lo dispuesto en el Reglamento General de Protección de Datos; la Ley Orgánica 3/2018, de 5 de diciembre, en especial su disposición adicional primera, así como el resto de normativa de aplicación, sin perjuicio de los requisitos establecidos en este real decreto."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Notificación",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.7.r1.1",
+              "text": "Se dispondrá de soluciones de ventanilla única para la notificación de incidentes al CCN-CERT, que permita la distribución de notificaciones a las diferentes entidades de manera federada, utilizando para ello dependencias administrativas jerárquicas."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Detección y Respuesta",
+          "intro": [
+            "El proceso integral para hacer frente a los incidentes que puedan tener un impacto en la seguridad del sistema ([op.exp.7.1]) deberá incluir:"
+          ],
+          "items": [
+            {
+              "code": "op.exp.7.r2.1",
+              "text": "Implantación de medidas urgentes, incluyendo la detención de servicios, el aislamiento del sistema afectado, la recogida de evidencias y protección de los registros, según convenga al caso."
+            },
+            {
+              "code": "op.exp.7.r2.2",
+              "text": "Asignación de recursos para investigar las causas, analizar las consecuencias y resolver el incidente."
+            },
+            {
+              "code": "op.exp.7.r2.3",
+              "text": "Informar del incidente a los responsables de la información y servicios afectados y de las actuaciones llevadas a cabo para su resolución."
+            },
+            {
+              "code": "op.exp.7.r2.4",
+              "text": "Medidas para:\na) Prevenir que se repita el incidente.\nb) Incluir en los procedimientos de usuario la identificación y forma de tratar el incidente.\nc) Actualizar, extender, mejorar u optimizar los procedimientos de resolución de incidentes."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Reconfiguración dinámica",
+          "intro": [
+            "La reconfiguración dinámica del sistema persigue detener, desviar o limitar ataques, acotando los daños."
+          ],
+          "items": [
+            {
+              "code": "op.exp.7.r3.1",
+              "text": "La reconfiguración dinámica incluye, por ejemplo, cambios en las reglas de los enrutadores (routers), listas de control de acceso, parámetros del sistema de detección / prevención de intrusiones y reglas en los cortafuegos y puertas de enlace, aislamiento de elementos críticos y aislamiento de las copias de seguridad."
+            },
+            {
+              "code": "op.exp.7.r3.2",
+              "text": "El organismo adaptará los procedimientos de reconfiguración dinámica reaccionando a los anuncios recibidos del CCN-CERT relativos a ciberamenazas sofisticadas y campañas de ataques."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Prevención y Respuesta Automática",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.7.r4.1",
+              "text": "Se dispondrá de herramientas que automaticen el proceso de prevención y respuesta mediante la detección e identificación de anomalías, la segmentación dinámica de la red para reducir la superficie de ataque, el aislamiento de dispositivos críticos, etc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.exp.8",
+      "name": "Registro de la actividad",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "T"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3 + R4",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3 + R4 + R5",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se registrarán las actividades en el sistema, de forma que:"
+      ],
+      "requirements": [
+        {
+          "code": "op.exp.8.1",
+          "text": "Se generará un registro de auditoría, que incluirá, al menos, el identificador del usuario o entidad asociado al evento, fecha y hora, sobre qué información se realiza el evento, tipo de evento y el resultado del evento (fallo o éxito), según la política de seguridad y los procedimientos asociados a la misma."
+        },
+        {
+          "code": "op.exp.8.2",
+          "text": "Se activarán los registros de actividad en los servidores."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Revisión de los registros",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.8.r1.1",
+              "text": "Se revisarán informalmente, de forma periódica, los registros de actividad, buscando patrones anormales."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Sincronización del reloj del sistema",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.8.r2.1",
+              "text": "El sistema deberá disponer de una referencia de tiempo (timestamp) para facilitar las funciones de registro de eventos y auditoría. La modificación de la referencia de tiempo del sistema será una función de administración y, en caso de realizarse su sincronización con otros dispositivos, deberán utilizarse mecanismos de autenticación e integridad."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Retención de registros",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.8.r3.1",
+              "text": "En la documentación de seguridad del sistema se deberán indicar los eventos de seguridad que serán auditados y el tiempo de retención de los registros antes de ser eliminados."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Control de acceso",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.8.r4.1",
+              "text": "Los registros de actividad y, en su caso, las copias de seguridad de los mismos, solamente podrán ser accedidos o eliminarse por personal debidamente autorizado."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Revisión automática y correlación de eventos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.8.r5.1",
+              "text": "El sistema deberá implementar herramientas para analizar y revisar la actividad del sistema y la información de auditoría, en búsqueda de comprometimientos de la seguridad posibles o reales."
+            },
+            {
+              "code": "op.exp.8.r5.2",
+              "text": "Se dispondrá de un sistema automático de recolección de registros, correlación de eventos y respuesta automática ante los mismos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.exp.9",
+      "name": "Registro de la gestión de incidentes",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se registrarán todas las actuaciones relacionadas con la gestión de incidentes, de forma que:"
+      ],
+      "requirements": [
+        {
+          "code": "op.exp.9.1",
+          "text": "Se registrarán los reportes iniciales, intermedios y finales de los incidentes, las actuaciones de emergencia y las modificaciones del sistema derivadas del incidente."
+        },
+        {
+          "code": "op.exp.9.2",
+          "text": "Se registrará aquella evidencia que pueda dirimirse en un ámbito jurisdiccional, especialmente cuando el incidente pueda comportar acciones disciplinarias sobre el personal interno, sobre proveedores externos o en la persecución de delitos. En la determinación de la composición y detalle de estas evidencias, se recurrirá a asesoramiento legal especializado."
+        },
+        {
+          "code": "op.exp.9.3",
+          "text": "Como consecuencia del análisis de los incidentes, se revisará la determinación de los eventos auditables."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.exp.10",
+      "name": "Protección de claves criptográficas",
+      "group": "op",
+      "subgroup": "op.exp",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.exp.10.1",
+          "text": "Las claves criptográficas se protegerán durante todo su ciclo de vida: (1) generación, (2) transporte al punto de explotación, (3) custodia durante la explotación, (4) archivo posterior a su retirada de explotación activa y (5) destrucción final."
+        },
+        {
+          "code": "op.exp.10.2",
+          "text": "Los medios de generación estarán aislados de los medios de explotación."
+        },
+        {
+          "code": "op.exp.10.3",
+          "text": "Las claves retiradas de operación que deban ser archivadas, lo serán en medios aislados de los de explotación."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Algoritmos autorizados",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.10.r1.1",
+              "text": "Se emplearán algoritmos y parámetros autorizados por el CCN."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Protección avanzada de claves criptográficas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.exp.10.r2.1",
+              "text": "Se emplearán cifradores que cumplan con los requisitos establecidos en la guía CCN-STIC que sea de aplicación."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.ext.1",
+      "name": "Contratación y acuerdos de nivel de servicio",
+      "group": "op",
+      "subgroup": "op.ext",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.ext.1.1",
+          "text": "Con anterioridad a la efectiva utilización de los recursos externos se establecerá contractualmente un Acuerdo de Nivel de Servicio, que incluirá las características del servicio prestado, lo que debe entenderse como «servicio mínimo admisible», así como, la responsabilidad del prestador y las consecuencias de eventuales incumplimientos."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.ext.2",
+      "name": "Gestión diaria",
+      "group": "op",
+      "subgroup": "op.ext",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se establecerá lo siguiente:"
+      ],
+      "requirements": [
+        {
+          "code": "op.ext.2.1",
+          "text": "Un sistema rutinario para medir el cumplimiento de las obligaciones de servicio, incluyendo el procedimiento para neutralizar cualquier desviación fuera del margen de tolerancia acordado ([op.ext.1])."
+        },
+        {
+          "code": "op.ext.2.2",
+          "text": "El mecanismo y los procedimientos de coordinación para llevar a cabo las tareas de mantenimiento de los sistemas comprendidos en el acuerdo, que contemplarán los supuestos de incidentes y desastres (ver [op.exp.7])."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.ext.3",
+      "name": "Protección de la cadena de suministro",
+      "group": "op",
+      "subgroup": "op.ext",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.ext.3.1",
+          "text": "Se analizará el impacto que puede tener sobre el sistema un incidente accidental o deliberado que tenga su origen en la cadena de suministro."
+        },
+        {
+          "code": "op.ext.3.2",
+          "text": "Se estimará el riesgo sobre el sistema por causa del impacto estimado en el punto anterior."
+        },
+        {
+          "code": "op.ext.3.3",
+          "text": "Se tomarán medidas de contención de los impactos estimados en los puntos anteriores."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Plan de contingencia",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.ext.3.r1.1",
+              "text": "El plan de continuidad de la organización deberá tener en cuenta la dependencia de proveedores externos críticos."
+            },
+            {
+              "code": "op.ext.3.r1.2",
+              "text": "Se deberán realizar pruebas o ejercicios de continuidad, incluyendo escenarios en los que falla un proveedor."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Sistema de gestión de la seguridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.ext.3.r2.1",
+              "text": "Se implementará un sistema de protección de los procesos y flujos de información en las relaciones en línea (online) entre los distintos integrantes de la cadena de suministro."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Lista de componentes software",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.ext.3.r3.1",
+              "text": "Se mantendrá actualizado un registro formal que contenga los detalles y las relaciones de la cadena de suministro de los diversos componentes utilizados en la construcción de programas informáticos, acorde a lo especificado en [mp.sw.1.r5]. Esta lista será proporcionada por el proveedor de la aplicación, librería o producto suministrado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.ext.4",
+      "name": "Interconexión de sistemas",
+      "group": "op",
+      "subgroup": "op.ext",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.ext.4.1",
+          "text": "Todos los intercambios de información y prestación de servicios con otros sistemas deberán ser objeto de una autorización previa. Todo flujo de información estará prohibido salvo autorización expresa."
+        },
+        {
+          "code": "op.ext.4.2",
+          "text": "Para cada interconexión se documentará explícitamente: las características de la interfaz, los requisitos de seguridad y protección de datos y la naturaleza de la información intercambiada."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Coordinación de actividades",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.ext.4.r1.1",
+              "text": "Cuando se interconecten sistemas en los que la identificación, autenticación y autorización tengan lugar en diferentes dominios de seguridad, bajo distintas responsabilidades, las medidas de seguridad locales se acompañarán de los correspondientes mecanismos y procedimientos de coordinación para la atribución y ejercicio efectivos de las responsabilidades de cada sistema."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.nub.1",
+      "name": "Protección de servicios en la nube",
+      "group": "op",
+      "subgroup": "op.nub",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.nub.1.1",
+          "text": "Los sistemas que suministran un servicio en la nube a organismos del sector público deberán cumplir con el conjunto de medidas de seguridad en función del modelo de servicio en la nube que presten: Software como Servicio (Software as a Service, SaaS), Plataforma como Servicio (Platform as a Service, PaaS) e Infraestructura como Servicio (Infrastructure as a Service, IaaS) definidas en las guías CCN-STIC que sean de aplicación."
+        },
+        {
+          "code": "op.nub.1.2",
+          "text": "Cuando se utilicen servicios en la nube suministrados por terceros, los sistemas de información que los soportan deberán ser conformes con el ENS o cumplir con las medidas desarrolladas en una guía CCN-STIC que incluirá, entre otros, requisitos relativos a:\na) Auditoría de pruebas de penetración (pentesting).\nb) Transparencia.\nc) Cifrado y gestión de claves.\nd) Jurisdicción de los datos."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Servicios certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.nub.1.r1.1",
+              "text": "Cuando se utilicen servicios en la nube suministrados por terceros, estos deberán estar certificados bajo una metodología de certificación reconocida por el Organismo de Certificación del Esquema Nacional de Evaluación y Certificación de Seguridad de las Tecnologías de la Información."
+            },
+            {
+              "code": "op.nub.1.r1.2",
+              "text": "Si el servicio en la nube es un servicio de seguridad deberá cumplir con los requisitos establecidos en [op.pl.5]."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Guías de Configuración de Seguridad Específicas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.nub.1.r2.1",
+              "text": "La configuración de seguridad de los sistemas que proporcionan estos servicios deberá realizarse según la correspondiente guía CCN-STIC de Configuración de Seguridad Específica, orientadas tanto al usuario como al proveedor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.cont.1",
+      "name": "Análisis de impacto",
+      "group": "op",
+      "subgroup": "op.cont",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.cont.1.1",
+          "text": "Se realizará un análisis de impacto que permita determinar los requisitos de disponibilidad de cada servicio (impacto de una interrupción durante un periodo de tiempo determinado), así como los elementos que son críticos para la prestación de cada servicio."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.cont.2",
+      "name": "Plan de continuidad",
+      "group": "op",
+      "subgroup": "op.cont",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se desarrollará un plan de continuidad que establezca las acciones a ejecutar en caso de interrupción de los servicios prestados con los medios habituales. Dicho plan contemplará los siguientes aspectos:"
+      ],
+      "requirements": [
+        {
+          "code": "op.cont.2.1",
+          "text": "Se identificarán funciones, responsabilidades y actividades a realizar."
+        },
+        {
+          "code": "op.cont.2.2",
+          "text": "Existirá una previsión para coordinar la entrada en servicio de los medios alternativos de forma que se garantice poder seguir prestando los servicios esenciales de la organización."
+        },
+        {
+          "code": "op.cont.2.3",
+          "text": "Todos los medios alternativos estarán planificados y materializados en acuerdos o contratos con los proveedores correspondientes."
+        },
+        {
+          "code": "op.cont.2.4",
+          "text": "Las personas afectadas por el plan recibirán formación específica relativa a su papel en dicho plan."
+        },
+        {
+          "code": "op.cont.2.5",
+          "text": "El plan de continuidad será parte integral y armónica de los planes de continuidad de la organización en otras materias ajenas a la seguridad."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Plan de emergencia y contingencia",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.cont.2.r1.1",
+              "text": "Cuando se determine la necesidad de continuidad de los sistemas, deberá existir un plan de emergencia y contingencia en consonancia. En función del análisis de Impacto, se determinarán los aspectos a cubrir."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Comprobación de integridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.cont.2.r2.1",
+              "text": "Ante una caída o discontinuidad del sistema, se deberá comprobar la integridad del sistema operativo, del firmware y de los ficheros de configuración."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.cont.3",
+      "name": "Pruebas periódicas",
+      "group": "op",
+      "subgroup": "op.cont",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.cont.3.1",
+          "text": "Se realizarán pruebas periódicas para localizar y, en su caso, corregir los errores o deficiencias que puedan existir en el plan de continuidad."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "op.cont.4",
+      "name": "Medios alternativos",
+      "group": "op",
+      "subgroup": "op.cont",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.cont.4.1",
+          "text": "Estará prevista la disponibilidad de medios alternativos para poder seguir prestando servicio cuando los medios habituales no estén disponibles. En concreto, se cubrirán los siguientes elementos del sistema:\na) Servicios contratados a terceros.\nb) Instalaciones alternativas.\nc) Personal alternativo.\nd) Equipamiento informático alternativo.\ne) Medios de comunicación alternativos."
+        },
+        {
+          "code": "op.cont.4.2",
+          "text": "Se establecerá un tiempo máximo para que los medios alternativos entren en funcionamiento."
+        },
+        {
+          "code": "op.cont.4.3",
+          "text": "Los medios alternativos estarán sometidos a las mismas garantías de seguridad que los originales."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Automatización de la transición a medios alternativos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.cont.4.r1.1",
+              "text": "El sistema dispondrá de elementos hardware o software que permitan la transferencia de los servicios automáticamente a los medios alternativos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.mon.1",
+      "name": "Detección de intrusión",
+      "group": "op",
+      "subgroup": "op.mon",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.mon.1.1",
+          "text": "Se dispondrá de herramientas de detección o prevención de intrusiones."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Detección basada en reglas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.1.r1.1",
+              "text": "El sistema dispondrá de herramientas de detección o prevención de intrusiones basadas en reglas."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Procedimientos de respuesta",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.1.r2.1",
+              "text": "Existirán procedimientos de respuesta a las alertas generadas por el sistema de detección o prevención de intrusiones."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Acciones predeterminadas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.1.r3.1",
+              "text": "El sistema ejecutará automáticamente acciones predeterminadas de respuesta a las alertas generadas. Esto puede incluir la finalización del proceso que está ocasionando la alerta, la inhabilitación de determinados servicios, la desconexión de usuarios y el bloqueo de cuentas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.mon.2",
+      "name": "Sistema de métricas",
+      "group": "op",
+      "subgroup": "op.mon",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.mon.2.1",
+          "text": "Atendiendo a la categoría de seguridad del sistema, se recopilarán los datos necesarios para conocer el grado de implantación de las medidas de seguridad que resulten aplicables y, en su caso, para proveer el informe anual requerido por el artículo 32."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Efectividad del sistema de gestión de incidentes",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.2.r1.1",
+              "text": "Se recopilarán los datos precisos que posibiliten evaluar el comportamiento del sistema de gestión de incidentes, de acuerdo con la Instrucción Técnica de Seguridad de Notificación de Incidentes de Seguridad y con la correspondiente guía CCN-STIC."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Eficiencia del sistema de gestión de la seguridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.2.r2.1",
+              "text": "Se recopilarán los datos precisos para conocer la eficiencia del sistema de seguridad, en relación con los recursos consumidos, en términos de horas y presupuesto."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "op.mon.3",
+      "name": "Vigilancia",
+      "group": "op",
+      "subgroup": "op.mon",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3 + R4 + R5 + R6",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "R6"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "op.mon.3.1",
+          "text": "Se dispondrá de un sistema automático de recolección de eventos de seguridad."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Correlación de eventos",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.3.r1.1",
+              "text": "Se dispondrá de un sistema automático de recolección de eventos de seguridad que permita la correlación de los mismos."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Análisis dinámico",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.3.r2.1",
+              "text": "Se dispondrá de soluciones de vigilancia que permitan determinar la superficie de exposición con relación a vulnerabilidades y deficiencias de configuración."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Ciberamenazas avanzadas",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.3.r3.1",
+              "text": "Se dispondrá de sistemas para detección de amenazas avanzadas y comportamientos anómalos."
+            },
+            {
+              "code": "op.mon.3.r3.2",
+              "text": "Se dispondrá de sistemas para la detección de amenazas persistentes avanzadas (Advanced Persistent Threat, APT) mediante la detección de anomalías significativas en el tráfico de la red."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Observatorios digitales",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.3.r4.1",
+              "text": "Se dispondrá de observatorios digitales con fines de cibervigilancia dedicados a la detección y seguimiento de anomalías que pudieran representar indicadores de amenaza en contenidos digitales."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Minería de datos",
+          "intro": [
+            "Se aplicarán medidas para prevenir, detectar y reaccionar frente a intentos de minería de datos:"
+          ],
+          "items": [
+            {
+              "code": "op.mon.3.r5.1",
+              "text": "Limitación de las consultas, monitorizando volumen y frecuencia."
+            },
+            {
+              "code": "op.mon.3.r5.2",
+              "text": "Alerta a los administradores de seguridad de comportamientos sospechosos en tiempo real."
+            }
+          ]
+        },
+        {
+          "code": "R6",
+          "name": "Inspecciones de seguridad",
+          "intro": [
+            "Periódicamente, o tras incidentes que hayan desvelado vulnerabilidades del sistema nuevas o subestimadas, se realizarán las siguientes inspecciones:"
+          ],
+          "items": [
+            {
+              "code": "op.mon.3.r6.1",
+              "text": "Verificación de configuración."
+            },
+            {
+              "code": "op.mon.3.r6.2",
+              "text": "Análisis de vulnerabilidades."
+            },
+            {
+              "code": "op.mon.3.r6.3",
+              "text": "Pruebas de penetración."
+            }
+          ]
+        },
+        {
+          "code": "R7",
+          "name": "Interconexiones",
+          "intro": [],
+          "items": [
+            {
+              "code": "op.mon.3.r7.1",
+              "text": "En las interconexiones que lo requieran se aplicarán controles en los flujos de intercambio de información a través del uso de metadatos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.if.1",
+      "name": "Áreas separadas y con control de acceso",
+      "group": "mp",
+      "subgroup": "mp.if",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.if.1.1",
+          "text": "El equipamiento del Centro de Proceso de Datos (CPD) se instalará, en la medida de lo posible, en áreas separadas, específicas para su función."
+        },
+        {
+          "code": "mp.if.1.2",
+          "text": "Se controlarán los accesos a las áreas indicadas de forma que sólo se pueda acceder por las entradas previstas."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.if.2",
+      "name": "Identificación de las personas",
+      "group": "mp",
+      "subgroup": "mp.if",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.if.2.1",
+          "text": "El procedimiento de control de acceso identificará a las personas que accedan a los locales donde hay equipamiento esencial que forme parte del sistema de información del CPD, registrando las correspondientes entradas y salidas."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.if.3",
+      "name": "Acondicionamiento de los locales",
+      "group": "mp",
+      "subgroup": "mp.if",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Los locales donde se ubiquen los sistemas de información y sus componentes esenciales dispondrán de elementos adecuados para el eficaz funcionamiento del equipamiento allí instalado, y, en especial, para asegurar:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.if.3.1",
+          "text": "Las condiciones de temperatura y humedad."
+        },
+        {
+          "code": "mp.if.3.2",
+          "text": "La protección frente a las amenazas identificadas en el análisis de riesgos."
+        },
+        {
+          "code": "mp.if.3.3",
+          "text": "La protección del cableado frente a incidentes fortuitos o deliberados."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.if.4",
+      "name": "Energía eléctrica",
+      "group": "mp",
+      "subgroup": "mp.if",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.if.4.1",
+          "text": "Los locales donde se ubiquen los sistemas de información y sus componentes esenciales dispondrán de tomas de energía eléctrica, de modo que se garantice el suministro y el correcto funcionamiento de las luces de emergencia."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Suministro eléctrico de emergencia",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.if.4.r1.1",
+              "text": "En caso de fallo del suministro principal, el abastecimiento eléctrico deberá estar garantizado durante el tiempo suficiente para una terminación ordenada de los procesos y la salvaguarda de la información."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.if.5",
+      "name": "Protección frente a incendios",
+      "group": "mp",
+      "subgroup": "mp.if",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.if.5.1",
+          "text": "Los locales donde se ubiquen los sistemas de información y sus componentes esenciales se protegerán frente a incendios atendiendo, al menos, a la normativa industrial de aplicación."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.if.6",
+      "name": "Protección frente a inundaciones",
+      "group": "mp",
+      "subgroup": "mp.if",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.if.6.1",
+          "text": "Los locales donde se ubiquen los sistemas de información y sus componentes esenciales se protegerán frente a incidentes causados por el agua."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.if.7",
+      "name": "Registro de entrada y salida de equipamiento",
+      "group": "mp",
+      "subgroup": "mp.if",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.if.7.1",
+          "text": "Se llevará un registro pormenorizado de cualquier entrada y salida de equipamiento esencial, incluyendo la identificación de la persona que autoriza el movimiento."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.per.1",
+      "name": "Caracterización del puesto de trabajo",
+      "group": "mp",
+      "subgroup": "mp.per",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.per.1.1",
+          "text": "Para cada puesto de trabajo, relacionado directamente con el manejo de información o servicios, se definirán las responsabilidades en materia de seguridad, que estarán basadas en el análisis de riesgos."
+        },
+        {
+          "code": "mp.per.1.2",
+          "text": "Se definirán los requisitos que deben satisfacer las personas que vayan a ocupar el puesto de trabajo, en particular, en términos de confidencialidad. Dichos requisitos se tendrán en cuenta en la selección de la persona que vaya a ocupar el puesto, incluyendo la verificación de sus antecedentes laborales, formación y otras referencias, de conformidad con el ordenamiento jurídico y el respeto a los derechos fundamentales."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Habilitación Personal de Seguridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.per.1.r1.1",
+              "text": "Los administradores de seguridad/sistema tendrán una Habilitación Personal de Seguridad (HPS) otorgada por la autoridad competente, como consecuencia de los resultados del análisis de riesgos previo o como requisito de seguridad de un sistema específico."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.per.2",
+      "name": "Deberes y obligaciones",
+      "group": "mp",
+      "subgroup": "mp.per",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se informará a cada persona que trabaje en el sistema de los deberes y responsabilidades de su puesto de trabajo en materia de seguridad, contemplando:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.per.2.1",
+          "text": "Las medidas disciplinarias a que haya lugar."
+        },
+        {
+          "code": "mp.per.2.2",
+          "text": "Contemplando tanto el periodo durante el cual se desempeña el puesto, como las obligaciones en caso de término de la asignación, o traslado a otro puesto de trabajo."
+        },
+        {
+          "code": "mp.per.2.3",
+          "text": "El deber de confidencialidad respecto de los datos a los que tenga acceso, tanto durante el periodo que esté adscrito al puesto de trabajo, como posteriormente a su terminación."
+        },
+        {
+          "code": "mp.per.2.4",
+          "text": "En caso de personal contratado a través de un tercero:\n• [mp.per.2.4.1] Se establecerán los deberes y obligaciones de cada parte y del personal contratado.\n• [mp.per.2.4.2] Se establecerá el procedimiento de resolución de incidentes relacionados con el incumplimiento de las obligaciones."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Confirmación expresa",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.per.2.r1.1",
+              "text": "Se ha de obtener la confirmación expresa de que los usuarios conocen las instrucciones de seguridad necesarias y obligatorias y su aceptación, así como los procedimientos necesarios para llevarlas a cabo de manera adecuada."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.per.3",
+      "name": "Concienciación",
+      "group": "mp",
+      "subgroup": "mp.per",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se realizarán las acciones necesarias para concienciar regularmente al personal acerca de su papel y responsabilidad para que la seguridad del sistema alcance los niveles exigidos. En particular, se recordará periódicamente:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.per.3.1",
+          "text": "La normativa de seguridad relativa al buen uso de los equipos o sistemas y las técnicas de ingeniería social más habituales."
+        },
+        {
+          "code": "mp.per.3.2",
+          "text": "La identificación de incidentes, actividades o comportamientos sospechosos que deban ser reportados para su tratamiento por personal especializado."
+        },
+        {
+          "code": "mp.per.3.3",
+          "text": "El procedimiento para informar sobre incidentes de seguridad, sean reales o falsas alarmas."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.per.4",
+      "name": "Formación",
+      "group": "mp",
+      "subgroup": "mp.per",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.per.4.1",
+          "text": "Se formará regularmente al personal en aquellas materias relativas a seguridad de la información que requiera el desempeño de sus funciones, en particular en lo relativo a:\na) Configuración de sistemas.\nb) Detección y reacción ante incidentes.\nc) Gestión de la información en cualquier soporte en el que se encuentre. Se cubrirán al menos las siguientes actividades: almacenamiento, transferencia, copias, distribución y destrucción.\nAdemás, se evaluará la eficacia de las acciones formativas llevadas a cabo."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.eq.1",
+      "name": "Puesto de trabajo despejado",
+      "group": "mp",
+      "subgroup": "mp.eq",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.eq.1.1",
+          "text": "Los puestos de trabajo permanecerán despejados, sin que exista material distinto del necesario en cada momento."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Almacenamiento del material",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.eq.1.r1.1",
+              "text": "Una vez usado, y siempre que sea factible, el material se almacenará en lugar cerrado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.eq.2",
+      "name": "Bloqueo de puesto de trabajo",
+      "group": "mp",
+      "subgroup": "mp.eq",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.eq.2.1",
+          "text": "El puesto de trabajo se bloqueará al cabo de un tiempo prudencial de inactividad, requiriendo una nueva autenticación del usuario para reanudar la actividad en curso."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Cierre de sesiones",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.eq.2.r1.1",
+              "text": "Pasado un cierto tiempo, superior al anterior, se cancelarán las sesiones abiertas desde dicho puesto de trabajo.\nUna Guía CCN-STIC concretará la implementación de la configuración de seguridad adaptada a la categorización del sistema o perfil de cumplimiento asociado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.eq.3",
+      "name": "Protección de dispositivos portátiles",
+      "group": "mp",
+      "subgroup": "mp.eq",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Los equipos (ordenadores portátiles, tabletas, etc.) que sean susceptibles de salir de las instalaciones de la organización y no puedan beneficiarse de la protección física correspondiente, con un riesgo manifiesto de pérdida o robo, serán protegidos adecuadamente.",
+        "Sin perjuicio de las medidas generales que les afecten, se adoptarán las siguientes:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.eq.3.1",
+          "text": "Se llevará un inventario de dispositivos portátiles junto con una identificación de la persona responsable de cada uno de ellos y un control regular de que está positivamente bajo su control."
+        },
+        {
+          "code": "mp.eq.3.2",
+          "text": "Se establecerá un procedimiento operativo de seguridad para informar al servicio de gestión de incidentes de pérdidas o sustracciones."
+        },
+        {
+          "code": "mp.eq.3.3",
+          "text": "Cuando un dispositivo portátil se conecte remotamente a través de redes que no están bajo el estricto control de la organización, el ámbito de operación del servidor limitará la información y los servicios accesibles a los mínimos imprescindibles, requiriendo autorización previa de los responsables de la información y los servicios afectados. Este punto es de aplicación a conexiones a través de internet y otras redes que no sean de confianza."
+        },
+        {
+          "code": "mp.eq.3.4",
+          "text": "Se evitará, en la medida de lo posible, que el dispositivo portátil contenga claves de acceso remoto a la organización que no sean imprescindibles. Se considerarán claves de acceso remoto aquellas que sean capaces de habilitar un acceso a otros equipos de la organización u otras de naturaleza análoga."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Cifrado del disco",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.eq.3.r1.1",
+              "text": "Se protegerá el dispositivo portátil mediante cifrado del disco duro cuando el nivel de confidencialidad de la información almacenada en el mismo sea de nivel MEDIO."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Entornos protegidos",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.eq.3.r2.1",
+              "text": "El uso de dispositivos portátiles fuera de las instalaciones de la organización se restringirá a entornos protegidos, donde el acceso sea controlado y a salvo de hurtos y miradas indiscretas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.eq.4",
+      "name": "Otros dispositivos conectados a la red",
+      "group": "mp",
+      "subgroup": "mp.eq",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.eq.4.1",
+          "text": "Los dispositivos presentes en el sistema deberán contar con una configuración de seguridad adecuada de manera que se garantice el control del flujo definido de entrada y salida de la información."
+        },
+        {
+          "code": "mp.eq.4.2",
+          "text": "Los dispositivos presentes en la red que dispongan de algún tipo de almacenamiento temporal o permanente de información proporcionarán la funcionalidad necesaria para eliminar información de soportes de información. (Ver [mp.si.5])."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Productos certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.eq.4.r1.1",
+              "text": "Se usarán, cuando sea posible, productos o servicios que cumplan lo establecido en [op.pl.5]."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Control de dispositivos conectados a la red",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.eq.4.r2.1",
+              "text": "Se dispondrá de soluciones que permitan visualizar los dispositivos presentes en la red, controlar su conexión/desconexión a la misma y verificar su configuración de seguridad."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.com.1",
+      "name": "Perímetro seguro",
+      "group": "mp",
+      "subgroup": "mp.com",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.com.1.1",
+          "text": "Se dispondrá de un sistema de protección perimetral que separe la red interna del exterior. Todo el tráfico deberá atravesar dicho sistema."
+        },
+        {
+          "code": "mp.com.1.2",
+          "text": "Todos los flujos de información a través del perímetro deben estar autorizados previamente.\nLa Instrucción Técnica de Seguridad de Interconexión de Sistemas de Información determinará los requisitos establecidos en el perímetro que han de cumplir todos los componentes del sistema en función de la categoría."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.com.2",
+      "name": "Protección de la confidencialidad",
+      "group": "mp",
+      "subgroup": "mp.com",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.com.2.1",
+          "text": "Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Algoritmos y parámetros autorizados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.2.r1.1",
+              "text": "Se emplearán algoritmos y parámetros autorizados por el CCN."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Dispositivos hardware",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.2.r2.1",
+              "text": "Se emplearán, dispositivos hardware en el establecimiento y utilización de la red privada virtual."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Productos certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.2.r3.1",
+              "text": "Se usarán productos o servicios que cumplan lo establecido en [op.pl.5]."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Cifradores",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.2.r4.1",
+              "text": "Se emplearán cifradores que cumplan con los requisitos establecidos en la guía CCN-STIC que sea de aplicación."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Cifrado de información especialmente sensible",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.2.r5.1",
+              "text": "Se cifrará toda la información transmitida."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.com.3",
+      "name": "Protección de la integridad y de la autenticidad",
+      "group": "mp",
+      "subgroup": "mp.com",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "I",
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3 + R4",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.com.3.1",
+          "text": "En comunicaciones con puntos exteriores al dominio propio de seguridad, se asegurará la autenticidad del otro extremo del canal de comunicación antes de intercambiar información. (Ver [op.acc.5])."
+        },
+        {
+          "code": "mp.com.3.2",
+          "text": "Se prevendrán ataques activos garantizando que al ser detectados se activarán los procedimientos previstos de tratamiento del incidente. Se considerarán ataques activos:\na) La alteración de la información en tránsito.\nb) La inyección de información espuria.\nc) El secuestro de la sesión por una tercera parte."
+        },
+        {
+          "code": "mp.com.3.3",
+          "text": "Se aceptará cualquier mecanismo de identificación y autenticación de los previstos en el ordenamiento jurídico y en la normativa de aplicación."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Redes privadas virtuales",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.3.r1.1",
+              "text": "Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Algoritmos y parámetros autorizados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.3.r2.1",
+              "text": "Se emplearán algoritmos y parámetros autorizados por el CCN."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Dispositivos hardware",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.3.r3.1",
+              "text": "Se recomienda emplear dispositivos hardware en el establecimiento y utilización de la red privada virtual."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Productos certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.3.r4.1",
+              "text": "Se emplearán productos certificados conforme a lo establecido en [op.pl.5]."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Cifradores",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.3.r5.1",
+              "text": "Se emplearán cifradores que cumplan con los requisitos establecidos en la guía CCN-STIC que sea de aplicación."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.com.4",
+      "name": "Separación de flujos de información en la red",
+      "group": "mp",
+      "subgroup": "mp.com",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ [R1 o R2 o R3]",
+          "reinforcements": [],
+          "reinforcement_choices": [
+            [
+              "R1",
+              "R2",
+              "R3"
+            ]
+          ]
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ [R2 o R3] + R4",
+          "reinforcements": [
+            "R4"
+          ],
+          "reinforcement_choices": [
+            [
+              "R2",
+              "R3"
+            ]
+          ]
+        }
+      },
+      "requirements_intro": [
+        "Los flujos de información se separarán en segmentos de forma que:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.com.4.1",
+          "text": "El tráfico por la red se segregará para que cada equipo solamente tenga acceso a la información que necesita."
+        },
+        {
+          "code": "mp.com.4.2",
+          "text": "Si se emplean comunicaciones inalámbricas, será en un segmento separado."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Segmentación lógica básica",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.4.r1.1",
+              "text": "Los segmentos de red se implementarán por medio de redes de área local virtuales (Virtual Local Area Network, VLAN)."
+            },
+            {
+              "code": "mp.com.4.r1.2",
+              "text": "La red que conforma el sistema deberá segregarse en distintas subredes contemplando como mínimo:\n• Usuarios.\n• Servicios.\n• Administración."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Segmentación lógica avanzada",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.4.r2.1",
+              "text": "Los segmentos de red se implementarán por medio de redes privadas virtuales (Virtual Private Network, VPN)."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Segmentación física",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.4.r3.1",
+              "text": "Los segmentos de red se implementarán con medios físicos separados."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Puntos de interconexión",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.com.4.r4.1",
+              "text": "Control de entrada de los usuarios que llegan a cada segmento y control de entrada y salida de la información disponible en cada segmento."
+            },
+            {
+              "code": "mp.com.4.r4.2",
+              "text": "El punto de interconexión estará particularmente asegurado, mantenido y monitorizado, (como en [mp.com.1])."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.si.1",
+      "name": "Marcado de soportes",
+      "group": "mp",
+      "subgroup": "mp.si",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.si.1.1",
+          "text": "Los soportes de información (papel impreso, documentos electrónicos, contenidos multimedia -vídeos, cursos, presentaciones- etc.) que contengan información que según [mp.info.2] deba protegerse con medidas de seguridad específicas, llevarán las marcas o metadatos correspondientes que indiquen el nivel de seguridad de la información contenida de mayor calificación."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Marca de agua digital",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.si.1.r1.1",
+              "text": "La política de seguridad de la organización definirá marcas de agua para asegurar el uso adecuado de la información que se maneja."
+            },
+            {
+              "code": "mp.si.1.r1.2",
+              "text": "Los soportes de información digital (documentos electrónicos, material multimedia, etc.) podrán incluir una marca de agua según la política de seguridad."
+            },
+            {
+              "code": "mp.si.1.r1.3",
+              "text": "Los equipos o dispositivos a través de los que se accede a aplicaciones, escritorios remotos o virtuales, datos, etc., presentarán una marca de agua en pantalla según la política de seguridad."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.si.2",
+      "name": "Criptografía",
+      "group": "mp",
+      "subgroup": "mp.si",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C",
+        "I"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.si.2.1",
+          "text": "Se usarán mecanismos criptográficos que garanticen la confidencialidad y la integridad de la información contenida."
+        },
+        {
+          "code": "mp.si.2.2",
+          "text": "Se emplearán algoritmos y parámetros autorizados por el CCN."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Productos certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.si.2.r1.1",
+              "text": "Se emplearán productos certificados conforme a lo establecido en [op.pl.5]."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Copias de seguridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.si.2.r2.1",
+              "text": "Las copias se seguridad se cifrarán utilizando algoritmos y parámetros autorizados por el CCN."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.si.3",
+      "name": "Custodia",
+      "group": "mp",
+      "subgroup": "mp.si",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.si.3.1",
+          "text": "Se aplicará la debida diligencia y control a los soportes de información que permanecen bajo la responsabilidad de la organización, garantizando el control de acceso con medidas físicas ([mp.if.1] y [mp.if.7]) o lógicas ([mp.si.2])."
+        },
+        {
+          "code": "mp.si.3.2",
+          "text": "Se respetarán las exigencias de mantenimiento del fabricante, en especial, en lo referente a temperatura, humedad y otros agentes medioambientales."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.si.4",
+      "name": "Transporte",
+      "group": "mp",
+      "subgroup": "mp.si",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.si.4.1",
+          "text": "Se dispondrá de un registro de entrada/salida que identifique al transportista que entrega/recibe el soporte."
+        },
+        {
+          "code": "mp.si.4.2",
+          "text": "Se dispondrá de un procedimiento rutinario que coteje las salidas con las llegadas y levante las alarmas pertinentes cuando se detecte algún incidente."
+        },
+        {
+          "code": "mp.si.4.3",
+          "text": "Se utilizarán los medios de protección criptográfica ([mp.si.2]) correspondientes al mayor nivel de seguridad de la información contenida."
+        },
+        {
+          "code": "mp.si.4.4",
+          "text": "Se gestionarán las claves según [op.exp.10]."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.si.5",
+      "name": "Borrado y destrucción",
+      "group": "mp",
+      "subgroup": "mp.si",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.si.5.1",
+          "text": "Los soportes que vayan a ser reutilizados para otra información o liberados a otra organización serán objeto del borrado seguro de su contenido que no permita su recuperación. Cuando la naturaleza del soporte no permita un borrado seguro, el soporte no podrá ser reutilizado en ningún otro sistema.\nLas guías CCN-STIC del CCN precisarán los criterios para definir como seguro un mecanismo de borrado o de destrucción, en función de la sensibilidad de la información almacenada en el dispositivo."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Productos certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.si.5.r1.1",
+              "text": "Se usarán productos o servicios que cumplan lo establecido en [op.pl.5]."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Destrucción de soportes",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.si.5.r2.1",
+              "text": "Una vez finalizado el ciclo de vida del soporte de información, deberá ser destruido de forma segura conforme a los criterios establecidos por el CCN."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.sw.1",
+      "name": "Desarrollo de aplicaciones",
+      "group": "mp",
+      "subgroup": "mp.sw",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3 + R4",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3 + R4",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.sw.1.1",
+          "text": "El desarrollo de aplicaciones se realizará sobre un sistema diferente y separado del de producción, no debiendo existir herramientas o datos de desarrollo en el entorno de producción, ni datos de producción en el de desarrollo."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Mínimo privilegio",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.sw.1.r1.1",
+              "text": "Las aplicaciones se desarrollarán respetando el principio de mínimo privilegio, accediendo únicamente a los recursos imprescindibles para su función, y con los privilegios que sean indispensables."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Metodología de desarrollo seguro",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.sw.1.r2.1",
+              "text": "Se aplicará una metodología de desarrollo seguro reconocida que:\na) Tendrá en consideración los aspectos de seguridad a lo largo de todo el ciclo de vida.\nb) Incluirá normas de programación segura, especialmente: control de asignación y liberación de memoria, desbordamiento de memoria (overflow).\nc) Tratará específicamente los datos usados en pruebas.\nd) Permitirá la inspección del código fuente."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Seguridad desde el diseño",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.sw.1.r3.1",
+              "text": "Los siguientes elementos serán parte integral del diseño del sistema:\na) Los mecanismos de identificación y autenticación.\nb) Los mecanismos de protección de la información tratada.\nc) La generación y tratamiento de pistas de auditoría."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Datos de pruebas",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.sw.1.r4.1",
+              "text": "Preferiblemente, las pruebas previas a la implantación o modificación de los sistemas de información no se realizarán con datos reales. En caso de que fuese necesario recurrir a datos reales se garantizará el nivel de seguridad correspondiente."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Lista de componentes software",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.sw.1.r5.1",
+              "text": "El desarrollador elaborará y mantendrá actualizada una relación formal de los componentes software de terceros empleados en la aplicación o producto. Se mantendrá un histórico de los componentes utilizados en las diferentes versiones del software. El contenido mínimo de la lista de componentes, que contendrá, al menos, la identificación del componente, el fabricante y la versión empleada, se concretará en una guía CCN-STIC del CCN."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.sw.2",
+      "name": "Aceptación y puesta en servicio",
+      "group": "mp",
+      "subgroup": "mp.sw",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Antes de pasar a producción se comprobará el correcto funcionamiento de la aplicación."
+      ],
+      "requirements": [
+        {
+          "code": "mp.sw.2.1",
+          "text": "Se comprobará que:\na) Se cumplen los criterios de aceptación en materia de seguridad.\nb) No se deteriora la seguridad de otros componentes del servicio."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Pruebas",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.sw.2.r1.1",
+              "text": "Las pruebas se realizarán en un entorno aislado (pre-producción)."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Inspección de código fuente",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.sw.2.r2.1",
+              "text": "Se realizará una auditoría de código fuente."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.info.1",
+      "name": "Datos personales",
+      "group": "mp",
+      "subgroup": "mp.info",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.info.1.1",
+          "text": "Cuando el sistema trate datos personales, el responsable de seguridad recogerá los requisitos de protección de datos que sean fijados por el responsable o por el encargado del tratamiento, contando con el asesoramiento del DPD, y que sean necesarios implementar en los sistemas de acuerdo a la naturaleza, alcance, contexto y fines del mismo, así como de los riesgos para los derechos y libertades de acuerdo a lo establecido en los artículos 24 y 32 del RGPD, y de acuerdo a la evaluación de impacto en la protección de datos, si se ha llevado a cabo."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.info.2",
+      "name": "Calificación de la información",
+      "group": "mp",
+      "subgroup": "mp.info",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.info.2.1",
+          "text": "Para calificar la información se estará a lo establecido legalmente por las leyes y tratados internacionales de los que España es miembro y su normativa de aplicación cuando se trate de materias clasificadas. El valor a emplear en el caso de información de materias no clasificadas sería USO OFICIAL para información con algún tipo de restricción en su manejo por su sensibilidad y confidencialidad."
+        },
+        {
+          "code": "mp.info.2.2",
+          "text": "La política de seguridad establecerá quién es el responsable de cada información manejada por el sistema."
+        },
+        {
+          "code": "mp.info.2.3",
+          "text": "La política de seguridad recogerá, directa o indirectamente, los criterios que, en cada organización, determinarán el nivel de seguridad requerido, dentro del marco establecido en el artículo 40 y los criterios generales señalados en el anexo I."
+        },
+        {
+          "code": "mp.info.2.4",
+          "text": "El responsable de cada información seguirá los criterios determinados en el apartado anterior para asignar a cada información el nivel de seguridad requerido, y será responsable de su documentación y aprobación formal."
+        },
+        {
+          "code": "mp.info.2.5",
+          "text": "El responsable de cada información en cada momento tendrá en exclusiva la potestad de modificar el nivel de seguridad requerido, de acuerdo a los apartados anteriores."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.info.3",
+      "name": "Firma electrónica",
+      "group": "mp",
+      "subgroup": "mp.info",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "I",
+        "A"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2 + R3 + R4",
+          "reinforcements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.info.3.1",
+          "text": "Se empleará cualquier tipo de firma electrónica de los previstos en el vigente ordenamiento jurídico, entre ellos, los sistemas de código seguro de verificación vinculados a la Administración Pública, órgano, organismo público o entidad de derecho público, en los términos y condiciones establecidos en la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, y en la Ley 40/2015, de 1 de octubre."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Certificados cualificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.info.3.r1.1",
+              "text": "Cuando se empleen sistemas de firma electrónica avanzada basados en certificados, estos serán cualificados."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Algoritmos y parámetros autorizados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.info.3.r2.1",
+              "text": "Se emplearán algoritmos y parámetros autorizados por el CCN o por un esquema nacional o europeo que resulte de aplicación.\nEl CCN determinará los algoritmos criptográficos que hayan sido autorizados nominalmente para su uso en el Esquema Nacional de Seguridad conforme a la Instrucción Técnica de Seguridad Criptología de empleo en el ENS."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Verificación y validación de firma",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.info.3.r3.1",
+              "text": "Cuando proceda, se garantizará la verificación y validación de la firma electrónica durante el tiempo requerido por la actividad administrativa que aquélla soporte, sin perjuicio de que se pueda ampliar este período de acuerdo con lo que establezca la Política de Firma Electrónica y de Certificados que sea de aplicación. Para tal fin se adjuntará a la firma, o se referenciará, toda la información pertinente para su verificación y validación, incluyendo certificados o datos de verificación y validación."
+            }
+          ]
+        },
+        {
+          "code": "R4",
+          "name": "Firma electrónica avanzada basada en certificados cualificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.info.3.r4.1",
+              "text": "Se usará firma electrónica avanzada basada en certificados cualificados complementada por un segundo factor del tipo «algo que se sabe» o «algo que se es»."
+            }
+          ]
+        },
+        {
+          "code": "R5",
+          "name": "Firma electrónica cualificada",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.info.3.r5.1",
+              "text": "Se usará firma electrónica cualificada, empleando productos certificados conforme a lo establecido en [op.pl.5]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.info.4",
+      "name": "Sellos de tiempo",
+      "group": "mp",
+      "subgroup": "mp.info",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "T"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "La utilización de sellos de tiempo exigirá adoptar las siguientes cautelas:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.info.4.1",
+          "text": "Los sellos de tiempo se aplicarán a aquella información que sea susceptible de ser utilizada como evidencia electrónica en el futuro."
+        },
+        {
+          "code": "mp.info.4.2",
+          "text": "Los datos pertinentes para la verificación posterior de la fecha serán tratados con la misma seguridad que la información fechada a efectos de disponibilidad, integridad y confidencialidad."
+        },
+        {
+          "code": "mp.info.4.3",
+          "text": "Se renovarán regularmente los sellos de tiempo hasta que la información protegida ya no sea requerida por el proceso administrativo al que da soporte, en su caso."
+        },
+        {
+          "code": "mp.info.4.4",
+          "text": "Se emplearán \"sellos cualificados de tiempo electrónicos\" atendiendo a lo dispuesto en el Reglamento (UE) n.º 910/2014 y normativa de desarrollo."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Productos certificados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.info.4.r1.1",
+              "text": "Se utilizarán productos certificados según [op.pl.5]."
+            },
+            {
+              "code": "mp.info.4.r1.2",
+              "text": "Se asignará una fecha y hora a un documento electrónico, conforme a lo establecido en la guía CCN-STIC Criptología de empleo en el ENS."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.info.5",
+      "name": "Limpieza de documentos",
+      "group": "mp",
+      "subgroup": "mp.info",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "C"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.info.5.1",
+          "text": "En el proceso de limpieza de documentos, se retirará de estos toda la información adicional contenida en campos ocultos, metadatos, comentarios o revisiones anteriores, salvo cuando dicha información sea pertinente para el receptor del documento.\nEsta medida es especialmente relevante cuando el documento se difunde ampliamente, como ocurre cuando se ofrece al público en un servidor web u otro tipo de repositorio de información."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.info.6",
+      "name": "Copias de seguridad",
+      "group": "mp",
+      "subgroup": "mp.info",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1 + R2",
+          "reinforcements": [
+            "R1",
+            "R2"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [],
+      "requirements": [
+        {
+          "code": "mp.info.6.1",
+          "text": "Se realizarán copias de seguridad que permitan recuperar datos perdidos, accidental o intencionadamente. La periodicidad y los plazos de retención de estas copias de seguridad se determinarán en la normativa interna de la organización relativa a copias de seguridad."
+        },
+        {
+          "code": "mp.info.6.2",
+          "text": "Los procedimientos de respaldo establecidos indicarán:\na) Frecuencia de las copias.\nb) Requisitos de almacenamiento en el propio lugar.\nc) Requisitos de almacenamiento en otros lugares.\nd) Controles para el acceso autorizado a las copias de respaldo."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Pruebas de recuperación",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.info.6.r1.1",
+              "text": "Los procedimientos de copia de seguridad y restauración deben probarse regularmente. Su frecuencia dependerá de la criticidad de los datos y del impacto que cause la falta de disponibilidad."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Protección de las copias de seguridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.info.6.r2.1",
+              "text": "Al menos, una de las copias de seguridad se almacenará de forma separada en lugar diferente, de tal manera que un incidente no pueda afectar tanto al repositorio original como a la copia simultáneamente.\n– Nivel BAJO: mp.info.6.\n– Nivel MEDIO: mp.info.6+ R1.\n– Nivel ALTO: mp.info.6+ R1 + R2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.s.1",
+      "name": "Protección del correo electrónico",
+      "group": "mp",
+      "subgroup": "mp.s",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "El correo electrónico se protegerá frente a las amenazas que le son propias, actuando del siguiente modo:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.s.1.1",
+          "text": "La información distribuida por medio de correo electrónico se protegerá, tanto en el cuerpo de los mensajes como en los anexos."
+        },
+        {
+          "code": "mp.s.1.2",
+          "text": "Se protegerá la información de encaminamiento de mensajes y establecimiento de conexiones.\nSe protegerá a la organización frente a problemas que se materializan por medio del correo electrónico, en concreto:"
+        },
+        {
+          "code": "mp.s.1.3",
+          "text": "Correo no solicitado, en su expresión inglesa «spam»."
+        },
+        {
+          "code": "mp.s.1.4",
+          "text": "Código dañino, constituidos por virus, gusanos, troyanos, espías, u otros de naturaleza análoga."
+        },
+        {
+          "code": "mp.s.1.5",
+          "text": "Código móvil de tipo micro-aplicación, en su expresión inglesa «applet».\nSe establecerán normas de uso del correo electrónico para el personal. (Ver [org.2]). Estas normas de uso contendrán:"
+        },
+        {
+          "code": "mp.s.1.6",
+          "text": "Limitaciones al uso como soporte de comunicaciones privadas."
+        },
+        {
+          "code": "mp.s.1.7",
+          "text": "Actividades de concienciación y formación relativas al uso del correo electrónico."
+        }
+      ],
+      "reinforcements": []
+    },
+    {
+      "code": "mp.s.2",
+      "name": "Protección de servicios y aplicaciones web",
+      "group": "mp",
+      "subgroup": "mp.s",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "+ [R1 o R2]",
+          "reinforcements": [],
+          "reinforcement_choices": [
+            [
+              "R1",
+              "R2"
+            ]
+          ]
+        },
+        "medium": {
+          "applies": true,
+          "raw": "+ [R1 o R2]",
+          "reinforcements": [],
+          "reinforcement_choices": [
+            [
+              "R1",
+              "R2"
+            ]
+          ]
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R2 + R3",
+          "reinforcements": [
+            "R2",
+            "R3"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Los sistemas que prestan servicios web deberán ser protegidos frente a las siguientes amenazas:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.s.2.1",
+          "text": "Cuando la información requiera control de acceso se garantizará la imposibilidad de acceder a la información obviando la autenticación, en particular, tomando medidas en los siguientes aspectos:\na) Se evitará que el servidor ofrezca acceso a los documentos por vías alternativas al protocolo determinado.\nb) Se prevendrán ataques de manipulación del localizador uniforme de recursos (Uniform Resource Locator, URL).\nc) Se prevendrán ataques de manipulación de fragmentos de información que se almacena en el disco duro del visitante de una página web a través de su navegador, a petición del servidor de la página, conocido en terminología inglesa como cookies.\nd) Se prevendrán ataques de inyección de código."
+        },
+        {
+          "code": "mp.s.2.2",
+          "text": "Se prevendrán intentos de escalado de privilegios."
+        },
+        {
+          "code": "mp.s.2.3",
+          "text": "Se prevendrán ataques de cross site scripting."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Auditorías de seguridad",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.s.2.r1.1",
+              "text": "Se realizarán auditorías continuas de seguridad de «caja negra» sobre las aplicaciones web durante la fase de desarrollo y antes de la fase de producción."
+            },
+            {
+              "code": "mp.s.2.r1.2",
+              "text": "La frecuencia de estas auditorías de seguridad quedará definida en el procedimiento de auditoría."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Auditorías de seguridad avanzada",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.s.2.r2.1",
+              "text": "Se realizarán auditorías de seguridad de «caja blanca» sobre las aplicaciones web durante la fase de desarrollo."
+            },
+            {
+              "code": "mp.s.2.r2.2",
+              "text": "Se emplearán metodologías definidas y herramientas automáticas de detección de vulnerabilidades en la realización de las auditorías de seguridad sobre las aplicaciones web."
+            },
+            {
+              "code": "mp.s.2.r2.3",
+              "text": "Una vez finalizada una auditoría de seguridad, se analizarán los resultados y se solventarán las vulnerabilidades encontradas mediante los procedimientos definidos [op.exp.5]."
+            }
+          ]
+        },
+        {
+          "code": "R3",
+          "name": "Protección de las cachés",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.s.2.r3.1",
+              "text": "Se prevendrán ataques de manipulación de programas o dispositivos que realizan una acción en representación de otros, conocidos en terminología inglesa como \"proxies\" y, sistemas especiales de almacenamiento de alta velocidad, conocidos en terminología inglesa como \"cachés\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.s.3",
+      "name": "Protección de la navegación web",
+      "group": "mp",
+      "subgroup": "mp.s",
+      "applies_by": "category",
+      "dimensions": [],
+      "levels": {
+        "low": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "El acceso de los usuarios internos a la navegación por internet se protegerá frente a las amenazas que le son propias, actuando del siguiente modo:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.s.3.1",
+          "text": "Se establecerá una normativa de utilización, definiendo el uso que se autoriza y las limitaciones de uso personal. En particular, se concretará el uso permitido de conexiones cifradas."
+        },
+        {
+          "code": "mp.s.3.2",
+          "text": "Se llevarán a cabo regularmente actividades de concienciación sobre higiene en la navegación web, fomentando el uso seguro y alertando de usos incorrectos."
+        },
+        {
+          "code": "mp.s.3.3",
+          "text": "Se formará al personal encargado de la administración del sistema en monitorización del servicio y respuesta a incidentes."
+        },
+        {
+          "code": "mp.s.3.4",
+          "text": "Se protegerá la información de resolución de direcciones web y de establecimiento de conexiones."
+        },
+        {
+          "code": "mp.s.3.5",
+          "text": "Se protegerá a la organización en general y al puesto de trabajo en particular frente a problemas que se materializan vía navegación web."
+        },
+        {
+          "code": "mp.s.3.6",
+          "text": "Se protegerá contra la actuación de programas dañinos tales como páginas activas, descargas de código ejecutable, etc., previniendo la exposición del sistema a vectores de ataque del tipo spyware, ransomware, etc."
+        },
+        {
+          "code": "mp.s.3.7",
+          "text": "Se establecerá una política ejecutiva de control de cookies, en particular, para evitar la contaminación entre uso personal y uso organizativo."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Monitorización",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.s.3.r1.1",
+              "text": "Se registrará el uso de la navegación web, estableciendo los elementos que se registran, el periodo de retención de estos registros y el uso que el organismo prevé hacer de ellos."
+            },
+            {
+              "code": "mp.s.3.r1.2",
+              "text": "Se establecerá una función para la ruptura de canales cifrados a fin de inspeccionar su contenido, indicando qué se analiza, qué se registra, durante cuánto tiempo se retienen los registros y qué uso prevé hacer el organismo de estas inspecciones. Todo ello sin perjuicio de que se puedan autorizar accesos cifrados singulares a destinos de confianza."
+            },
+            {
+              "code": "mp.s.3.r1.3",
+              "text": "Se establecerá una lista negra de destinos vetados."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Destinos autorizados",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.s.3.r2.1",
+              "text": "Se establecerá una lista blanca de destinos accesibles. Todo acceso fuera de los lugares señalados en la lista blanca estará vetado, salvo autorización singular expresa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mp.s.4",
+      "name": "Protección frente a denegación de servicio",
+      "group": "mp",
+      "subgroup": "mp.s",
+      "applies_by": "dimensions",
+      "dimensions": [
+        "D"
+      ],
+      "levels": {
+        "low": {
+          "applies": false,
+          "raw": "n.a.",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "medium": {
+          "applies": true,
+          "raw": "aplica",
+          "reinforcements": [],
+          "reinforcement_choices": []
+        },
+        "high": {
+          "applies": true,
+          "raw": "+ R1",
+          "reinforcements": [
+            "R1"
+          ],
+          "reinforcement_choices": []
+        }
+      },
+      "requirements_intro": [
+        "Se establecerán medidas preventivas frente a ataques de denegación de servicio y denegación de servicio distribuido (Denial of Service, DoS y Distributed Denial of Service, DDoS). Para ello:"
+      ],
+      "requirements": [
+        {
+          "code": "mp.s 4.1",
+          "text": "Se planificará y dotará al sistema de capacidad suficiente para atender con holgura a la carga prevista."
+        },
+        {
+          "code": "mp.s.4.2",
+          "text": "Se desplegarán tecnologías para prevenir los ataques conocidos."
+        }
+      ],
+      "reinforcements": [
+        {
+          "code": "R1",
+          "name": "Detección y reacción",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.s.4.r1.1",
+              "text": "Se establecerá un sistema de detección y tratamiento de ataques de denegación de servicio (DoS y DDoS)."
+            },
+            {
+              "code": "mp.s. 4.r1.2",
+              "text": "Se establecerán procedimientos de reacción a los ataques, incluyendo la comunicación con el proveedor de comunicaciones."
+            }
+          ]
+        },
+        {
+          "code": "R2",
+          "name": "Ataques propios",
+          "intro": [],
+          "items": [
+            {
+              "code": "mp.s.4.r2.1",
+              "text": "Se detectará y se evitará el lanzamiento de ataques desde las propias instalaciones perjudicando a terceros."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

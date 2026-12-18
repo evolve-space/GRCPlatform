@@ -10,3 +10,9 @@ export function puedeEscribir(role: UserRole | undefined): boolean {
 export function puedeEliminar(role: UserRole | undefined): boolean {
   return !!role && ROLES_ELIMINACION.includes(role);
 }
+
+const ROLES_GESTION_ENS: UserRole[] = ["admin", "grc_manager"];
+
+export function puedeGestionarEns(role: UserRole | undefined): boolean {
+  return !!role && ROLES_GESTION_ENS.includes(role);
+}

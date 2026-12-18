@@ -9,6 +9,7 @@ const ENLACES = [
   { ruta: "/riesgos", etiqueta: "Riesgos" },
   { ruta: "/controles", etiqueta: "Controles" },
   { ruta: "/marcos", etiqueta: "Marcos de cumplimiento" },
+  { ruta: "/ens", etiqueta: "ENS" },
   { ruta: "/evidencias", etiqueta: "Evidencias" },
   { ruta: "/hallazgos", etiqueta: "Hallazgos" },
   { ruta: "/acciones", etiqueta: "Acciones" },
@@ -35,11 +36,9 @@ export function Layout() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-2 px-6 py-3">
           <div className="flex min-w-0 items-center gap-6">
             <span className="shrink-0 text-lg font-semibold text-slate-900">GRCPlatform</span>
-            {/* overflow-x-auto: en pantallas estrechas hay más enlaces que
-                anchura disponible; en vez de recortarlos (inaccesibles) o
-                rediseñar el menú completo, se permite desplazamiento
-                horizontal para llegar a todos. */}
-            <nav className="flex gap-1 overflow-x-auto">
+            {/* flex-wrap: con tantos enlaces, en pantallas estrechas pasan a una
+                segunda línea en lugar de quedar recortados. */}
+            <nav className="flex flex-wrap gap-1">
               {ENLACES.map((enlace) => (
                 <NavLink
                   key={enlace.ruta}
