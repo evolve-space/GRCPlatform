@@ -168,6 +168,120 @@ def test_un_token_sin_la_version_correcta_es_rechazado(client: TestClient, db_se
     assert client.get(f"{AUTH}/me", headers=_bearer(viejo)).status_code == 401
 
 
+# ============================================================ H3: step-up y reset administrativo
+
+
+def _step_up(client: TestClient, admin: User, secreto: str, reloj: Reloj) -> str:
+    respuesta = client.post(f"{MFA}/step-up", json={"code": reloj.codigo(secreto)}, headers=auth_headers(admin))
+    assert respuesta.status_code == 200, respuesta.text
+    reloj.avanzar()
+    return respuesta.json()["step_up_token"]
+
+
+def _reset(client: TestClient, admin: User, objetivo: User, **cuerpo):
+    return client.post(f"{'/api/v1/users'}/{objetivo.id}/mfa/reset", json=cuerpo, headers=auth_headers(admin))
+
+
+MOTIVO = "El usuario perdió el dispositivo y los códigos de recuperación."
+
+
+def test_reset_administrativo_sin_step_up_da_403(client: TestClient, admin_org_a: User, viewer_org_a: User, reloj: Reloj):
+    activar_mfa(client, viewer_org_a, reloj)
+    assert _reset(client, admin_org_a, viewer_org_a, reason=MOTIVO).status_code == 403
+    assert _reset(client, admin_org_a, viewer_org_a, reason=MOTIVO, step_up_token="no-es-un-token").status_code == 403
+    assert client.get(f"{MFA}/status", headers=auth_headers(viewer_org_a)).json()["enabled"] is True
+
+
+def test_un_admin_sin_mfa_no_puede_hacer_step_up(client: TestClient, admin_org_a: User):
+    respuesta = client.post(f"{MFA}/step-up", json={"code": "123456"}, headers=auth_headers(admin_org_a))
+    assert respuesta.status_code == 403
+
+
+def test_reset_con_step_up_restablece_audita_y_revoca_las_sesiones(
+    client: TestClient, db_session: Session, admin_org_a: User, viewer_org_a: User, reloj: Reloj
+):
+    secreto_admin, _ = activar_mfa(client, admin_org_a, reloj)
+    secreto_viewer, _ = activar_mfa(client, viewer_org_a, reloj)
+    sesion_del_viewer = _sesion_con_mfa(client, viewer_org_a, secreto_viewer, reloj)
+    token = _step_up(client, admin_org_a, secreto_admin, reloj)
+
+    respuesta = _reset(client, admin_org_a, viewer_org_a, reason=MOTIVO, step_up_token=token)
+    assert respuesta.status_code == 204
+
+    db_session.refresh(viewer_org_a)
+    assert viewer_org_a.mfa_enabled is False
+    assert client.get(f"{AUTH}/me", headers=_bearer(sesion_del_viewer)).status_code == 401
+    eventos = _auditoria(db_session, "mfa_reset_by_admin")
+    assert len(eventos) == 1
+    assert eventos[0].user_id == admin_org_a.id
+    assert eventos[0].entity_id == viewer_org_a.id
+    assert eventos[0].details["reason"] == MOTIVO
+    assert eventos[0].details["target_user_id"] == str(viewer_org_a.id)
+    assert eventos[0].ip_address is not None
+
+
+def test_el_token_de_step_up_es_de_un_solo_uso(
+    client: TestClient, admin_org_a: User, viewer_org_a: User, analyst_org_a: User, reloj: Reloj
+):
+    secreto_admin, _ = activar_mfa(client, admin_org_a, reloj)
+    activar_mfa(client, viewer_org_a, reloj)
+    activar_mfa(client, analyst_org_a, reloj)
+    token = _step_up(client, admin_org_a, secreto_admin, reloj)
+    assert _reset(client, admin_org_a, viewer_org_a, reason=MOTIVO, step_up_token=token).status_code == 204
+    assert _reset(client, admin_org_a, analyst_org_a, reason=MOTIVO, step_up_token=token).status_code == 403
+
+
+def test_un_step_up_de_otro_administrador_no_sirve(
+    client: TestClient, db_session: Session, admin_org_a: User, grc_manager_org_a: User, viewer_org_a: User, reloj: Reloj
+):
+    from app.models.user import UserRole
+
+    grc_manager_org_a.role = UserRole.ADMIN
+    db_session.commit()
+    secreto_otro, _ = activar_mfa(client, grc_manager_org_a, reloj)
+    activar_mfa(client, admin_org_a, reloj)
+    activar_mfa(client, viewer_org_a, reloj)
+    token_ajeno = _step_up(client, grc_manager_org_a, secreto_otro, reloj)
+    assert _reset(client, admin_org_a, viewer_org_a, reason=MOTIVO, step_up_token=token_ajeno).status_code == 403
+
+
+def test_un_token_de_acceso_no_vale_como_step_up(client: TestClient, admin_org_a: User, viewer_org_a: User, reloj: Reloj):
+    activar_mfa(client, admin_org_a, reloj)
+    activar_mfa(client, viewer_org_a, reloj)
+    falso = auth_headers(admin_org_a)["Authorization"].split()[1]
+    assert _reset(client, admin_org_a, viewer_org_a, reason=MOTIVO, step_up_token=falso).status_code == 403
+
+
+def test_el_motivo_del_reset_es_obligatorio(client: TestClient, admin_org_a: User, viewer_org_a: User, reloj: Reloj):
+    secreto_admin, _ = activar_mfa(client, admin_org_a, reloj)
+    activar_mfa(client, viewer_org_a, reloj)
+    token = _step_up(client, admin_org_a, secreto_admin, reloj)
+    assert _reset(client, admin_org_a, viewer_org_a, step_up_token=token).status_code == 422
+    assert _reset(client, admin_org_a, viewer_org_a, reason="corto", step_up_token=token).status_code == 422
+
+
+def test_un_admin_no_puede_restablecer_su_propio_mfa_por_esta_via(client: TestClient, admin_org_a: User, reloj: Reloj):
+    secreto, _ = activar_mfa(client, admin_org_a, reloj)
+    token = _step_up(client, admin_org_a, secreto, reloj)
+    assert _reset(client, admin_org_a, admin_org_a, reason=MOTIVO, step_up_token=token).status_code == 403
+    assert client.get(f"{MFA}/status", headers=auth_headers(admin_org_a)).json()["enabled"] is True
+
+
+def test_solo_un_admin_puede_restablecer_y_nunca_entre_organizaciones(
+    client: TestClient, admin_org_a: User, admin_org_b: User, viewer_org_a: User, analyst_org_a: User, reloj: Reloj
+):
+    secreto_b, _ = activar_mfa(client, admin_org_b, reloj)
+    activar_mfa(client, viewer_org_a, reloj)
+    assert _reset(client, analyst_org_a, viewer_org_a, reason=MOTIVO, step_up_token="x").status_code == 403
+    token = _step_up(client, admin_org_b, secreto_b, reloj)
+    assert _reset(client, admin_org_b, viewer_org_a, reason=MOTIVO, step_up_token=token).status_code == 404
+
+
+def test_el_endpoint_antiguo_de_reset_sin_step_up_ya_no_existe(client: TestClient, admin_org_a: User, viewer_org_a: User):
+    respuesta = client.delete(f"/api/v1/users/{viewer_org_a.id}/mfa", headers=auth_headers(admin_org_a))
+    assert respuesta.status_code in (404, 405)
+
+
 # ============================================================ H4: códigos de recuperación
 
 

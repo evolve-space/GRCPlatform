@@ -1,6 +1,6 @@
 import math
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -14,6 +14,7 @@ from app.core.mfa import (
     MfaBloqueado,
     cifrar_secreto,
     consumir_desafio,
+    crear_desafio,
     descifrar_secreto,
     generar_secreto_totp,
     limpiar_mfa,
@@ -26,7 +27,9 @@ from app.core.mfa import (
 from app.core.rate_limit import limitador_mfa
 from app.core.security import (
     MFA_CHALLENGE_TYP,
+    MFA_STEP_UP_TYP,
     create_access_token,
+    create_typed_token,
     decode_typed_token,
     verify_password,
 )
@@ -39,6 +42,8 @@ from app.schemas.mfa import (
     MfaSetupRequest,
     MfaSetupResponse,
     MfaStatus,
+    MfaStepUpRequest,
+    MfaStepUpResponse,
     MfaVerifyRequest,
 )
 from app.schemas.user import Token
@@ -307,3 +312,34 @@ def mfa_regenerar_codigos(
     auditar(db, request, usuario, "mfa_recovery_codes_regenerated")
     db.commit()
     return MfaRecoveryCodes(recovery_codes=codigos)
+
+
+@router.post("/step-up", response_model=MfaStepUpResponse)
+def mfa_step_up(
+    payload: MfaStepUpRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user),
+) -> MfaStepUpResponse:
+    """Reautenticación reciente con segundo factor para acciones sensibles (p. ej.
+    restablecer el MFA de otro usuario). Devuelve un token de un solo uso."""
+    if not usuario.mfa_enabled:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Activa la verificación en dos pasos de tu cuenta para realizar esta acción.",
+        )
+    limitar_por_ip(request)
+    exigir_segundo_factor(
+        db, request, usuario, code=payload.code, contexto="step_up", estado_fallo=status.HTTP_400_BAD_REQUEST
+    )
+    desafio = crear_desafio(db, usuario.id, "step_up", settings.STEP_UP_MINUTES)
+    token = create_typed_token(
+        str(usuario.id),
+        MFA_STEP_UP_TYP,
+        str(desafio.id),
+        timedelta(minutes=settings.STEP_UP_MINUTES),
+        token_version=usuario.token_version,
+    )
+    auditar(db, request, usuario, "mfa_step_up")
+    db.commit()
+    return MfaStepUpResponse(step_up_token=token, expires_in=settings.STEP_UP_MINUTES * 60)

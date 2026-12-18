@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     MFA_LOCKOUT_MINUTES: int = 15
     MFA_CHALLENGE_MAX_ATTEMPTS: int = 3
     MFA_CHALLENGE_MINUTES: int = 5
+    STEP_UP_MINUTES: int = 5
     # Coste de bcrypt para los códigos de recuperación (4 es el mínimo; los tests lo bajan).
     RECOVERY_CODE_BCRYPT_ROUNDS: int = 10
 

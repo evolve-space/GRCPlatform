@@ -50,6 +50,7 @@ def decode_access_token(token: str) -> dict:
 
 
 MFA_CHALLENGE_TYP = "mfa_challenge"
+MFA_STEP_UP_TYP = "mfa_step_up"
 
 
 def create_typed_token(subject: str, typ: str, jti: str, expires_delta: timedelta, token_version: int = 0) -> str:

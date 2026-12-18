@@ -57,3 +57,17 @@ class MfaDisableRequest(_SegundoFactor):
 
 class MfaRegenerateRequest(BaseModel):
     code: str = Field(min_length=6, max_length=16)
+
+
+class MfaStepUpRequest(BaseModel):
+    code: str = Field(min_length=6, max_length=16)
+
+
+class MfaStepUpResponse(BaseModel):
+    step_up_token: str
+    expires_in: int
+
+
+class MfaAdminResetRequest(BaseModel):
+    reason: str = Field(min_length=10, max_length=500)
+    step_up_token: str | None = Field(default=None, max_length=2048)
