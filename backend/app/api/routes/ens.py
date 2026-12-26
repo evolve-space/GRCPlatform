@@ -61,6 +61,9 @@ ENS_SHORT_NAME = "ENS"
 ENS_FRAMEWORK_NAME = "Esquema Nacional de Seguridad (ENS)"
 ENS_FRAMEWORK_VERSION = "RD 311/2022"
 
+_NO_ENCONTRADO: dict[int | str, dict[str, Any]] = {404: {"description": "No existe o pertenece a otra organización."}}
+_CODIGO_REPETIDO: dict[int | str, dict[str, Any]] = {409: {"description": "Ya existe un sistema con ese código."}}
+
 _ETIQUETAS_CSV = {
     "applicable": "Aplica",
     "excluded": "Excluida",
@@ -129,8 +132,9 @@ def get_catalog(_: User = Depends(require_roles(*_ROLES_LECTURA))) -> dict[str, 
     }
 
 
-@router.get("/catalog/{code}", response_model=EnsMeasureDetail)
+@router.get("/catalog/{code}", response_model=EnsMeasureDetail, responses=_NO_ENCONTRADO)
 def get_measure(code: str, _: User = Depends(require_roles(*_ROLES_LECTURA))) -> dict[str, Any]:
+    """Una medida del Anexo II por su código (p. ej. `op.acc.5`), con el texto de sus requisitos y refuerzos."""
     medida = medidas_por_codigo().get(code)
     if medida is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Medida del ENS no encontrada.")
@@ -213,6 +217,7 @@ def import_framework(
 def list_systems(
     db: Session = Depends(get_db), current_user: User = Depends(require_roles(*_ROLES_LECTURA))
 ) -> list[InformationSystem]:
+    """Sistemas de información de la organización, ordenados por código, con su categoría calculada."""
     return (
         db.query(InformationSystem)
         .filter(InformationSystem.organization_id == current_user.organization_id)
@@ -231,13 +236,16 @@ def _validar_codigo_libre(db: Session, organization_id: uuid.UUID, code: str, ex
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Ya existe un sistema con ese código.")
 
 
-@router.post("/systems", response_model=InformationSystemRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/systems", response_model=InformationSystemRead, status_code=status.HTTP_201_CREATED, responses=_CODIGO_REPETIDO
+)
 def create_system(
     payload: InformationSystemCreate,
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles(*_ROLES_ESCRITURA)),
 ) -> InformationSystem:
+    """Da de alta un sistema con el nivel de al menos una dimensión. La categoría se calcula en el servidor."""
     _validar_codigo_libre(db, current_user.organization_id, payload.code)
     sistema = InformationSystem(organization_id=current_user.organization_id, **payload.model_dump())
     db.add(sistema)
@@ -255,14 +263,17 @@ def create_system(
     return sistema
 
 
-@router.get("/systems/{system_id}", response_model=InformationSystemRead)
+@router.get("/systems/{system_id}", response_model=InformationSystemRead, responses=_NO_ENCONTRADO)
 def get_system(
     system_id: uuid.UUID, db: Session = Depends(get_db), current_user: User = Depends(require_roles(*_ROLES_LECTURA))
 ) -> InformationSystem:
+    """Un sistema de información de la organización."""
     return _obtener_sistema_o_404(db, system_id, current_user.organization_id)
 
 
-@router.patch("/systems/{system_id}", response_model=InformationSystemRead)
+@router.patch(
+    "/systems/{system_id}", response_model=InformationSystemRead, responses={**_NO_ENCONTRADO, **_CODIGO_REPETIDO}
+)
 def update_system(
     system_id: uuid.UUID,
     payload: InformationSystemUpdate,
@@ -270,6 +281,7 @@ def update_system(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles(*_ROLES_ESCRITURA)),
 ) -> InformationSystem:
+    """Modifica los campos enviados. Debe quedar al menos una dimensión valorada; la categoría se recalcula."""
     sistema = _obtener_sistema_o_404(db, system_id, current_user.organization_id)
     datos = payload.model_dump(exclude_unset=True)
     if "code" in datos:
@@ -304,13 +316,14 @@ def update_system(
     return sistema
 
 
-@router.delete("/systems/{system_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/systems/{system_id}", status_code=status.HTTP_204_NO_CONTENT, responses=_NO_ENCONTRADO)
 def delete_system(
     system_id: uuid.UUID,
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles(*_ROLES_GESTION)),
 ) -> Response:
+    """Elimina el sistema y sus exclusiones. Los registros de declaraciones exportadas se conservan."""
     sistema = _obtener_sistema_o_404(db, system_id, current_user.organization_id)
     _auditar(db, request, current_user, "ens_system_deleted", sistema.id, {"code": sistema.code})
     db.delete(sistema)
@@ -432,7 +445,7 @@ def _construir_dda(db: Session, sistema: InformationSystem) -> DdaResponse:
     )
 
 
-@router.get("/systems/{system_id}/applicability", response_model=DdaResponse)
+@router.get("/systems/{system_id}/applicability", response_model=DdaResponse, responses=_NO_ENCONTRADO)
 def get_applicability(
     system_id: uuid.UUID, db: Session = Depends(get_db), current_user: User = Depends(require_roles(*_ROLES_LECTURA))
 ) -> DdaResponse:
@@ -448,13 +461,33 @@ def _celda_csv(valor: str) -> str:
     return "'" + valor if valor[:1] in ("=", "+", "-", "@", "\t", "\r") else valor
 
 
-@router.get("/systems/{system_id}/applicability.csv")
+@router.get(
+    "/systems/{system_id}/applicability.csv",
+    response_class=Response,
+    responses={
+        200: {
+            "description": "Fichero CSV (`;`, UTF-8 con BOM).",
+            "content": {
+                "text/csv": {
+                    "schema": {"type": "string"},
+                    "example": "Código;Medida;Grupo;Aplicabilidad;Refuerzos exigidos;Motivo o justificación;"
+                    "Controles vinculados;Implementación;Criterio propio aplicado;Versión del catálogo\r\n"
+                    "org.1;Política de seguridad;Marco organizativo;Aplica;;;;;;1.0.0\r\n",
+                }
+            },
+        },
+        **_NO_ENCONTRADO,
+    },
+)
 def export_applicability_csv(
     system_id: uuid.UUID,
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles(*_ROLES_LECTURA)),
 ) -> Response:
+    """Exporta la Declaración de Aplicabilidad en CSV y deja constancia de la versión del catálogo usada.
+
+    Es un borrador de trabajo: no lleva la firma que exige el artículo 28.2 del RD 311/2022."""
     sistema = _obtener_sistema_o_404(db, system_id, current_user.organization_id)
     dda = _construir_dda(db, sistema)
     grupos = nombres_de_grupo()
@@ -521,7 +554,11 @@ def export_applicability_csv(
     )
 
 
-@router.put("/systems/{system_id}/exclusions/{measure_code}", response_model=ExclusionRead)
+@router.put(
+    "/systems/{system_id}/exclusions/{measure_code}",
+    response_model=ExclusionRead,
+    responses={**_NO_ENCONTRADO, 409: {"description": "La medida no aplica a este sistema."}},
+)
 def set_exclusion(
     system_id: uuid.UUID,
     measure_code: str,
@@ -568,7 +605,9 @@ def set_exclusion(
     return exclusion
 
 
-@router.delete("/systems/{system_id}/exclusions/{measure_code}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/systems/{system_id}/exclusions/{measure_code}", status_code=status.HTTP_204_NO_CONTENT, responses=_NO_ENCONTRADO
+)
 def remove_exclusion(
     system_id: uuid.UUID,
     measure_code: str,
@@ -576,6 +615,7 @@ def remove_exclusion(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles(*_ROLES_GESTION)),
 ) -> Response:
+    """Quita la exclusión: la medida vuelve a figurar como aplicable."""
     sistema = _obtener_sistema_o_404(db, system_id, current_user.organization_id)
     exclusion = (
         db.query(EnsMeasureExclusion)
