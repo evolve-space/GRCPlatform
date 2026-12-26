@@ -20,16 +20,17 @@ class AuditLog(Base):
     frontend, sin necesidad de migrar el modelo. La Fase 9 añade
     ``integration_token_id`` para distinguir un evento generado por una
     integración (MCP u otro cliente API) de uno generado por un usuario
-    humano: como mucho uno de ``user_id``/``integration_token_id`` está
-    relleno en una misma fila, nunca ambos.
+    humano. Solo los eventos ``mcp_tool_execution`` rellenan los dos: la
+    credencial que actuó y el usuario en cuyo nombre lo hizo.
 
     ``action`` y ``entity_type`` son texto libre (no enum) para no requerir
     una migración cada vez que se añada un nuevo tipo de evento. Nunca debe
     registrarse aquí una contraseña, un token, un secreto ni el contenido de
-    un archivo. No existe (ni debe existir) ningún endpoint de escritura
-    público sobre este modelo: la única forma de generar una entrada es
-    ``registrar_evento`` desde el propio backend, en la misma transacción que
-    la operación que audita.
+    un archivo. No existe (ni debe existir) ningún endpoint de escritura libre
+    sobre este modelo: toda entrada se genera con ``registrar_evento`` desde el
+    backend. La única entrada que aporta datos un cliente es
+    ``POST /api/v1/mcp/tool-executions``: acción fija, parámetros depurados y
+    atribuida siempre a la credencial que la envía.
     """
 
     __tablename__ = "audit_logs"

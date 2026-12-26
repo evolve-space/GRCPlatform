@@ -22,6 +22,7 @@ const ETIQUETAS_ENTIDAD: Record<string, string> = {
   vendors: "Proveedores",
   dashboard: "Dashboard",
   compliance: "Cumplimiento",
+  mcp: "Servidor MCP",
   audit: "Registro de auditoría",
 };
 
@@ -57,6 +58,7 @@ const ETIQUETAS_ACCION: Record<string, string> = {
   integration_token_created: "Credencial de integración creada",
   integration_token_revoked: "Credencial de integración revocada",
   mcp_tool_call: "Llamada de una herramienta MCP",
+  mcp_tool_execution: "Herramienta MCP ejecutada",
 };
 
 // Traduce las acciones ya conocidas; si en el futuro se añade un evento nuevo

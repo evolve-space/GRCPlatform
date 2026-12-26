@@ -30,10 +30,9 @@ def registrar_evento(
     que ambas se confirmen o se deshagan juntas. Nunca debe pasarse en
     ``details`` una contraseña, un token, un secreto ni el contenido de un archivo.
 
-    ``user_id`` e ``integration_token_id`` son mutuamente excluyentes: un
-    evento generado por un usuario humano rellena ``user_id``; uno generado
-    por una integración (MCP u otro cliente API) rellena
-    ``integration_token_id`` y deja ``user_id`` a ``None``.
+    Un evento de un usuario humano rellena ``user_id``; uno de una integración
+    rellena ``integration_token_id``. Solo ``mcp_tool_execution`` rellena los
+    dos, para saber en nombre de quién actuó la integración.
     """
     db.add(
         AuditLog(

@@ -158,6 +158,16 @@ def _autenticar_integration_token(
     return integracion, usuario
 
 
+def autenticar_solo_integracion(
+    db: Session, api_key: str | None, client_ip: str
+) -> tuple[IntegrationToken, User]:
+    """Para endpoints exclusivos de integraciones. Cuenta en un cupo por IP
+    propio, para que auditar no consuma el de las consultas de datos."""
+    if api_key is None:
+        raise _credenciales_invalidas()
+    return _autenticar_integration_token(db, api_key, client_ip, cubo_por_ip="api_key_auditoria")
+
+
 def require_access(*, roles: tuple[UserRole, ...], scope: str):
     """Autoriza el acceso a un endpoint tanto a un usuario humano (JWT, por
     rol) como a una integración (API key, por scope **y** por el rol del usuario
