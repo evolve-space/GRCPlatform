@@ -47,6 +47,20 @@ def create_integration_token(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles(*_ROLES_ESCRITURA)),
 ) -> IntegrationTokenCreated:
+    usuario_id = current_user.id
+    if payload.user_id is not None:
+        destinatario = (
+            db.query(User)
+            .filter(
+                User.id == payload.user_id,
+                User.organization_id == current_user.organization_id,
+                User.is_active.is_(True),
+            )
+            .first()
+        )
+        if destinatario is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Usuario no encontrado.")
+        usuario_id = destinatario.id
     secreto = generar_integration_token()
     integracion = IntegrationToken(
         organization_id=current_user.organization_id,
@@ -56,6 +70,7 @@ def create_integration_token(
         scopes=payload.scopes,
         expires_at=payload.expires_at,
         created_by_id=current_user.id,
+        user_id=usuario_id,
     )
     db.add(integracion)
     db.flush()
@@ -67,7 +82,7 @@ def create_integration_token(
         entity_type="integration_token",
         entity_id=integracion.id,
         ip_address=_ip_del_cliente(request),
-        details={"name": payload.name, "scopes": payload.scopes},
+        details={"name": payload.name, "scopes": payload.scopes, "user_id": str(usuario_id)},
     )
     db.commit()
     db.refresh(integracion)

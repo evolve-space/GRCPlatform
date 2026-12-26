@@ -10,6 +10,13 @@ class IntegrationTokenCreate(BaseModel):
     name: str = Field(min_length=1, max_length=255)
     scopes: list[str] = Field(min_length=1)
     expires_at: datetime | None = None
+    user_id: uuid.UUID | None = Field(
+        default=None,
+        description=(
+            "Usuario de la organización en cuyo nombre actúa la credencial; sus permisos limitan "
+            "además los scopes. Si se omite, es quien la crea."
+        ),
+    )
 
     @field_validator("scopes")
     @classmethod
@@ -35,6 +42,7 @@ class IntegrationTokenRead(BaseModel):
     expires_at: datetime | None
     last_used_at: datetime | None
     created_by_id: uuid.UUID | None
+    user_id: uuid.UUID | None
     revoked_at: datetime | None
     created_at: datetime
 

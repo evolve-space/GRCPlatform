@@ -109,9 +109,13 @@ class Actor:
         return self.integration is not None
 
 
-def _autenticar_integration_token(db: Session, api_key: str, client_ip: str) -> IntegrationToken:
+def _autenticar_integration_token(
+    db: Session, api_key: str, client_ip: str, *, cubo_por_ip: str = "api_key"
+) -> tuple[IntegrationToken, User]:
+    """Valida la API key y devuelve la credencial junto con el usuario al que
+    está ligada, que debe seguir activo y pertenecer a la misma organización."""
     if not limitador_api_key_por_ip.permitir(
-        f"api_key:{client_ip}",
+        f"{cubo_por_ip}:{client_ip}",
         limite=_LIMITE_INTENTOS_API_KEY_POR_IP,
         ventana_segundos=_VENTANA_INTENTOS_API_KEY_POR_IP_SEGUNDOS,
     ):
@@ -143,14 +147,21 @@ def _autenticar_integration_token(db: Session, api_key: str, client_ip: str) -> 
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Esta credencial de integración ha superado su límite de peticiones. Inténtalo de nuevo en un minuto.",
         )
+    usuario = db.get(User, integracion.user_id) if integracion.user_id else None
+    if usuario is None or not usuario.is_active or usuario.organization_id != integracion.organization_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="La credencial de integración no está ligada a un usuario activo.",
+        )
     integracion.last_used_at = datetime.now(timezone.utc)
     db.commit()
-    return integracion
+    return integracion, usuario
 
 
 def require_access(*, roles: tuple[UserRole, ...], scope: str):
     """Autoriza el acceso a un endpoint tanto a un usuario humano (JWT, por
-    rol) como a una integración (API key, por scope). Ambos casos devuelven
+    rol) como a una integración (API key, por scope **y** por el rol del usuario
+    al que está ligada). Ambos casos devuelven
     un `Actor` unificado con `organization_id` ya resuelto — nunca se confía
     en un valor de organización recibido del cliente.
 
@@ -169,11 +180,16 @@ def require_access(*, roles: tuple[UserRole, ...], scope: str):
     ) -> Actor:
         if x_api_key is not None:
             client_ip = request.client.host if request.client else "desconocida"
-            integracion = _autenticar_integration_token(db, x_api_key, client_ip)
+            integracion, usuario_ligado = _autenticar_integration_token(db, x_api_key, client_ip)
             if scope not in integracion.scopes:
                 raise HTTPException(
                     status_code=status.HTTP_403_FORBIDDEN,
                     detail=f"Esta credencial de integración no tiene el scope necesario ({scope}).",
+                )
+            if usuario_ligado.role not in roles:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="El usuario de esta credencial de integración no tiene permisos para esta acción.",
                 )
             registrar_evento(
                 db,

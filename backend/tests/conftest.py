@@ -482,12 +482,26 @@ def _crear_integration_token(
     expires_at=None,
     revoked: bool = False,
     is_active: bool = True,
+    usuario: User | None = None,
 ) -> tuple[str, IntegrationToken]:
+    """Credencial ligada a `usuario`; si no se indica, a un Admin nuevo de la organización."""
     from app.core.security import generar_integration_token, hash_integration_token
+
+    if usuario is None:
+        usuario = User(
+            organization_id=organizacion.id,
+            email=f"integracion-{uuid_module.uuid4().hex}@example.com",
+            hashed_password="sin-acceso-por-contrasena",
+            full_name="Titular de integración",
+            role=UserRole.ADMIN,
+        )
+        db_session.add(usuario)
+        db_session.flush()
 
     secreto = generar_integration_token()
     integracion = IntegrationToken(
         organization_id=organizacion.id,
+        user_id=usuario.id,
         name="Token de pruebas",
         token_hash=hash_integration_token(secreto),
         token_prefix=secreto[:12],

@@ -56,8 +56,16 @@ class IntegrationToken(Base):
     created_by_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
+    # Usuario en cuyo nombre actúa la credencial: sus permisos (rol y estado
+    # activo) limitan además los scopes. Sin usuario, la credencial no sirve.
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid,
+        ForeignKey("users.id", ondelete="SET NULL", name="fk_integration_tokens_user_id_users"),
+        nullable=True,
+    )
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     organization: Mapped["Organization"] = relationship(back_populates="integration_tokens")
-    created_by: Mapped["User | None"] = relationship()
+    created_by: Mapped["User | None"] = relationship(foreign_keys=[created_by_id])
+    user: Mapped["User | None"] = relationship(foreign_keys=[user_id])

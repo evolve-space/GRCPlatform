@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from app.models.integration_token import IntegrationToken
 from app.models.organization import Organization
 from app.models.risk import Risk
-from app.models.user import User
+from app.models.user import User, UserRole
 from app.models.vendor import Vendor
 
 from .conftest import _crear_integration_token
@@ -229,3 +229,93 @@ def test_page_size_fuera_de_rango_es_422(db_session: Session, client: TestClient
     secreto, _token = _crear_integration_token(db_session, organizacion_a, scopes=["risks:read"])
     response = client.get("/api/v1/risks?page_size=99999", headers=_headers(secreto))
     assert response.status_code == 422
+
+
+# --- La credencial actúa en nombre de un usuario ---
+
+
+def _usuario(db_session: Session, organizacion: Organization, rol: UserRole, *, activo: bool = True) -> User:
+    usuario = User(
+        organization_id=organizacion.id,
+        email=f"ligado-{rol.value}-{activo}-{organizacion.id.hex[:8]}@example.com",
+        hashed_password="sin-acceso-por-contrasena",
+        full_name="Usuario ligado",
+        role=rol,
+        is_active=activo,
+    )
+    db_session.add(usuario)
+    db_session.commit()
+    return usuario
+
+
+_RIESGO_NUEVO = {
+    "title": "Riesgo creado por integración",
+    "category": "Ciberseguridad",
+    "threat": "Amenaza",
+    "vulnerability": "Vulnerabilidad",
+    "likelihood": 2,
+    "impact": 2,
+    "treatment": "mitigate",
+    "owner": "Responsable",
+    "review_date": "2027-06-30",
+}
+
+
+def test_el_rol_del_usuario_limita_los_scopes(db_session: Session, client: TestClient, organizacion_a: Organization):
+    lector = _usuario(db_session, organizacion_a, UserRole.VIEWER)
+    secreto, _ = _crear_integration_token(
+        db_session, organizacion_a, scopes=["risks:read", "risks:write"], usuario=lector
+    )
+
+    assert client.get("/api/v1/risks", headers=_headers(secreto)).status_code == 200
+    respuesta = client.post("/api/v1/risks", headers=_headers(secreto), json=_RIESGO_NUEVO)
+    assert respuesta.status_code == 403
+
+
+def test_credencial_de_usuario_desactivado_es_401(
+    db_session: Session, client: TestClient, organizacion_a: Organization
+):
+    inactivo = _usuario(db_session, organizacion_a, UserRole.ADMIN, activo=False)
+    secreto, _ = _crear_integration_token(db_session, organizacion_a, scopes=["risks:read"], usuario=inactivo)
+    assert client.get("/api/v1/risks", headers=_headers(secreto)).status_code == 401
+
+
+def test_credencial_sin_usuario_es_401(db_session: Session, client: TestClient, organizacion_a: Organization):
+    secreto, token = _crear_integration_token(db_session, organizacion_a, scopes=["risks:read"])
+    token.user_id = None
+    db_session.commit()
+    assert client.get("/api/v1/risks", headers=_headers(secreto)).status_code == 401
+
+
+def test_credencial_ligada_a_usuario_de_otra_organizacion_es_401(
+    db_session: Session, client: TestClient, organizacion_a: Organization, organizacion_b: Organization
+):
+    ajeno = _usuario(db_session, organizacion_b, UserRole.ADMIN)
+    secreto, _ = _crear_integration_token(db_session, organizacion_a, scopes=["risks:read"], usuario=ajeno)
+    assert client.get("/api/v1/risks", headers=_headers(secreto)).status_code == 401
+
+
+def test_crear_credencial_solo_para_usuarios_de_la_propia_organizacion(
+    db_session: Session,
+    client: TestClient,
+    admin_org_a: User,
+    organizacion_a: Organization,
+    organizacion_b: Organization,
+):
+    from .conftest import auth_headers
+
+    lector = _usuario(db_session, organizacion_a, UserRole.VIEWER)
+    ajeno = _usuario(db_session, organizacion_b, UserRole.VIEWER)
+    base = {"name": "MCP de una persona", "scopes": ["risks:read"]}
+
+    propio = client.post("/api/v1/integration-tokens", headers=auth_headers(admin_org_a), json=base)
+    delegado = client.post(
+        "/api/v1/integration-tokens", headers=auth_headers(admin_org_a), json=base | {"user_id": str(lector.id)}
+    )
+    cruzado = client.post(
+        "/api/v1/integration-tokens", headers=auth_headers(admin_org_a), json=base | {"user_id": str(ajeno.id)}
+    )
+
+    assert propio.json()["user_id"] == str(admin_org_a.id)
+    assert delegado.json()["user_id"] == str(lector.id)
+    assert cruzado.status_code == 404
