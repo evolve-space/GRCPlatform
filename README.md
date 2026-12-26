@@ -135,7 +135,9 @@ en el registro de auditoría, que alimenta el Compliance Score global.
 - **Esquema Nacional de Seguridad (ENS, RD 311/2022)** — catálogo oficial de
   las 73 medidas del Anexo II generado desde el BOE, categorización de
   sistemas de información y Declaración de Aplicabilidad con exclusiones
-  justificadas y exportación a CSV. Ver [docs/ENS.md](docs/ENS.md).
+  justificadas y exportación a CSV. Catálogo versionado y verificado
+  automáticamente contra el XML del BOE. Ver [docs/ENS.md](docs/ENS.md) y sus
+  [limitaciones](docs/ens/limitaciones.md).
 - **Evidencias** — subida de archivos con validación, hash SHA-256,
   clasificación, caducidad.
 - **Hallazgos** y **Acciones de remediación** — severidad, responsable,
@@ -224,6 +226,23 @@ API — ninguno tiene un acceso propio a PostgreSQL, ninguno reimplementa
 autorización o lógica de negocio. Detalle y razonamiento completo en
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+### Recorrido del despliegue (borrador)
+
+```mermaid
+flowchart LR
+    dev["Equipo local<br/>Docker Compose"] -->|git push| gh["GitHub"]
+    gh -->|pull request| ci["GitHub Actions<br/>tests, lint, build,<br/>catálogo ENS"]
+    gh -.->|despliegue manual| srv["Servidor<br/>docker-compose.prod.yml"]
+    srv --> ng["Nginx<br/>HTTPS y estáticos"]
+    ng --> api["API FastAPI"]
+    api --> db[("PostgreSQL")]
+    web["Navegador"] -->|HTTPS| ng
+    web -.->|alternativa: Cloudflare Tunnel| ng
+```
+
+Las líneas discontinuas son pasos manuales o alternativas: el CI no despliega. El servidor MCP no se
+publica (ver el hallazgo MCP-01 en [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)).
+
 ## Seguridad
 
 **Release Candidate v1.0**: preparado y verificado para producción en un
@@ -243,6 +262,18 @@ infraestructura pública real. No se presenta como "100% seguro" ni como
   documentado y probado de extremo a extremo).
 - HTTPS verificado funcionalmente con un certificado de prueba; pendiente
   de validar con un dominio público y Let's Encrypt real.
+
+## Limitaciones del módulo ENS
+
+GRCPlatform muestra el **estado de implementación**; no acredita conformidad con el ENS.
+
+- El estado de implementación es por organización, **no por sistema de información**.
+- Los refuerzos exigidos se listan, pero no tienen estado propio.
+- No modela medidas compensatorias (artículo 28.3) ni la firma de la Declaración (artículo 28.2).
+- La regla para medidas que dependen de dimensiones es un criterio propio pendiente de contrastar con
+  las guías CCN-STIC.
+
+Detalle y propuestas en [docs/ens/limitaciones.md](docs/ens/limitaciones.md).
 
 ## Compliance Score
 
@@ -396,6 +427,9 @@ datos e **integridad SHA-256** de una evidencia restaurada) — ver
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Por qué el frontend y el servidor MCP comparten el mismo camino hacia PostgreSQL |
 | [docs/ENS.md](docs/ENS.md) | Esquema Nacional de Seguridad: catálogo, categorización de sistemas y Declaración de Aplicabilidad |
+| [docs/ens/catalogo.md](docs/ens/catalogo.md) | Datos oficiales, criterios propios y versión del catálogo ENS |
+| [docs/ens/limitaciones.md](docs/ens/limitaciones.md) | Limitaciones conocidas del módulo ENS |
+| [docs/ens/revision-manual.md](docs/ens/revision-manual.md) | Plantilla de revisión manual del catálogo |
 | [docs/API.md](docs/API.md) | Autenticación, paginación, errores, credenciales de integración, scopes |
 | [docs/MCP.md](docs/MCP.md) | Servidor MCP: arquitectura, transporte, herramientas, seguridad |
 | [docs/SECURITY.md](docs/SECURITY.md) | Modelo de seguridad completo, con categorización verificado/pendiente |

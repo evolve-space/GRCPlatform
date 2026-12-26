@@ -31,6 +31,23 @@ python scripts/generar_catalogo_ens.py            # descarga el texto del BOE
 python scripts/generar_catalogo_ens.py boe.xml    # desde un XML ya descargado
 ```
 
+### Verificación reproducible
+
+`scripts/verify_ens_catalog.py` comprueba el catálogo contra el XML oficial sin reutilizar el
+generador: extrae sus propios valores esperados y los compara medida a medida (identificador,
+nombre, marco, dimensiones, aplicabilidad por nivel o categoría, refuerzos, requisitos y sus textos).
+Cruza además tres lugares del propio BOE (tabla resumen, tabla de cada medida y líneas de
+«Aplicación de la medida»). Escribe un informe en Markdown y JSON con la URL, el SHA-256 del XML, las
+diferencias y los avisos, y termina con código 1 si hay diferencias.
+
+```bash
+python scripts/verify_ens_catalog.py                                                    # descarga el XML del BOE
+python scripts/verify_ens_catalog.py --xml backend/tests/fixtures/boe_rd311_2022.xml    # sin red
+```
+
+El XML de `backend/tests/fixtures/` es el que usa el job `ens-catalog` del CI. Si el BOE actualiza el
+texto, la verificación en línea avisa de que el XML ha cambiado respecto al fixture.
+
 El fichero guarda la fuente, la fecha de última actualización del BOE y la
 fecha de generación. Los tests (`tests/test_ens_core.py`) fijan el recuento
 de medidas y filas concretas de la tabla del anexo, para detectar cualquier
@@ -47,7 +64,7 @@ La **categoría** (básica, media o alta) la fija el nivel más alto entre las
 dimensiones. Se calcula siempre en el servidor: un valor de categoría enviado
 por el cliente se ignora.
 
-## Regla de aplicabilidad (Anexo II, apartado 2.4)
+## Regla de aplicabilidad (Anexo II)
 
 - **Medidas por categoría**: se toma la columna básica, media o alta según la
   categoría del sistema.
@@ -59,8 +76,10 @@ por el cliente se ignora.
   anexo permite elegir entre refuerzos (`[R1 o R2 o R3]`), la Declaración los
   muestra como grupos «a elegir».
 
-Es un criterio de selección documentado, no la única lectura posible: las
-guías CCN-STIC precisan casos particulares.
+La elección de columna en las medidas por dimensión es un **criterio propio**
+pendiente de contrastar con las guías CCN-STIC, separado de los datos del BOE.
+Ver [ens/catalogo.md](ens/catalogo.md) (criterios y versión del catálogo) y
+[ens/limitaciones.md](ens/limitaciones.md).
 
 Con todas las dimensiones al mismo nivel, el catálogo actual da: 52 medidas
 aplicables en categoría básica, 68 en media y 73 en alta.
@@ -92,8 +111,8 @@ el panel (puntuación por marco) sin ninguna lógica adicional.
 **Limitación.** Los controles pertenecen a la organización, no a un sistema.
 El estado de implementación es el mismo para todos los sistemas de la
 organización. Si dos sistemas tienen una implementación distinta de la misma
-medida, hoy no se puede reflejar. Modelar controles por sistema queda como
-evolución.
+medida, hoy no se puede reflejar. El diseño propuesto para resolverlo y el
+resto de limitaciones están en [ens/limitaciones.md](ens/limitaciones.md).
 
 ## API
 
