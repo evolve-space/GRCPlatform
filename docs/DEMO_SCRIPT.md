@@ -85,18 +85,19 @@ exactamente la misma entidad Riesgo que ya habéis visto antes."*
 ## 9. Auditoría (20s)
 
 Ir a `/auditoria`. Mostrar el filtro de acción y localizar un evento
-`mcp_tool_call` reciente (o generarlo en vivo justo antes, con el paso
-10). Señalar que el actor es "Sistema" (integración), no un usuario.
+`mcp_tool_execution` reciente (o generarlo en vivo justo antes, con el paso
+10). Señalar que aparece el usuario en cuyo nombre actuó el MCP, la
+herramienta y el resultado.
 
 ## 10. MCP — demo en vivo (40–50s)
 
-Con el servidor MCP corriendo (`http://localhost:8001/mcp`), lanzar en
-vivo (terminal o cliente MCP conectado):
+Con un cliente MCP local conectado por stdio (ver [MCP.md](MCP.md)), lanzar
+en vivo:
 
 - *"¿Cómo está el nivel de cumplimiento?"* → `get_compliance_summary`.
 - *"Muéstrame los riesgos críticos"* → `list_risks(level="critico")`.
 
-Volver a `/auditoria` y refrescar: el nuevo evento `mcp_tool_call` debe
+Volver a `/auditoria` y refrescar: el nuevo evento `mcp_tool_execution` debe
 aparecer. Frase puente: *"Claude no tiene ningún acceso especial — está
 usando la misma API REST, con las mismas reglas, y queda auditado igual
 que cualquier otra integración."*

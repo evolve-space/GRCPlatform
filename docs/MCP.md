@@ -17,7 +17,7 @@ Claude / cliente MCP
         │  (protocolo MCP: stdio o streamable-http)
         ▼
   Servidor MCP (mcp/server.py)
-        │  httpx + X-API-Key
+        │  httpx + X-API-Key (la credencial de quien pide la acción)
         ▼
   REST API de GRCPlatform (FastAPI)
         │  Actor / require_access (autenticación + RBAC + scopes)
@@ -25,7 +25,7 @@ Claude / cliente MCP
   Multi-tenancy + lógica de negocio
         │
         ▼
-  AuditLog (evento mcp_tool_call)
+  AuditLog (mcp_tool_call por petición, mcp_tool_execution por herramienta)
         │
         ▼
      PostgreSQL
@@ -41,51 +41,71 @@ vuelta a un resultado estructurado.
 
 ## Transporte
 
-| Transporte | Uso | Configuración |
-|---|---|---|
-| `stdio` | Desarrollo local / Claude Desktop, que lanza `python server.py` como subproceso | `MCP_TRANSPORT=stdio` (por defecto) |
-| `streamable-http` | Despliegue en Docker (`grcplatform-mcp`), expuesto como servicio HTTP independiente | `MCP_TRANSPORT=streamable-http` |
+| Transporte | Uso | Cómo se activa | Credencial |
+|---|---|---|---|
+| `stdio` (por defecto) | Claude Desktop u otro cliente local que lanza `python server.py` como subproceso | No hay que hacer nada | `GRC_MCP_TOKEN` en el entorno del servidor |
+| `streamable-http` | Varios clientes contra un servidor en marcha | `MCP_TRANSPORT=streamable-http` (en Compose, `--profile mcp-http`) | Cada cliente envía la suya en `Authorization: Bearer` |
 
-`mcp/server.py` decide el transporte a partir de `MCP_TRANSPORT` y, para
-`streamable-http`, escucha en `0.0.0.0:${MCP_HTTP_PORT}` (por defecto 8001),
-en la ruta `/mcp`.
+Cualquier otro valor de `MCP_TRANSPORT` detiene el arranque. En HTTP el servidor escucha en
+`127.0.0.1:8001`, ruta `/mcp`, salvo que se cambie `MCP_HTTP_HOST`.
 
 ## Configuración (variables de entorno)
 
-Ninguna se hardcodea; `mcp/config.py` las lee todas y falla al arrancar con un
-mensaje claro si falta `GRC_MCP_TOKEN`:
-
-| Variable | Obligatoria | Por defecto | Descripción |
+| Variable | Transporte | Por defecto | Descripción |
 |---|---|---|---|
-| `GRC_MCP_TOKEN` | Sí | — | Secreto de la credencial de integración (`grc_...`), creada vía `POST /api/v1/integration-tokens`. |
-| `GRC_API_BASE_URL` | No | `http://localhost:8000` | Base URL de la REST API. En Docker: `http://backend:8000`. |
-| `MCP_TRANSPORT` | No | `stdio` | `stdio` o `streamable-http`. |
-| `MCP_HTTP_PORT` | No | `8001` | Puerto de escucha cuando el transporte es `streamable-http`. |
+| `MCP_TRANSPORT` | ambos | `stdio` | `stdio` o `streamable-http`. |
+| `GRC_API_BASE_URL` | ambos | `http://localhost:8000` | Base de la REST API. En Docker: `http://backend:8000`. |
+| `GRC_MCP_TOKEN` | `stdio` (obligatoria) | — | Secreto de la credencial de integración (`grc_...`). En HTTP se ignora. |
+| `MCP_HTTP_TOKEN_SHA256` | HTTP (obligatoria) | — | Hashes SHA-256 de los tokens admitidos, separados por comas. Sin ninguno válido el servidor no arranca. |
+| `MCP_HTTP_HOST` | HTTP | `127.0.0.1` | Interfaz de escucha. |
+| `MCP_HTTP_PORT` | HTTP | `8001` | Puerto de escucha. |
 
 ## Autenticación y autorización
 
-El servidor MCP se autentica ante la REST API con **una única credencial de
-integración** (una API key con un conjunto fijo de scopes), igual que
-cualquier otro cliente de integración — no hay un usuario humano detrás de
-cada llamada. Esa credencial:
+La credencial es siempre una **credencial de integración** de la API (`POST /api/v1/integration-tokens`,
+rol Admin), y va ligada a **una organización y un usuario** (campo `user_id`; si se omite, quien la crea):
 
-- Pertenece a **una** organización (aislamiento multi-tenant, ver más abajo).
-- Tiene un conjunto de **scopes** explícito y auditable
-  (`risks:read`, `risks:write`, `controls:read`, `evidence:read`,
-  `findings:read`, `remediation:read`, `vendors:read`, `dashboard:read`,
-  `compliance:read`). Una herramienta MCP que necesite un scope no concedido
-  recibe `403` de la REST API — la herramienta lo devuelve como un resultado
-  estructurado (`{"error": true, "status_code": 403, ...}`), nunca como una
-  excepción no controlada.
-- Puede revocarse en cualquier momento (`DELETE /api/v1/integration-tokens/{id}`)
-  sin tocar el servidor MCP: la siguiente llamada responde `401`.
+- Sus **scopes** (`risks:read`, `risks:write`, `controls:read`, `evidence:read`, `findings:read`,
+  `remediation:read`, `vendors:read`, `dashboard:read`, `compliance:read`) limitan qué puede pedir.
+- El **rol del usuario** limita además esos scopes: una credencial con `risks:write` ligada a un usuario
+  *viewer* no puede crear riesgos.
+- Si el usuario se desactiva o la credencial se revoca (`DELETE /api/v1/integration-tokens/{id}`) o
+  caduca, la siguiente llamada responde `401`. No hay que tocar el servidor MCP.
 
-Ver [API.md](API.md#credenciales-de-integración-api-keys) para el ciclo de
-vida completo de una credencial.
+Un error de permisos llega a la herramienta como resultado estructurado
+(`{"error": true, "status_code": 403, ...}`), nunca como excepción sin controlar.
+
+### Transporte HTTP: dar acceso a un cliente
+
+1. Un Admin crea la credencial para esa persona (con `user_id`) y le entrega el secreto, que solo se
+   muestra una vez.
+2. Se calcula su hash sin escribir el token en la línea de órdenes:
+
+   ```bash
+   python mcp/http_auth.py
+   ```
+
+3. Se añade el hash a `MCP_HTTP_TOKEN_SHA256` y se reinicia el servicio.
+4. El cliente envía `Authorization: Bearer grc_...` en cada petición.
+
+Qué hace el servidor con cada petición:
+
+- Sin cabecera, con otra forma o con un token cuyo hash no está en la lista: `401`, sin llamar a la API.
+- La comparación de hashes es en tiempo constante y el token no se escribe en ningún log.
+- El token admitido se reenvía a la API como `X-API-Key`. El servidor no tiene credencial propia en
+  este modo, así que no puede hacer nada que quien llama no pueda. Es un reenvío deliberado: el token lo
+  emite GRCPlatform para su propia API; no es un token OAuth de terceros.
+- No hay sesiones: cada petición se autentica y se atiende por separado.
+
+La lista de hashes decide quién puede usar **este endpoint**; los permisos los decide siempre la API.
+Quitar a alguien de la lista no revoca su credencial: para eso hay que revocarla en la API.
+
+**No hay TLS.** Fuera de la propia máquina hace falta un proxy o túnel que cifre la conexión; el
+proyecto no lo configura.
 
 ## Multi-tenancy
 
-Igual que un usuario humano, la credencial usada por el servidor MCP
+Igual que un usuario humano, cada credencial
 pertenece a una única organización, fijada por el backend en el momento en
 que un Admin la crea — nunca se acepta un `organization_id` del propio
 servidor MCP ni de la herramienta. Un intento de leer un recurso de **otra**
@@ -143,8 +163,8 @@ Propuesta **no implementada**, toda de solo lectura:
 | `list_ens_gaps(system_id)` | Medidas aplicables que no constan como implementadas | Filtro de la anterior |
 | `generate_ens_gap_report(system_id)` | Informe de brechas en Markdown, con las limitaciones del cálculo | Composición en el backend |
 
-Necesita: un scope nuevo `ens:read`, que las lecturas del ENS admitan API key (hoy solo JWT),
-validar los UUID y **resolver antes MCP-01**.
+Necesita: un scope nuevo `ens:read`, que las lecturas del ENS admitan API key (hoy solo JWT) y
+validar los UUID.
 
 ## Ejemplos de uso (flujos reales, no simulados)
 
@@ -156,10 +176,20 @@ la organización de demostración "Acme Security Labs":
 - *"¿Cómo está el nivel de cumplimiento?"* → `get_compliance_summary()`.
 - *"¿Qué proveedores críticos tienen revisiones próximas?"* → `list_vendors(criticality="critical", review_overdue=true)`.
 
-Cada una de estas llamadas queda registrada en `AuditLog` como
-`mcp_tool_call` (consultable vía `GET /api/v1/audit-logs?action=mcp_tool_call`)
-y visible en los logs del contenedor `grcplatform-backend` como una petición
-HTTP normal proveniente del contenedor `grcplatform-mcp`.
+## Registro de auditoría
+
+Toda llamada a una herramienta, por cualquiera de los dos transportes y también si falla o no existe,
+deja un evento `mcp_tool_execution` con: usuario, credencial, nombre de la herramienta, parámetros,
+resultado (`ok`, `error`, `denied`), código HTTP del error y hora.
+
+- Los parámetros se depuran en la API: se conservan identificadores, números, booleanos, fechas de
+  revisión y valores de listas cerradas; cualquier otro texto se sustituye por su longitud.
+- No se guarda la respuesta de la herramienta.
+- Si una consulta no se puede registrar, **no se entregan los datos**. Una escritura ya hecha
+  (`create_risk`) sí se devuelve, para no invitar a repetirla; la API la audita además por su cuenta.
+- Cada petición que la herramienta hace a la API sigue dejando su propio evento `mcp_tool_call`.
+
+Se consulta con `GET /api/v1/audit-logs?action=mcp_tool_execution` (Admin y GRC Manager).
 
 ## Ejecución local (transporte stdio)
 
@@ -172,36 +202,37 @@ export GRC_API_BASE_URL=http://localhost:8000
 python server.py
 ```
 
-Un cliente MCP (Claude Desktop, u otro) que lance este comando como
-subproceso puede usar las herramientas inmediatamente.
+Un cliente MCP (Claude Desktop, u otro) que lance este comando como subproceso puede usar las
+herramientas inmediatamente.
 
-## Ejecución en Docker (transporte streamable-http)
+## Ejecución en Docker (transporte HTTP)
 
-El servicio `mcp` de `docker-compose.yml` construye `mcp/Dockerfile` y expone
-el puerto `8001`, dependiendo de que `backend` esté saludable. No recibe
-`DATABASE_URL` ni ninguna credencial de PostgreSQL — solo `GRC_API_BASE_URL`,
-`GRC_MCP_TOKEN`, `MCP_TRANSPORT` y `MCP_HTTP_PORT` (ver `.env.example`).
+El servicio `mcp` está en el perfil `mcp-http`: **`docker compose up` no lo arranca**. Con
+`MCP_HTTP_TOKEN_SHA256` definido en `.env`:
 
 ```bash
-docker compose up -d mcp
-curl -i -X POST http://localhost:8001/mcp \
+docker compose --profile mcp-http up -d --build mcp
+curl -i -X POST http://127.0.0.1:8001/mcp \
+  -H "Authorization: Bearer grc_tu_secreto_real" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"cliente","version":"1.0"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
+
+Dentro del contenedor escucha en `0.0.0.0` (lo necesita Docker), pero el puerto se publica **solo en
+`127.0.0.1`** del equipo. Los demás contenedores de la misma red sí pueden alcanzarlo, y también
+necesitan token. En `docker-compose.prod.yml` no publica ningún puerto. El contenedor no recibe
+`DATABASE_URL` ni credenciales de PostgreSQL.
 
 ## Seguridad
 
-- Nunca se registra el secreto de la credencial (`GRC_MCP_TOKEN`) en logs ni
-  en `AuditLog` — solo su `integration_token_id` y su nombre.
-- Doble capa de validación: el esquema de cada herramienta MCP y, de forma
-  independiente, la propia REST API.
-- Aislamiento multi-tenant idéntico al de un usuario humano (404, nunca 403,
-  ante un recurso de otra organización).
-- Rate limiting en la REST API: 30 peticiones/minuto por IP y 120 por credencial (como todo el
-  servidor MCP sale de una IP, en la práctica rige el primero).
-- **El endpoint HTTP del servidor MCP no autentica a quien se conecta.** No lo expongas fuera de tu
-  máquina. Ver los hallazgos MCP-01 a MCP-07 en
+- El token no se registra en logs ni en `AuditLog`; del lado del servidor HTTP solo se guarda su hash.
+- Autenticación obligatoria en HTTP, desactivado por defecto.
+- Doble capa de validación: el esquema de cada herramienta y, de forma independiente, la REST API.
+- Aislamiento multi-tenant idéntico al de un usuario humano (404, nunca 403, ante un recurso ajeno).
+- Límites en la REST API: 30 peticiones/minuto por IP para datos, otras 30 para auditoría y 120 por
+  credencial en total. Como el servidor MCP sale de una sola IP, en la práctica rige el de IP.
+- Siguen abiertos otros hallazgos; ver
   [THREAT_MODEL.md](THREAT_MODEL.md#revisión-de-seguridad-del-servidor-mcp-diciembre-de-2026).
 
 ## Limitaciones conocidas

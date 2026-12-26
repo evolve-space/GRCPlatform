@@ -71,7 +71,8 @@ Razones:
 4. **Auditoría centralizada y garantizada.** `mcp_tool_call` se registra
    dentro de `require_access()`, así que **toda** llamada autenticada por
    API key queda auditada por construcción, sin depender de que cada
-   herramienta MCP recuerde llamar a `registrar_evento`. Un acceso directo a
+   herramienta MCP recuerde llamar a `registrar_evento`. El registro por
+   herramienta (`mcp_tool_execution`) lo envía el servidor MCP a la API. Un acceso directo a
    PostgreSQL no pasa por ahí: cualquier operación quedaría sin rastro.
 
 5. **Superficie de ataque reducida.** El contenedor `grcplatform-mcp` no

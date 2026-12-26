@@ -8,8 +8,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](frontend/package.json)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](docker-compose.yml)
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
-[![Backend tests](https://img.shields.io/badge/backend%20tests-537%20passing-brightgreen)](backend/tests)
-[![MCP tests](https://img.shields.io/badge/MCP%20tests-15%20passing-brightgreen)](mcp/tests)
+[![Backend tests](https://img.shields.io/badge/backend%20tests-595%20passing-brightgreen)](backend/tests)
+[![MCP tests](https://img.shields.io/badge/MCP%20tests-47%20passing-brightgreen)](mcp/tests)
 [![CI](https://github.com/evolve-space/GRCPlatform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evolve-space/GRCPlatform/actions)
 
 **Plataforma GRC (Gobierno, Riesgo y Cumplimiento) self-hosted**, con API
@@ -179,6 +179,9 @@ diseño:
 Claude → MCP Server → HTTP → REST API → Autorización/RBAC → PostgreSQL
 ```
 
+Por defecto usa `stdio`. El transporte HTTP hay que activarlo y exige un token por cliente; cada
+llamada queda en el registro de auditoría con su usuario.
+
 **El servidor MCP nunca accede directamente a PostgreSQL.** Ver
 [docs/MCP.md](docs/MCP.md) y [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -241,7 +244,7 @@ flowchart LR
 ```
 
 Las líneas discontinuas son pasos manuales o alternativas: el CI no despliega. El servidor MCP no se
-publica (ver el hallazgo MCP-01 en [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)).
+publica: su transporte HTTP exige token, pero no cifra (ver [docs/MCP.md](docs/MCP.md)).
 
 ## Seguridad
 
@@ -328,13 +331,16 @@ Servicios:
 | API REST | http://localhost:8000 |
 | Documentación interactiva (Swagger) | http://localhost:8000/docs |
 | Comprobación de salud | http://localhost:8000/health |
-| Servidor MCP (streamable-http) | http://localhost:8001/mcp |
+| Servidor MCP por HTTP (opcional) | http://127.0.0.1:8001/mcp |
 | PostgreSQL | `localhost:5433` (no expuesto en producción) |
 
-Comprobar el estado de los 4 servicios:
+El servidor MCP no arranca con este comando: para Claude Desktop se usa `stdio`, y el transporte
+HTTP se activa aparte (ver [docs/MCP.md](docs/MCP.md)).
+
+Comprobar el estado de los 3 servicios:
 
 ```bash
-docker compose ps       # los 4 deben quedar "healthy" (frontend: "running")
+docker compose ps       # postgres y backend "healthy", frontend "running"
 ```
 
 Migraciones y datos de demostración (ver
@@ -361,8 +367,8 @@ Internet
 
 - **PostgreSQL no está expuesto públicamente.**
 - **El backend no está expuesto públicamente** — solo alcanzable desde Nginx.
-- **El servidor MCP no está expuesto directamente en producción** por
-  defecto — es un servicio interno, igual que el backend.
+- **El servidor MCP no arranca por defecto** y, si se activa, no publica
+  ningún puerto — es un servicio interno, igual que el backend.
 - Nginx es el único punto de entrada público, con redirección automática
   de HTTP a HTTPS.
 
@@ -441,8 +447,8 @@ datos e **integridad SHA-256** de una evidencia restaurada) — ver
 ## Tests y calidad
 
 ```
-Backend:  537/537 tests passed  ·  Ruff: sin incidencias  ·  mypy: sin incidencias (74 archivos)
-MCP:       15/15  tests passed  ·  Ruff: sin incidencias  ·  mypy: sin incidencias (20 archivos)
+Backend:  595/595 tests passed  ·  Ruff: sin incidencias  ·  mypy: sin incidencias (78 archivos)
+MCP:       47/47  tests passed  ·  Ruff: sin incidencias  ·  mypy: sin incidencias (26 archivos)
 Frontend: build (tsc + Vite) OK ·  ESLint: sin incidencias
 ```
 

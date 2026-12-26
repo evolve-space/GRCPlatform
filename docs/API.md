@@ -29,7 +29,7 @@ mismo registro de auditoría se aplican a ambos:
 |---|---|---|
 | Credencial | JWT (`Authorization: Bearer ...`) | API key (`X-API-Key: grc_...`) |
 | Obtención | `POST /api/v1/auth/login` | `POST /api/v1/integration-tokens` (rol Admin) |
-| Autorización | Rol (`admin`/`grc_manager`/`analyst`/`viewer`) | Scopes de la credencial |
+| Autorización | Rol (`admin`/`grc_manager`/`analyst`/`viewer`) | Scopes de la credencial y rol de su usuario |
 | Organización | `User.organization_id` | `IntegrationToken.organization_id` |
 | Auditoría | `AuditLog.user_id` | `AuditLog.integration_token_id` |
 
@@ -144,6 +144,9 @@ Restringido a JWT humano: **Admin** puede crear/revocar, **Admin** y
   GRCPlatform nunca vuelve a mostrarlo: solo se persiste su hash SHA-256
   (`token_hash`) y un prefijo de 12 caracteres (`token_prefix`, solo para que
   un humano reconozca visualmente cuál es cuál en un listado).
+- Cada credencial actúa en nombre de un usuario de la organización: `user_id` en el `POST` (si se omite,
+  quien la crea). La API exige el scope **y** que el rol de ese usuario permita la operación; si el
+  usuario se desactiva, la credencial responde `401`.
 - `GET` lista las credenciales de la organización (metadatos únicamente:
   nombre, prefijo, scopes, estado, fechas — nunca el secreto).
 - `DELETE /{id}` revoca (`revoked_at`, `is_active=False`); una credencial
@@ -205,10 +208,22 @@ curl -H "X-API-Key: grc_TU_SECRETO" \
 Cada petición autenticada con API key genera automáticamente un evento
 `mcp_tool_call` en `AuditLog` (centralizado en `require_access()`,
 `app/api/deps.py` — no depende de que cada endpoint recuerde auditar). El
-evento registra: la credencial usada (`integration_token_id`, nunca
-`user_id`), el scope exigido, método y ruta, organización, IP de origen y
-marca de tiempo. Consultable vía `GET /api/v1/audit-logs` igual que el resto
-de eventos (ver [SECURITY.md](SECURITY.md)).
+evento registra: la credencial usada (`integration_token_id`), el scope
+exigido, método y ruta, organización, IP de origen y marca de tiempo.
+Consultable vía `GET /api/v1/audit-logs` igual que el resto de eventos (ver
+[SECURITY.md](SECURITY.md)).
+
+Además, el servidor MCP registra cada herramienta ejecutada:
+
+`POST /api/v1/mcp/tool-executions` (solo API key, `204`)
+
+```json
+{"tool": "list_risks", "parameters": {"level": "critico", "search": "texto"}, "outcome": "ok"}
+```
+
+Genera un evento `mcp_tool_execution` con `user_id` e `integration_token_id`. La organización y el
+usuario salen de la credencial, nunca del cuerpo; los parámetros de texto libre se sustituyen por su
+longitud antes de guardarse.
 
 ## Ver también
 

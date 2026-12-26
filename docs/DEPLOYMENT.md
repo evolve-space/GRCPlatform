@@ -97,8 +97,8 @@ Edita `.env.prod` y sustituye **todos** los valores:
   python3 -c "import secrets; print(secrets.token_urlsafe(32))"
   ```
 
-- `GRC_MCP_TOKEN`: se genera DESPUÉS del primer arranque (paso 9) — déjalo
-  con el placeholder por ahora si es la primera vez.
+- `MCP_HTTP_TOKEN_SHA256`: solo si vas a usar el servidor MCP (paso 9);
+  déjalo vacío si es la primera vez.
 
 `.env.prod` nunca se commitea (ya excluido en `.gitignore`).
 
@@ -151,21 +151,25 @@ pública `Demo1234!`), pensados solo para desarrollo/demo. En producción,
 crea el primer usuario Admin real directamente en la base de datos o
 mediante un script propio equivalente (fuera del alcance de esta fase).
 
-Con un usuario Admin real ya creado, genera la credencial de integración
-para el servidor MCP:
+### Servidor MCP (opcional)
+
+No arranca por defecto y no publica puertos. Si lo necesitas, crea con un usuario Admin real una
+credencial para quien vaya a usarlo:
 
 ```bash
 curl -X POST https://tu-dominio-real.example.com/api/v1/integration-tokens \
   -H "Authorization: Bearer $JWT_ADMIN" -H "Content-Type: application/json" \
-  -d '{"name": "Servidor MCP", "scopes": ["risks:read","controls:read","evidence:read","findings:read","remediation:read","vendors:read","dashboard:read","compliance:read"]}'
+  -d '{"name": "MCP", "scopes": ["risks:read","controls:read","evidence:read","findings:read","remediation:read","vendors:read","dashboard:read","compliance:read"]}'
 ```
 
-Copia el campo `token` de la respuesta (solo se muestra una vez) a
-`GRC_MCP_TOKEN` en `.env.prod`, y reinicia el servicio `mcp`:
+El campo `token` de la respuesta solo se muestra una vez y es lo que usará el cliente. En `.env.prod`
+va únicamente su hash (`python mcp/http_auth.py`), en `MCP_HTTP_TOKEN_SHA256`:
 
 ```bash
-docker compose -f docker-compose.prod.yml --env-file .env.prod up -d mcp
+docker compose -f docker-compose.prod.yml --env-file .env.prod --profile mcp-http up -d mcp
 ```
+
+Ver [MCP.md](MCP.md) antes de exponerlo fuera de la red interna.
 
 ### Recuperación de emergencia del MFA
 

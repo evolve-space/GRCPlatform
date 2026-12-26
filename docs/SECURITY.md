@@ -349,6 +349,10 @@ Implementado en `app/models/integration_token.py`, `app/api/deps.py`
   una contraseña humana, donde sí se usa bcrypt.
 - **Scopes de mínimo privilegio**, lista cerrada (`VALID_SCOPES`): una
   credencial nunca puede concederse a sí misma un permiso no soportado.
+- **Ligadas a un usuario**: además del scope se exige que el rol del usuario de
+  la credencial permita la operación, y que siga activo.
+- **Transporte HTTP del servidor MCP**: desactivado por defecto; con él, bearer
+  obligatorio comparado en tiempo constante contra hashes (ver [MCP.md](MCP.md)).
 - **Doble mecanismo de autenticación en los mismos endpoints**: `Actor` y
   `require_access(*, roles, scope)` permiten que un endpoint acepte JWT
   humano (verificado por rol) o API key (verificada por scope) sin duplicar
@@ -356,8 +360,9 @@ Implementado en `app/models/integration_token.py`, `app/api/deps.py`
   endpoints que necesita el servidor MCP, no a los ~150 de la API.
 - **Auditoría centralizada y garantizada**: `require_access()` registra un
   evento `mcp_tool_call` por cada petición autenticada con API key, con
-  `integration_token_id` (nunca `user_id`) — no depende de que cada endpoint
-  recuerde auditar. `AuditLogRead` distingue explícitamente actor humano
+  `integration_token_id` — no depende de que cada endpoint recuerde auditar.
+  El servidor MCP añade un `mcp_tool_execution` por herramienta, con usuario,
+  parámetros depurados y resultado. `AuditLogRead` distingue explícitamente actor humano
   (`actor`) de actor de integración (`integration_actor`).
 - **Aislamiento multi-tenant idéntico al de un usuario humano**: un intento
   de acceder a un recurso de otra organización con una API key válida

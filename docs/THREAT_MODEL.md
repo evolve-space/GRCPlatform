@@ -71,22 +71,31 @@
 | Abuso de la herramienta de escritura (`create_risk`) | `create_risk` | Requiere scope `risks:write`; el `organization_id` se fija siempre por la credencial, nunca es un parámetro de la herramienta; genera un evento de auditoría (`create_risk`) igual que si lo creara un humano | Ninguno conocido |
 | Exposición de información sensible en la respuesta de una herramienta | Cualquier herramienta | Nunca se expone el secreto de la propia credencial; `list_evidence`/`get_evidence` nunca devuelven el contenido binario del archivo, solo metadatos | Ninguno conocido |
 | "Prompt/tool abuse": un modelo de lenguaje mal instruido invoca `create_risk` repetidamente o con datos basura | `create_risk` | Rate limiting por credencial (120/60s); validación de tipos/enum en el esquema de la herramienta y, de forma independiente, en la REST API | El contenido semántico de un riesgo creado por un LLM no se valida por "sensatez" (p. ej. un `title` sin sentido) — es responsabilidad de quien opera el cliente MCP, documentado en `docs/MCP.md` |
-| Servidor MCP comprometido | Contenedor `grcplatform-mcp` | No tiene ninguna credencial de PostgreSQL ni el driver instalado (verificado: `docker exec mcp env`, `pip list`); solo hereda los scopes de la credencial que usa | Un compromiso del contenedor MCP filtraría como mucho el `GRC_MCP_TOKEN` configurado — impacto acotado a los scopes de esa credencial, revocable en segundos |
+| Servidor MCP comprometido | Contenedor `grcplatform-mcp` | No tiene ninguna credencial de PostgreSQL ni el driver instalado (verificado: `docker exec mcp env`, `pip list`); solo hereda los scopes de la credencial que usa | En HTTP no hay credencial propia, pero un proceso comprometido vería los tokens de quienes se conecten; en stdio, el `GRC_MCP_TOKEN`. Impacto acotado a sus scopes y al rol del usuario, revocable en segundos |
 
 ### Revisión de seguridad del servidor MCP (diciembre de 2026)
 
-Revisión posterior a la tabla anterior. **Corrige** el «ninguno conocido» de esa tabla. Hallazgos
-abiertos: ninguno se ha corregido todavía.
+Revisión posterior a la tabla anterior. **Corrige** el «ninguno conocido» de esa tabla. La columna
+de estado indica qué se ha corregido después.
 
-| Id | Severidad | Hallazgo | Cómo se comprobó | Mitigación propuesta |
-|---|---|---|---|---|
-| MCP-01 | **Alta** (crítica si se publica) | El transporte `streamable-http` no autentica al cliente: quien llegue al puerto usa la API key del servidor, incluido `create_risk`. `docker-compose.yml` publica el 8001 en todas las interfaces | Prueba: `initialize` y `tools/list` sin credenciales devuelven 200 y las 14 herramientas | Publicar solo en `127.0.0.1`; exigir un token propio del MCP antes de exponerlo; no incluirlo en la demo pública |
-| MCP-02 | Media | No se validan `Host` ni `Origin` (riesgo de *DNS rebinding* desde el navegador de quien lo ejecute en local) | Misma prueba con `Host` y `Origin` ajenos: 200 | Activar la protección de transporte del SDK con listas de `Host` y `Origin` permitidos |
-| MCP-03 | Media | Inyección de instrucciones: títulos, descripciones y nombres de archivo escritos por usuarios llegan tal cual al modelo, que además tiene una herramienta de escritura | Revisión de código | Token de solo lectura por defecto; `create_risk` desactivada salvo opción explícita; advertir en las descripciones que el contenido son datos, no instrucciones; confirmación humana en el cliente |
-| MCP-04 | Media | Se entregan al cliente (y a su proveedor de IA) metadatos de evidencias de cualquier clasificación, incluidas las restringidas | Revisión de código | Filtrar o resumir por clasificación en las respuestas a integraciones |
-| MCP-05 | Baja | Los identificadores no se validan: `risk_id="../evidence/<id>"` cambia de endpoint. Los scopes se siguen aplicando, pero la herramienta que el usuario aprueba no es la que se ejecuta | Prueba: `httpx` normaliza la ruta a `/api/v1/evidence/<id>` | Validar como UUID antes de construir la URL |
-| MCP-06 | Baja | La auditoría registra scope, método y ruta, pero no los parámetros ni la persona que pidió la acción; la IP es la del contenedor MCP | Revisión de código | Registrar nombre de herramienta y parámetros no sensibles; credencial por persona |
-| MCP-07 | Baja (disponibilidad) | El límite por IP (30/min) se aplica antes que el de credencial (120/min) y todo el MCP sale de una IP; `search_grc` consume 5 peticiones | Revisión de código | Limitar por IP solo los intentos fallidos |
+| Id | Severidad | Hallazgo | Cómo se comprobó | Mitigación propuesta | Estado |
+|---|---|---|---|---|---|
+| MCP-01 | **Alta** (crítica si se publica) | El transporte `streamable-http` no autentica al cliente: quien llegue al puerto usa la API key del servidor, incluido `create_risk`. `docker-compose.yml` publica el 8001 en todas las interfaces | Prueba: `initialize` y `tools/list` sin credenciales devuelven 200 y las 14 herramientas | Publicar solo en `127.0.0.1`; exigir un token propio del MCP antes de exponerlo; no incluirlo en la demo pública | **Corregido** (`fe6f8be`, con `4523694`): HTTP desactivado por defecto, bearer obligatorio, escucha y publicación en `127.0.0.1` |
+| MCP-02 | Media | No se validan `Host` ni `Origin` (riesgo de *DNS rebinding* desde el navegador de quien lo ejecute en local) | Misma prueba con `Host` y `Origin` ajenos: 200 | Activar la protección de transporte del SDK con listas de `Host` y `Origin` permitidos | **Mitigado en parte** (`fe6f8be`): escuchando en `127.0.0.1` el SDK rechaza `Host` y `Origin` ajenos; en Docker (`0.0.0.0`) no, aunque sin token no hay acceso |
+| MCP-03 | Media | Inyección de instrucciones: títulos, descripciones y nombres de archivo escritos por usuarios llegan tal cual al modelo, que además tiene una herramienta de escritura | Revisión de código | Token de solo lectura por defecto; `create_risk` desactivada salvo opción explícita; advertir en las descripciones que el contenido son datos, no instrucciones; confirmación humana en el cliente | Abierto |
+| MCP-04 | Media | Se entregan al cliente (y a su proveedor de IA) metadatos de evidencias de cualquier clasificación, incluidas las restringidas | Revisión de código | Filtrar o resumir por clasificación en las respuestas a integraciones | Abierto |
+| MCP-05 | Baja | Los identificadores no se validan: `risk_id="../evidence/<id>"` cambia de endpoint. Los scopes se siguen aplicando, pero la herramienta que el usuario aprueba no es la que se ejecuta | Prueba: `httpx` normaliza la ruta a `/api/v1/evidence/<id>` | Validar como UUID antes de construir la URL | Abierto |
+| MCP-06 | Baja | La auditoría registra scope, método y ruta, pero no los parámetros ni la persona que pidió la acción; la IP es la del contenedor MCP | Revisión de código | Registrar nombre de herramienta y parámetros no sensibles; credencial por persona | **Corregido** (`7c47392`, `0ef8241`): evento por herramienta con usuario, parámetros depurados y resultado |
+| MCP-07 | Baja (disponibilidad) | El límite por IP (30/min) se aplica antes que el de credencial (120/min) y todo el MCP sale de una IP; `search_grc` consume 5 peticiones | Revisión de código | Limitar por IP solo los intentos fallidos | Abierto. Auditar tiene su propio cupo por IP, pero cuenta para el límite por credencial |
+
+Riesgos residuales tras la corrección de MCP-01:
+
+- El transporte HTTP no cifra: usarlo fuera de la propia máquina exige TLS por delante.
+- El token admitido sirve también directamente contra la API, con los mismos permisos. La lista de
+  hashes limita el acceso al endpoint MCP, no a la API.
+- Cambiar la lista de hashes exige reiniciar el servidor; revocar la credencial en la API es inmediato.
+- Quien tenga una credencial puede enviar eventos `mcp_tool_execution` sobre sí mismo (no sobre otros).
+  La prueba de qué datos se han leído es el evento `mcp_tool_call`, que genera la propia API.
 
 Lo que sí está bien: sin acceso a PostgreSQL, scopes comprobados por endpoint, aislamiento por
 organización resuelto en el backend, secretos fuera de las respuestas y sin contenido de archivos.
