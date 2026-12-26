@@ -1,10 +1,13 @@
 {
+  "catalog_version": "1.0.0",
   "source": {
+    "type": "boe",
     "id": "BOE-A-2022-7191",
     "title": "Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad. Anexo II, Medidas de Seguridad",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191",
-    "boe_updated": "20260803102601",
-    "generated_on": "2026-10-07",
+    "boe_updated": "20261030082601",
+    "xml_sha256": "3ba79c1edcfcff3899d7080d4e3be17b4b286f19a2f0b05d9a4e65a1cb116a64",
+    "generated_on": "2026-12-26",
     "generator": "scripts/generar_catalogo_ens.py"
   },
   "groups": [
@@ -5034,7 +5037,7 @@
           "items": [
             {
               "code": "mp.info.6.r2.1",
-              "text": "Al menos, una de las copias de seguridad se almacenará de forma separada en lugar diferente, de tal manera que un incidente no pueda afectar tanto al repositorio original como a la copia simultáneamente.\n– Nivel BAJO: mp.info.6.\n– Nivel MEDIO: mp.info.6+ R1.\n– Nivel ALTO: mp.info.6+ R1 + R2."
+              "text": "Al menos, una de las copias de seguridad se almacenará de forma separada en lugar diferente, de tal manera que un incidente no pueda afectar tanto al repositorio original como a la copia simultáneamente."
             }
           ]
         }

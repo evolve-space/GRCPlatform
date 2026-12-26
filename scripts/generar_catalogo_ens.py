@@ -14,6 +14,7 @@ catálogo parcial) si detecta incoherencias entre la tabla resumen del anexo y
 la descripción detallada de cada medida.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -27,10 +28,16 @@ BOE_XML_URL = f"https://www.boe.es/diario_boe/xml.php?id={BOE_ID}"
 BOE_URL = f"https://www.boe.es/buscar/act.php?id={BOE_ID}"
 DESTINO = Path(__file__).resolve().parent.parent / "backend" / "app" / "data" / "ens_rd311_2022.json"
 
+# Versión semántica del catálogo. Súbela cada vez que cambie el contenido (ver docs/ens/catalogo.md):
+# MAJOR: cambia la estructura o se añaden o quitan medidas; MINOR: el BOE cambia aplicabilidad,
+# refuerzos o requisitos; PATCH: correcciones de extracción o de metadatos.
+CATALOG_VERSION = "1.0.0"
+
 CODIGO_MEDIDA = re.compile(r"^(?:org\.\d+|(?:op|mp)\.[a-z]+\.\d+)$")
 CODIGO_GRUPO = re.compile(r"^(?:org|op|mp|(?:op|mp)\.[a-z]+)$")
 CABECERA_MEDIDA = re.compile(r"^\d+(?:\.\d+)+\s+(.+?)\s+\[((?:org\.\d+|(?:op|mp)\.[a-z]+\.\d+))\]\.?$")
 ITEM = re.compile(r"^(?:[–-]\s*)?\[([^\]]+)\]\.?\s*(.*)$", re.S)
+LINEA_APLICACION = re.compile(r"^(?:[–-]\s*)?(?:Categoría|Nivel)\s+(?:BÁSICA|MEDIA|ALTA|BAJO|MEDIO|ALTO):")
 REFUERZO = re.compile(r"^Refuerzo\s+R(\d+)\s*[-–]?\s*(.*?)\.?$")
 
 GRUPOS = {
@@ -133,7 +140,8 @@ def detalle_de_medidas(tokens):
                 refuerzos.append(refuerzo)
                 modo, actual, ultimo_item = "ref", refuerzo, None
                 continue
-            if cuerpo.startswith("Aplicación de la medida"):
+            if cuerpo.startswith("Aplicación de la medida") or LINEA_APLICACION.match(cuerpo):
+                # El BOE a veces omite el encabezado (mp.info.6) o el guion (op.acc.4).
                 modo = "aplicacion"
                 continue
             if modo == "aplicacion" or modo == "previo":
@@ -157,7 +165,8 @@ def detalle_de_medidas(tokens):
     return detalle
 
 
-def construir(raiz):
+def construir(xml: bytes):
+    raiz = ET.fromstring(xml)
     tokens = tokens_del_anexo_ii(raiz)
     grupos, resumen = tabla_resumen(tokens)
     detalle = detalle_de_medidas(tokens)
@@ -207,11 +216,14 @@ def construir(raiz):
 
     fecha_boe = raiz.attrib.get("fecha_actualizacion", "")
     return {
+        "catalog_version": CATALOG_VERSION,
         "source": {
+            "type": "boe",
             "id": BOE_ID,
             "title": "Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad. Anexo II, Medidas de Seguridad",
             "url": BOE_URL,
             "boe_updated": fecha_boe,
+            "xml_sha256": hashlib.sha256(xml).hexdigest(),
             "generated_on": date.today().isoformat(),
             "generator": "scripts/generar_catalogo_ens.py",
         },
@@ -222,11 +234,11 @@ def construir(raiz):
 
 def main() -> None:
     if len(sys.argv) > 1:
-        raiz = ET.parse(sys.argv[1]).getroot()
+        xml = Path(sys.argv[1]).read_bytes()
     else:
         with urllib.request.urlopen(BOE_XML_URL, timeout=60) as respuesta:
-            raiz = ET.fromstring(respuesta.read())
-    catalogo = construir(raiz)
+            xml = respuesta.read()
+    catalogo = construir(xml)
     DESTINO.parent.mkdir(parents=True, exist_ok=True)
     DESTINO.write_text(json.dumps(catalogo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     por_grupo = {}

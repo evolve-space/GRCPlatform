@@ -1,0 +1,3 @@
+# El SHA-256 del XML del BOE forma parte de la versión del catálogo ENS:
+# Git no debe convertir sus finales de línea (core.autocrlf en Windows).
+backend/tests/fixtures/*.xml -text

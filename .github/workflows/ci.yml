@@ -137,3 +137,25 @@ jobs:
 
       - name: Construir la imagen de producción (nginx + frontend)
         run: docker compose -f docker-compose.prod.yml build nginx backend mcp
+
+  ens-catalog:
+    name: Catálogo ENS (verificación contra el BOE, sin red)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Solo biblioteca estándar: no hay que instalar nada. Usa el XML del BOE
+      # versionado en el repositorio, así que no depende de la red ni del BOE.
+      - name: Verificar el catálogo frente al XML del BOE versionado
+        run: python scripts/verify_ens_catalog.py --xml backend/tests/fixtures/boe_rd311_2022.xml --salida ens-verification-report
+
+      - name: Guardar el informe de verificación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ens-verification-report
+          path: ens-verification-report/

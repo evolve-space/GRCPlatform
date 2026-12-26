@@ -42,3 +42,6 @@ backups/
 
 # Informes de fase internos (no destinados a publicarse)
 PHASE_GITHUB_READINESS_REPORT.md
+
+# Informe generado por scripts/verify_ens_catalog.py
+ens-verification-report/
