@@ -10,10 +10,22 @@ from sqlalchemy.orm import Session
 from app.api.deps import require_roles
 from app.core.audit import registrar_evento
 from app.core.database import get_db
-from app.core.ens import cargar_catalogo, declaracion_de_aplicabilidad, medidas_por_codigo, nombres_de_grupo
+from app.core.ens import (
+    cargar_catalogo,
+    declaracion_de_aplicabilidad,
+    medidas_por_codigo,
+    nombres_de_grupo,
+    version_del_catalogo,
+)
+from app.core.ens_interpretaciones import (
+    ESTADO_DE_IMPLEMENTACION,
+    EXCLUSION_JUSTIFICADA,
+    describir,
+    estado_de_cobertura,
+)
 from app.models.associations import control_requirements
 from app.models.control import Control, ControlStatus
-from app.models.ens import EnsMeasureExclusion, InformationSystem
+from app.models.ens import EnsApplicabilityStatement, EnsMeasureExclusion, InformationSystem
 from app.models.framework import Framework, FrameworkStatus, Requirement
 from app.models.user import User, UserRole
 from app.schemas.ens import (
@@ -109,7 +121,12 @@ def _auditar(
 def get_catalog(_: User = Depends(require_roles(*_ROLES_LECTURA))) -> dict[str, Any]:
     """Catálogo de las 73 medidas del Anexo II (sin el texto de requisitos)."""
     catalogo = cargar_catalogo()
-    return {"source": catalogo["source"], "groups": catalogo["groups"], "measures": catalogo["measures"]}
+    return {
+        "catalog_version": catalogo["catalog_version"],
+        "source": catalogo["source"],
+        "groups": catalogo["groups"],
+        "measures": catalogo["measures"],
+    }
 
 
 @router.get("/catalog/{code}", response_model=EnsMeasureDetail)
@@ -335,15 +352,8 @@ def _cobertura_por_medida(db: Session, organization_id: uuid.UUID) -> dict[str, 
 
     cobertura = {}
     for codigo in medidas_por_codigo():
-        vinculados = [e for e in estados.get(codigo, []) if e != ControlStatus.NOT_APPLICABLE]
-        if not vinculados:
-            cobertura[codigo] = MeasureCoverage(controls=0, status="without_control")
-        elif all(e == ControlStatus.IMPLEMENTED for e in vinculados):
-            cobertura[codigo] = MeasureCoverage(controls=len(vinculados), status="implemented")
-        elif any(e in (ControlStatus.IMPLEMENTED, ControlStatus.PARTIALLY_IMPLEMENTED) for e in vinculados):
-            cobertura[codigo] = MeasureCoverage(controls=len(vinculados), status="partially_implemented")
-        else:
-            cobertura[codigo] = MeasureCoverage(controls=len(vinculados), status="not_implemented")
+        controles, estado = estado_de_cobertura(estados.get(codigo, []))
+        cobertura[codigo] = MeasureCoverage(controls=controles, status=estado)
     return cobertura
 
 
@@ -367,6 +377,9 @@ def _construir_dda(db: Session, sistema: InformationSystem) -> DdaResponse:
             estado = "excluded"
         else:
             estado = "applicable"
+        criterios = list(fila["interpretations"])
+        if estado == "excluded":
+            criterios.append(EXCLUSION_JUSTIFICADA.id)
         medidas.append(
             DdaMeasure(
                 code=codigo,
@@ -381,6 +394,7 @@ def _construir_dda(db: Session, sistema: InformationSystem) -> DdaResponse:
                 reinforcements=fila["reinforcements"],
                 reinforcement_choices=fila["reinforcement_choices"],
                 driving_dimensions=fila["driving_dimensions"],
+                interpretations=criterios,
                 exclusion=ExclusionRead.model_validate(exclusiones[codigo]) if estado == "excluded" else None,
                 coverage=cobertura[codigo] if cobertura is not None and estado == "applicable" else None,
             )
@@ -403,11 +417,16 @@ def _construir_dda(db: Session, sistema: InformationSystem) -> DdaResponse:
         not_implemented=conteo["not_implemented"],
         without_control=conteo["without_control"],
     )
+    criterios_usados = {i for m in medidas for i in m.interpretations}
+    if cobertura is not None:
+        criterios_usados.add(ESTADO_DE_IMPLEMENTACION.id)
     return DdaResponse(
         system=InformationSystemRead.model_validate(sistema),
         category=categoria,
         framework_imported=cobertura is not None,
         generated_at=datetime.now(timezone.utc),
+        catalog=version_del_catalogo(),
+        interpretations=describir(criterios_usados),
         summary=resumen,
         measures=medidas,
     )
@@ -443,7 +462,7 @@ def export_applicability_csv(
     salida = io.StringIO()
     escritor = csv.writer(salida, delimiter=";", lineterminator="\r\n")
     escritor.writerow(
-        ["Código", "Medida", "Grupo", "Aplicabilidad", "Refuerzos exigidos", "Motivo o justificación", "Controles vinculados", "Implementación"]
+        ["Código", "Medida", "Grupo", "Aplicabilidad", "Refuerzos exigidos", "Motivo o justificación", "Controles vinculados", "Implementación", "Criterio propio aplicado", "Versión del catálogo"]
     )
     for m in dda.measures:
         refuerzos = ", ".join(m.reinforcements)
@@ -465,6 +484,8 @@ def export_applicability_csv(
                 motivo,
                 m.coverage.controls if m.coverage else "",
                 _ETIQUETAS_ESTADO[m.coverage.status] if m.coverage else "",
+                ", ".join(m.interpretations),
+                dda.catalog.version,
             ]
         )
 
@@ -477,7 +498,20 @@ def export_applicability_csv(
         entity_type="information_system",
         entity_id=sistema.id,
         ip_address=_ip(request),
-        details={"format": "csv"},
+        details={"format": "csv", "catalog_version": dda.catalog.version},
+    )
+    db.add(
+        EnsApplicabilityStatement(
+            organization_id=current_user.organization_id,
+            system_id=sistema.id,
+            system_code=sistema.code,
+            generated_by_id=current_user.id,
+            format="csv",
+            category=dda.category.value,
+            levels={d: n.value if n else None for d, n in sistema.levels.items()},
+            catalog_version=dda.catalog.version,
+            catalog_xml_sha256=dda.catalog.xml_sha256,
+        )
     )
     db.commit()
     return Response(

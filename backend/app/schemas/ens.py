@@ -114,6 +114,7 @@ class EnsGroup(BaseModel):
 
 
 class EnsCatalog(BaseModel):
+    catalog_version: str
     source: dict[str, str]
     groups: list[EnsGroup]
     measures: list[EnsMeasureSummary]
@@ -147,6 +148,23 @@ class MeasureCoverage(BaseModel):
     status: str
 
 
+class CatalogVersion(BaseModel):
+    version: str
+    source: str
+    boe_id: str
+    boe_updated: str
+    xml_sha256: str
+
+
+class Interpretation(BaseModel):
+    id: str
+    title: str
+    rule: str
+    justification: str
+    source: str
+    pendiente_validar_ccn_stic: bool
+
+
 class DdaMeasure(BaseModel):
     code: str
     name: str
@@ -160,6 +178,7 @@ class DdaMeasure(BaseModel):
     reinforcements: list[str]
     reinforcement_choices: list[list[str]]
     driving_dimensions: list[str]
+    interpretations: list[str]
     exclusion: ExclusionRead | None
     coverage: MeasureCoverage | None
 
@@ -181,5 +200,7 @@ class DdaResponse(BaseModel):
     category: EnsCategory
     framework_imported: bool
     generated_at: datetime
+    catalog: CatalogVersion
+    interpretations: list[Interpretation]
     summary: DdaSummary
     measures: list[DdaMeasure]

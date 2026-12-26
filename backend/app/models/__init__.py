@@ -19,7 +19,13 @@ from app.models.associations import (
 )
 from app.models.audit_log import AuditLog
 from app.models.control import Control, ControlFrequency, ControlStatus
-from app.models.ens import EnsCategory, EnsLevel, EnsMeasureExclusion, InformationSystem
+from app.models.ens import (
+    EnsApplicabilityStatement,
+    EnsCategory,
+    EnsLevel,
+    EnsMeasureExclusion,
+    InformationSystem,
+)
 from app.models.evidence import Evidence, EvidenceStatus
 from app.models.finding import Finding, FindingSource, FindingStatus, FindingType
 from app.models.framework import Framework, FrameworkMapping, FrameworkStatus, Requirement
@@ -81,6 +87,7 @@ __all__ = [
     "vendor_findings",
     "IntegrationToken",
     "InformationSystem",
+    "EnsApplicabilityStatement",
     "EnsMeasureExclusion",
     "EnsLevel",
     "EnsCategory",

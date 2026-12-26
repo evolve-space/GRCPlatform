@@ -189,3 +189,16 @@ def test_un_sistema_con_una_sola_dimension_deja_sin_aplicar_las_medidas_de_las_d
     assert len(no_relevantes) == 16
     assert {"op.pl.4", "op.cont.1", "op.exp.8"} <= no_relevantes
     assert "mp.com.2" not in no_relevantes  # medida por confidencialidad
+
+
+@pytest.mark.parametrize(
+    ("niveles", "criterios"),
+    [
+        (_niveles(C=HIGH, D=LOW), ["INT-01"]),  # niveles distintos: decide el criterio propio
+        (_niveles(C=HIGH, D=HIGH), []),  # mismo nivel: no hay nada que decidir
+        (_niveles(I=HIGH), ["INT-02"]),  # ninguna dimensión de la medida está valorada
+    ],
+)
+def test_la_medida_declara_el_criterio_propio_usado(niveles, criterios):
+    medida = {**medidas_por_codigo()["mp.info.6"], "dimensions": ["C", "D"], "applies_by": "dimensions"}
+    assert aplicabilidad_de_medida(medida, niveles, EnsCategory.HIGH)["interpretations"] == criterios

@@ -2,18 +2,16 @@
 categorización de sistemas y aplicabilidad.
 
 El catálogo (`app/data/ens_rd311_2022.json`) se genera a partir del texto
-oficial del BOE con `scripts/generar_catalogo_ens.py`. Aquí solo se aplica la
-lógica del Anexo I (categoría de seguridad) y del Anexo II (qué medidas y
-refuerzos corresponden a cada nivel o categoría).
-
-Regla de aplicabilidad que se aplica (Anexo II, apartado 2.4):
+oficial del BOE con `scripts/generar_catalogo_ens.py` (datos oficiales,
+``source="boe"``). Aquí solo se aplica la lógica del Anexo I (categoría de
+seguridad) y del Anexo II (qué medidas y refuerzos corresponden a cada nivel o
+categoría).
 
 * Medidas por **categoría** (criterio "Categoría"): se toma la columna
   BÁSICA, MEDIA o ALTA según la categoría del sistema.
-* Medidas por **dimensión** (criterio "C", "I T A", ...): solo se consideran
-  las dimensiones de la medida que son relevantes en el sistema (tienen
-  nivel). Si ninguna lo es, la medida no se aplica. Si lo son varias, se toma
-  la columna del nivel más alto entre ellas.
+* Medidas por **dimensión** (criterio "C", "I T A", ...): la elección de
+  columna usa criterios propios, que viven aparte en
+  `app/core/ens_interpretaciones.py` (``source="interpretacion"``).
 
 Es un criterio de selección, no una auditoría: las guías CCN-STIC (804, 808)
 precisan los casos particulares y pueden fijar perfiles de cumplimiento
@@ -25,6 +23,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from app.core.ens_interpretaciones import columna_por_dimension
 from app.models.ens import DIMENSIONES_ENS, EnsCategory, EnsLevel
 
 RUTA_CATALOGO = Path(__file__).resolve().parent.parent / "data" / "ens_rd311_2022.json"
@@ -46,6 +45,19 @@ _NIVEL_A_CATEGORIA = {
 def cargar_catalogo() -> dict[str, Any]:
     with RUTA_CATALOGO.open(encoding="utf-8") as archivo:
         return json.load(archivo)
+
+
+def version_del_catalogo() -> dict[str, str]:
+    """Versión del catálogo y huella del XML del BOE del que se generó."""
+    catalogo = cargar_catalogo()
+    fuente = catalogo["source"]
+    return {
+        "version": catalogo["catalog_version"],
+        "source": fuente["type"],
+        "boe_id": fuente["id"],
+        "boe_updated": fuente["boe_updated"],
+        "xml_sha256": fuente["xml_sha256"],
+    }
 
 
 @lru_cache(maxsize=1)
@@ -77,24 +89,26 @@ def aplicabilidad_de_medida(
     Devuelve ``applies`` (bool), los refuerzos exigidos, los grupos de
     refuerzos entre los que se puede elegir, el nivel de columna utilizado y,
     si no aplica, el motivo (``not_applicable_by_level`` o
-    ``dimension_not_relevant``).
+    ``dimension_not_relevant``). ``interpretations`` lista los criterios propios
+    que han decidido el resultado (vacía si sale directamente del BOE).
     """
+    criterios: list[str] = []
+    dimensiones_relevantes: list[str] = []
+    columna: str | None
     if medida["applies_by"] == "category":
         columna = _CATEGORIA_A_COLUMNA[categoria]
-        dimensiones_relevantes: list[str] = []
     else:
-        dimensiones_relevantes = [d for d in medida["dimensions"] if niveles.get(d) is not None]
-        if not dimensiones_relevantes:
-            return {
-                "applies": False,
-                "reason": "dimension_not_relevant",
-                "level_column": None,
-                "reinforcements": [],
-                "reinforcement_choices": [],
-                "driving_dimensions": [],
-            }
-        valores = [n for n in (niveles.get(d) for d in dimensiones_relevantes) if n is not None]
-        columna = max(valores, key=_ORDEN_NIVEL.__getitem__).value
+        columna, dimensiones_relevantes, criterios = columna_por_dimension(medida["dimensions"], niveles)
+    if columna is None:
+        return {
+            "applies": False,
+            "reason": "dimension_not_relevant",
+            "level_column": None,
+            "reinforcements": [],
+            "reinforcement_choices": [],
+            "driving_dimensions": [],
+            "interpretations": criterios,
+        }
 
     celda = medida["levels"][columna]
     return {
@@ -104,6 +118,7 @@ def aplicabilidad_de_medida(
         "reinforcements": list(celda["reinforcements"]),
         "reinforcement_choices": [list(g) for g in celda["reinforcement_choices"]],
         "driving_dimensions": dimensiones_relevantes,
+        "interpretations": criterios,
     }
 
 
@@ -136,4 +151,5 @@ __all__ = [
     "declaracion_de_aplicabilidad",
     "medidas_por_codigo",
     "nombres_de_grupo",
+    "version_del_catalogo",
 ]

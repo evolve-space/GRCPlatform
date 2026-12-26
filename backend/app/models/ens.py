@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, Enum, ForeignKey, String, Text, UniqueConstraint, Uuid, func
+from sqlalchemy import JSON, Date, DateTime, Enum, ForeignKey, String, Text, UniqueConstraint, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -103,3 +103,30 @@ class EnsMeasureExclusion(Base):
         Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class EnsApplicabilityStatement(Base):
+    """Constancia de una Declaración de Aplicabilidad generada como documento:
+    con qué versión del catálogo (y de qué XML del BOE) se calculó, para qué
+    sistema y niveles, quién la generó y cuándo. Sobrevive al borrado del
+    sistema, por eso copia su código."""
+
+    __tablename__ = "ens_applicability_statements"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    organization_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    system_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("information_systems.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    system_code: Mapped[str] = mapped_column(String(50), nullable=False)
+    generated_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    generated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    format: Mapped[str] = mapped_column(String(10), nullable=False)
+    category: Mapped[str] = mapped_column(String(10), nullable=False)
+    levels: Mapped[dict] = mapped_column(JSON, nullable=False)
+    catalog_version: Mapped[str] = mapped_column(String(20), nullable=False)
+    catalog_xml_sha256: Mapped[str] = mapped_column(String(64), nullable=False)

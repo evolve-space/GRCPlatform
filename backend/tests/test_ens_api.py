@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.models.audit_log import AuditLog
 from app.models.control import Control, ControlFrequency, ControlStatus
+from app.models.ens import EnsApplicabilityStatement
 from app.models.framework import Framework, FrameworkStatus, Requirement
 from app.models.organization import Organization
 from app.models.user import User
@@ -501,3 +502,76 @@ def test_el_csv_muestra_los_refuerzos_a_elegir(client: TestClient, grc_manager_o
 def test_el_csv_exige_autenticacion(client: TestClient, grc_manager_org_a: User):
     sistema = _sistema(client, grc_manager_org_a)
     assert client.get(f"{BASE}/systems/{sistema['id']}/applicability.csv").status_code == 401
+
+
+# ---------------------------------------------------------------- versión del catálogo (B4)
+
+
+def test_la_declaracion_indica_la_version_del_catalogo(client: TestClient, grc_manager_org_a: User):
+    sistema = _sistema(client, grc_manager_org_a)
+    dda = _dda(client, grc_manager_org_a, sistema["id"])
+    catalogo = client.get(f"{BASE}/catalog", headers=auth_headers(grc_manager_org_a)).json()
+    assert dda["catalog"]["version"] == catalogo["catalog_version"] == "1.0.0"
+    assert dda["catalog"]["source"] == "boe"
+    assert dda["catalog"]["xml_sha256"] == catalogo["source"]["xml_sha256"]
+    assert len(dda["catalog"]["xml_sha256"]) == 64
+
+
+def test_exportar_deja_constancia_con_la_version_del_catalogo(
+    client: TestClient, db_session: Session, grc_manager_org_a: User
+):
+    sistema = _sistema(client, grc_manager_org_a)
+    respuesta = client.get(f"{BASE}/systems/{sistema['id']}/applicability.csv", headers=auth_headers(grc_manager_org_a))
+    filas = _leer_csv(respuesta)
+    assert filas[0][-1] == "Versión del catálogo"
+    assert {f[-1] for f in filas[1:]} == {"1.0.0"}
+
+    constancia = db_session.query(EnsApplicabilityStatement).one()
+    assert constancia.organization_id == grc_manager_org_a.organization_id
+    assert constancia.generated_by_id == grc_manager_org_a.id
+    assert str(constancia.system_id) == sistema["id"]
+    assert (constancia.system_code, constancia.format, constancia.category) == ("SIS-001", "csv", "medium")
+    assert constancia.levels == {"C": "medium", "I": "medium", "T": None, "A": None, "D": "low"}
+    assert constancia.catalog_version == "1.0.0"
+    assert len(constancia.catalog_xml_sha256) == 64
+
+
+def test_consultar_la_declaracion_en_pantalla_no_deja_constancia(
+    client: TestClient, db_session: Session, grc_manager_org_a: User
+):
+    sistema = _sistema(client, grc_manager_org_a)
+    _dda(client, grc_manager_org_a, sistema["id"])
+    assert db_session.query(EnsApplicabilityStatement).count() == 0
+
+
+def test_la_constancia_sobrevive_al_borrado_del_sistema(
+    client: TestClient, db_session: Session, grc_manager_org_a: User
+):
+    sistema = _sistema(client, grc_manager_org_a)
+    headers = auth_headers(grc_manager_org_a)
+    client.get(f"{BASE}/systems/{sistema['id']}/applicability.csv", headers=headers)
+    assert client.delete(f"{BASE}/systems/{sistema['id']}", headers=headers).status_code == 204
+    db_session.expire_all()
+    constancia = db_session.query(EnsApplicabilityStatement).one()
+    assert constancia.system_id is None and constancia.system_code == "SIS-001"
+
+
+# ---------------------------------------------------------------- criterios propios (B3)
+
+
+def test_la_declaracion_marca_los_criterios_propios_que_usa(client: TestClient, grc_manager_org_a: User):
+    sistema = _sistema(client, grc_manager_org_a)  # C medio, I medio, D bajo; T y A sin valorar
+    client.put(
+        f"{BASE}/systems/{sistema['id']}/exclusions/mp.sw.1",
+        json={"justification": "Producto cerrado sin desarrollo."},
+        headers=auth_headers(grc_manager_org_a),
+    )
+    dda = _dda(client, grc_manager_org_a, sistema["id"])
+    assert _medida(dda, "org.1")["interpretations"] == []  # por categoría: sale directa del BOE
+    assert "INT-04" in _medida(dda, "mp.sw.1")["interpretations"]
+    usados = {i["id"] for i in dda["interpretations"]}
+    assert usados == {i for m in dda["measures"] for i in m["interpretations"]}  # sin marco no hay INT-03
+    assert all(i["source"] == "interpretacion" and i["pendiente_validar_ccn_stic"] for i in dda["interpretations"])
+
+    client.post(f"{BASE}/framework/import", headers=auth_headers(grc_manager_org_a))
+    assert "INT-03" in {i["id"] for i in _dda(client, grc_manager_org_a, sistema["id"])["interpretations"]}
