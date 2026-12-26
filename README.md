@@ -368,7 +368,7 @@ Internet
 - **PostgreSQL no está expuesto públicamente.**
 - **El backend no está expuesto públicamente** — solo alcanzable desde Nginx.
 - **El servidor MCP no arranca por defecto** y, si se activa, no publica
-  ningún puerto — es un servicio interno, igual que el backend.
+  ningún puerto: es un servicio interno, igual que el backend.
 - Nginx es el único punto de entrada público, con redirección automática
   de HTTP a HTTPS.
 

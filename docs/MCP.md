@@ -55,8 +55,8 @@ Cualquier otro valor de `MCP_TRANSPORT` detiene el arranque. En HTTP el servidor
 |---|---|---|---|
 | `MCP_TRANSPORT` | ambos | `stdio` | `stdio` o `streamable-http`. |
 | `GRC_API_BASE_URL` | ambos | `http://localhost:8000` | Base de la REST API. En Docker: `http://backend:8000`. |
-| `GRC_MCP_TOKEN` | `stdio` (obligatoria) | — | Secreto de la credencial de integración (`grc_...`). En HTTP se ignora. |
-| `MCP_HTTP_TOKEN_SHA256` | HTTP (obligatoria) | — | Hashes SHA-256 de los tokens admitidos, separados por comas. Sin ninguno válido el servidor no arranca. |
+| `GRC_MCP_TOKEN` | `stdio` (obligatoria) | ninguno | Secreto de la credencial de integración (`grc_...`). En HTTP se ignora. |
+| `MCP_HTTP_TOKEN_SHA256` | HTTP (obligatoria) | ninguno | Hashes SHA-256 de los tokens admitidos, separados por comas. Sin ninguno válido el servidor no arranca. |
 | `MCP_HTTP_HOST` | HTTP | `127.0.0.1` | Interfaz de escucha. |
 | `MCP_HTTP_PORT` | HTTP | `8001` | Puerto de escucha. |
 

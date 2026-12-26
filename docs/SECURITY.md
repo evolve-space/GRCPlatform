@@ -360,7 +360,7 @@ Implementado en `app/models/integration_token.py`, `app/api/deps.py`
   endpoints que necesita el servidor MCP, no a los ~150 de la API.
 - **Auditoría centralizada y garantizada**: `require_access()` registra un
   evento `mcp_tool_call` por cada petición autenticada con API key, con
-  `integration_token_id` — no depende de que cada endpoint recuerde auditar.
+  `integration_token_id`; no depende de que cada endpoint recuerde auditar.
   El servidor MCP añade un `mcp_tool_execution` por herramienta, con usuario,
   parámetros depurados y resultado. `AuditLogRead` distingue explícitamente actor humano
   (`actor`) de actor de integración (`integration_actor`).
