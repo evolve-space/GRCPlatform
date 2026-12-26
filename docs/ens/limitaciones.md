@@ -30,6 +30,10 @@ categoría ALTA puede figurar como «Implementada» sin sus refuerzos.
 Propuesta: importar los refuerzos exigidos como requisitos hijos (`Requirement.parent_requirement_id`)
 y contar una medida como completa solo si lo están la base y sus refuerzos exigidos.
 
+**Decisión (diciembre de 2026):** no se implementa estado propio para los 133 refuerzos; queda como
+limitación documentada. Pendiente para la Fase 4: el informe de brechas (gap) debe listar los refuerzos
+aplicables a la categoría del sistema con la etiqueta «pendiente de evaluar».
+
 ## 3. No hay medidas compensatorias
 
 El artículo 28.3 del RD 311/2022 permite reemplazar medidas del Anexo II por otras compensatorias que
