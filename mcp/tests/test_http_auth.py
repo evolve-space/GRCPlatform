@@ -136,6 +136,26 @@ def test_token_de_otra_organizacion_no_admitido_es_401(api: ApiSimulada):
     assert api.claves_recibidas == []
 
 
+@pytest.mark.parametrize(
+    ("base_url", "cabeceras", "estado"),
+    [("http://atacante.example", {}, 421), ("http://127.0.0.1:8001", {"Origin": "http://atacante.example"}, 403)],
+)
+def test_escuchando_en_local_se_rechazan_host_y_origin_ajenos(
+    api: ApiSimulada, base_url: str, cabeceras: dict, estado: int
+):
+    settings = _settings(TOKEN_A)
+    app = crear_app_http(
+        construir_servidor(GRCApiClient(settings, transport=httpx.MockTransport(api))), settings
+    )
+    with TestClient(app, base_url=base_url) as cliente:
+        respuesta = cliente.post(
+            "/mcp",
+            headers=_CABECERAS | {"Authorization": f"Bearer {TOKEN_A}"} | cabeceras,
+            json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+        )
+    assert respuesta.status_code == estado
+
+
 def test_no_se_puede_publicar_sin_hashes():
     with pytest.raises(ValueError):
         ExigirBearer(lambda scope, receive, send: None, ())  # type: ignore[arg-type,return-value]
