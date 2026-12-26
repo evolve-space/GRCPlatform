@@ -111,6 +111,18 @@ class GRCApiClient:
         result: dict[str, Any] = response.json()
         return result
 
+    # --- Auditoría ---
+
+    async def record_tool_execution(
+        self, *, tool: str, parameters: dict[str, Any], outcome: str, status_code: int | None
+    ) -> None:
+        response = await self._client.post(
+            "/api/v1/mcp/tool-executions",
+            json={"tool": tool, "parameters": parameters, "outcome": outcome, "status_code": status_code},
+        )
+        if response.status_code >= 400:
+            raise _extraer_error(response)
+
     # --- Riesgos ---
 
     async def list_risks(

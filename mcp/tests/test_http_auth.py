@@ -118,6 +118,15 @@ def test_el_token_de_una_organizacion_no_accede_a_datos_de_otra(servidor: TestCl
     assert "Riesgo de A" not in json.dumps(resultado)
 
 
+def test_en_http_la_auditoria_se_atribuye_a_quien_hace_la_llamada(servidor: TestClient, api: ApiSimulada):
+    _tool(servidor, "list_risks", {}, token=TOKEN_B)
+    _tool(servidor, "list_risks", {}, token=TOKEN_A)
+    assert [(a["clave"], a["tool"], a["outcome"]) for a in api.auditorias] == [
+        (TOKEN_B, "list_risks", "ok"),
+        (TOKEN_A, "list_risks", "ok"),
+    ]
+
+
 def test_token_de_otra_organizacion_no_admitido_es_401(api: ApiSimulada):
     settings = _settings(TOKEN_A)
     cliente_api = GRCApiClient(settings, transport=httpx.MockTransport(api))

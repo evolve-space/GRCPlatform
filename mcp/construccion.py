@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from mcp.server import MCPServer
 from starlette.types import ASGIApp
 
+from auditoria import crear_auditoria
 from client import GRCApiClient
 from config import McpSettings
 from http_auth import ExigirBearer, propagar_token
@@ -33,7 +34,8 @@ def construir_servidor(client: GRCApiClient) -> MCPServer:
             "multi-tenant; nunca accede directamente a PostgreSQL."
         ),
         lifespan=_lifespan,
-        middleware=[propagar_token],
+        # El orden importa: primero se fija el token y con él se audita.
+        middleware=[propagar_token, crear_auditoria(client)],
     )
     register_all_tools(mcp, client)
     return mcp
