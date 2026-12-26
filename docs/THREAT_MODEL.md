@@ -73,6 +73,39 @@
 | "Prompt/tool abuse": un modelo de lenguaje mal instruido invoca `create_risk` repetidamente o con datos basura | `create_risk` | Rate limiting por credencial (120/60s); validación de tipos/enum en el esquema de la herramienta y, de forma independiente, en la REST API | El contenido semántico de un riesgo creado por un LLM no se valida por "sensatez" (p. ej. un `title` sin sentido) — es responsabilidad de quien opera el cliente MCP, documentado en `docs/MCP.md` |
 | Servidor MCP comprometido | Contenedor `grcplatform-mcp` | No tiene ninguna credencial de PostgreSQL ni el driver instalado (verificado: `docker exec mcp env`, `pip list`); solo hereda los scopes de la credencial que usa | Un compromiso del contenedor MCP filtraría como mucho el `GRC_MCP_TOKEN` configurado — impacto acotado a los scopes de esa credencial, revocable en segundos |
 
+### Revisión de seguridad del servidor MCP (diciembre de 2026)
+
+Revisión posterior a la tabla anterior. **Corrige** el «ninguno conocido» de esa tabla. Hallazgos
+abiertos: ninguno se ha corregido todavía.
+
+| Id | Severidad | Hallazgo | Cómo se comprobó | Mitigación propuesta |
+|---|---|---|---|---|
+| MCP-01 | **Alta** (crítica si se publica) | El transporte `streamable-http` no autentica al cliente: quien llegue al puerto usa la API key del servidor, incluido `create_risk`. `docker-compose.yml` publica el 8001 en todas las interfaces | Prueba: `initialize` y `tools/list` sin credenciales devuelven 200 y las 14 herramientas | Publicar solo en `127.0.0.1`; exigir un token propio del MCP antes de exponerlo; no incluirlo en la demo pública |
+| MCP-02 | Media | No se validan `Host` ni `Origin` (riesgo de *DNS rebinding* desde el navegador de quien lo ejecute en local) | Misma prueba con `Host` y `Origin` ajenos: 200 | Activar la protección de transporte del SDK con listas de `Host` y `Origin` permitidos |
+| MCP-03 | Media | Inyección de instrucciones: títulos, descripciones y nombres de archivo escritos por usuarios llegan tal cual al modelo, que además tiene una herramienta de escritura | Revisión de código | Token de solo lectura por defecto; `create_risk` desactivada salvo opción explícita; advertir en las descripciones que el contenido son datos, no instrucciones; confirmación humana en el cliente |
+| MCP-04 | Media | Se entregan al cliente (y a su proveedor de IA) metadatos de evidencias de cualquier clasificación, incluidas las restringidas | Revisión de código | Filtrar o resumir por clasificación en las respuestas a integraciones |
+| MCP-05 | Baja | Los identificadores no se validan: `risk_id="../evidence/<id>"` cambia de endpoint. Los scopes se siguen aplicando, pero la herramienta que el usuario aprueba no es la que se ejecuta | Prueba: `httpx` normaliza la ruta a `/api/v1/evidence/<id>` | Validar como UUID antes de construir la URL |
+| MCP-06 | Baja | La auditoría registra scope, método y ruta, pero no los parámetros ni la persona que pidió la acción; la IP es la del contenedor MCP | Revisión de código | Registrar nombre de herramienta y parámetros no sensibles; credencial por persona |
+| MCP-07 | Baja (disponibilidad) | El límite por IP (30/min) se aplica antes que el de credencial (120/min) y todo el MCP sale de una IP; `search_grc` consume 5 peticiones | Revisión de código | Limitar por IP solo los intentos fallidos |
+
+Lo que sí está bien: sin acceso a PostgreSQL, scopes comprobados por endpoint, aislamiento por
+organización resuelto en el backend, secretos fuera de las respuestas y sin contenido de archivos.
+
+### Revisión de la subida de evidencias (diciembre de 2026)
+
+| Id | Severidad | Hallazgo | Cómo se comprobó | Mitigación propuesta |
+|---|---|---|---|---|
+| EVD-01 | Media | `.docx` y `.xlsx` solo comprueban la firma ZIP: se acepta cualquier ZIP (con ejecutables dentro) y libros con macros, que otros usuarios descargan | Prueba con ficheros sintéticos | Verificar la estructura OOXML, rechazar `vbaProject.bin`, antivirus (ClamAV) |
+| EVD-02 | Media | Sin antivirus; se aceptan PDF con JavaScript | Prueba | ClamAV en un contenedor aparte, con cuarentena |
+| EVD-03 | Media | Vincular y desvincular evidencias con controles, riesgos, activos y requisitos no queda en la auditoría | Revisión de las 8 rutas | Registrar un evento en cada una |
+| EVD-04 | Baja | El archivo se lee entero en memoria antes de comprobar el tamaño; Nginx limita a 25 MB en producción, el backend directo no | Revisión de código | Leer por bloques y cortar al superar el máximo |
+| EVD-05 | Baja | Sin cuota por organización ni límite de frecuencia de subida | Revisión de código | Cuota y límite por usuario |
+| EVD-06 | Baja | Los archivos se guardan sin cifrar; la integridad solo se comprueba a petición | Revisión de código | Cifrado del volumen y verificación periódica |
+| EVD-07 | Baja | La lista de firmas peligrosas solo mira el inicio: un `.txt` con `<script>` tras un salto de línea pasa. Lo mitigan la descarga como adjunto y `nosniff` | Prueba | Mantener esas cabeceras; no previsualizar en línea |
+
+Controles correctos: nombre físico generado por el servidor, comprobación de ruta, descarga como
+adjunto con `nosniff`, SHA-256 y aislamiento por organización.
+
 ## 7. Infraestructura
 
 | Amenaza | Superficie | Control implementado | Riesgo residual |

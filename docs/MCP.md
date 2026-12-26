@@ -128,6 +128,24 @@ propia REST API **vuelve a validar todo de forma independiente** (doble capa
 deliberada): un UUID mal formado o una página fuera de rango responden `422`
 aunque el esquema MCP ya los describa como tales.
 
+## ENS: cobertura actual y propuesta
+
+**Ninguna de las 14 herramientas cubre hoy el ENS** de forma específica. `get_compliance_summary`
+incluye el marco «ENS» (si se ha importado) como un marco más, pero no conoce sistemas, categorías ni
+la Declaración de Aplicabilidad.
+
+Propuesta **no implementada**, toda de solo lectura:
+
+| Herramienta | Qué devolvería | Base |
+|---|---|---|
+| `list_ens_systems(category)` | Sistemas con sus niveles y categoría | `GET /ens/systems` |
+| `get_ens_applicability(system_id, status)` | Declaración de Aplicabilidad resumida, con versión del catálogo y criterios propios | `GET /ens/systems/{id}/applicability` |
+| `list_ens_gaps(system_id)` | Medidas aplicables que no constan como implementadas | Filtro de la anterior |
+| `generate_ens_gap_report(system_id)` | Informe de brechas en Markdown, con las limitaciones del cálculo | Composición en el backend |
+
+Necesita: un scope nuevo `ens:read`, que las lecturas del ENS admitan API key (hoy solo JWT),
+validar los UUID y **resolver antes MCP-01**.
+
 ## Ejemplos de uso (flujos reales, no simulados)
 
 Preguntas en lenguaje natural y la herramienta MCP que las resuelve, contra
@@ -180,11 +198,11 @@ curl -i -X POST http://localhost:8001/mcp \
   independiente, la propia REST API.
 - Aislamiento multi-tenant idéntico al de un usuario humano (404, nunca 403,
   ante un recurso de otra organización).
-- Rate limiting: **no implementado en esta fase.** No se ha añadido ninguna
-  protección simulada; queda documentado como trabajo futuro (ver
-  `docs/SECURITY.md`, sección "Pendiente"), previsiblemente a nivel de
-  API key en `require_access()` una vez haya un caso de uso real que lo
-  requiera (ninguna integración de producción activa todavía).
+- Rate limiting en la REST API: 30 peticiones/minuto por IP y 120 por credencial (como todo el
+  servidor MCP sale de una IP, en la práctica rige el primero).
+- **El endpoint HTTP del servidor MCP no autentica a quien se conecta.** No lo expongas fuera de tu
+  máquina. Ver los hallazgos MCP-01 a MCP-07 en
+  [THREAT_MODEL.md](THREAT_MODEL.md#revisión-de-seguridad-del-servidor-mcp-diciembre-de-2026).
 
 ## Limitaciones conocidas
 
