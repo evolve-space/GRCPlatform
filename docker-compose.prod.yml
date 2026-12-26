@@ -72,11 +72,15 @@ services:
 
   mcp:
     build: ./mcp
+    # No arranca por defecto: añadir `--profile mcp-http` (ver docs/MCP.md).
+    profiles: ["mcp-http"]
     restart: unless-stopped
     environment:
       GRC_API_BASE_URL: http://backend:8000
-      GRC_MCP_TOKEN: ${GRC_MCP_TOKEN}
       MCP_TRANSPORT: streamable-http
+      MCP_HTTP_TOKEN_SHA256: ${MCP_HTTP_TOKEN_SHA256:-}
+      # Solo alcanzable por la red interna de Docker: no publica puertos.
+      MCP_HTTP_HOST: 0.0.0.0
       MCP_HTTP_PORT: 8001
     depends_on:
       backend:

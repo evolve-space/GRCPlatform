@@ -59,18 +59,25 @@ services:
       - ./frontend:/app
       - /app/node_modules
 
+  # Transporte HTTP del servidor MCP. No arranca con `docker compose up`: hay que
+  # pedirlo con `--profile mcp-http` (ver docs/MCP.md). Para Claude Desktop en
+  # local se usa stdio, que no necesita este servicio.
   mcp:
     build: ./mcp
     container_name: grcplatform-mcp
+    profiles: ["mcp-http"]
     restart: unless-stopped
     environment:
       GRC_API_BASE_URL: http://backend:8000
-      # Sin valor por defecto a propósito: credencial de integración real (ver .env.example).
-      GRC_MCP_TOKEN: ${GRC_MCP_TOKEN}
-      MCP_TRANSPORT: ${MCP_TRANSPORT:-streamable-http}
-      MCP_HTTP_PORT: ${MCP_HTTP_PORT:-8001}
+      MCP_TRANSPORT: streamable-http
+      # Hashes de los tokens admitidos. Sin ellos el servidor no arranca.
+      MCP_HTTP_TOKEN_SHA256: ${MCP_HTTP_TOKEN_SHA256:-}
+      # Dentro del contenedor hay que escuchar en todas las interfaces; lo que
+      # limita el acceso es que el puerto se publica solo en 127.0.0.1.
+      MCP_HTTP_HOST: 0.0.0.0
+      MCP_HTTP_PORT: 8001
     ports:
-      - "${MCP_PORT:-8001}:8001"
+      - "127.0.0.1:${MCP_PORT:-8001}:8001"
     depends_on:
       backend:
         condition: service_healthy

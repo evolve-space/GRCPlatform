@@ -58,4 +58,4 @@ def test_config_solo_expone_credenciales_de_la_rest_api_no_de_postgres():
     from config import McpSettings
 
     campos = set(McpSettings.__dataclass_fields__.keys())
-    assert campos == {"api_base_url", "api_token", "transport", "http_port"}
+    assert campos == {"api_base_url", "api_token", "transport", "http_port", "http_host", "http_token_hashes"}

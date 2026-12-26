@@ -19,11 +19,28 @@ SDK oficial ``mcp`` (PyPI) del que depende ``server.py``.
 
 from __future__ import annotations
 
+from collections.abc import Generator
+from contextvars import ContextVar
 from typing import Any, Self
 
 import httpx
 
 from config import McpSettings
+
+# Token del cliente de la petición HTTP en curso. En stdio queda vacío y se usa
+# la credencial configurada en el servidor.
+token_de_la_peticion: ContextVar[str | None] = ContextVar("token_de_la_peticion", default=None)
+
+
+class _ApiKeyPorPeticion(httpx.Auth):
+    def __init__(self, token_fijo: str):
+        self._token_fijo = token_fijo
+
+    def auth_flow(self, request: httpx.Request) -> Generator[httpx.Request, httpx.Response, None]:
+        token = token_de_la_peticion.get() or self._token_fijo
+        if token:
+            request.headers["X-API-Key"] = token
+        yield request
 
 
 class GRCApiError(Exception):
@@ -65,7 +82,7 @@ class GRCApiClient:
         # `base_url`.
         self._client = httpx.AsyncClient(
             base_url=settings.api_base_url,
-            headers={"X-API-Key": settings.api_token},
+            auth=_ApiKeyPorPeticion(settings.api_token),
             timeout=15.0,
             transport=transport,
         )
