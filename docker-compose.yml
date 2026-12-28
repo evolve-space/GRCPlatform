@@ -31,6 +31,8 @@ services:
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
       EVIDENCE_STORAGE_PATH: ${EVIDENCE_STORAGE_PATH:-storage/evidence}
       MAX_EVIDENCE_FILE_SIZE_MB: ${MAX_EVIDENCE_FILE_SIZE_MB:-20}
+      CLAMAV_HOST: ${CLAMAV_HOST:-}
+      EVIDENCE_REQUIRE_ANTIVIRUS: ${EVIDENCE_REQUIRE_ANTIVIRUS:-false}
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     depends_on:
@@ -58,6 +60,15 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+
+  # Antivirus para las evidencias. Opcional: `--profile antivirus` y CLAMAV_HOST=clamav
+  # (ver docs/SECURITY.md). Necesita entre 1,5 y 3 GB de memoria.
+  clamav:
+    image: clamav/clamav:1.4
+    profiles: ["antivirus"]
+    restart: unless-stopped
+    volumes:
+      - clamav_data:/var/lib/clamav
 
   # Transporte HTTP del servidor MCP. No arranca con `docker compose up`: hay que
   # pedirlo con `--profile mcp-http` (ver docs/MCP.md). Para Claude Desktop en
@@ -92,3 +103,4 @@ services:
 
 volumes:
   postgres_data:
+  clamav_data:

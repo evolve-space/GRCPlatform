@@ -31,6 +31,13 @@ class Settings(BaseSettings):
     EVIDENCE_STORAGE_PATH: str = "storage/evidence"
     MAX_EVIDENCE_FILE_SIZE_MB: int = 20
 
+    # Antivirus (ClamAV) para las evidencias. Sin host no se analiza. Si es
+    # obligatorio (por defecto, en producción) y no hay host, no se admiten subidas.
+    CLAMAV_HOST: str = ""
+    CLAMAV_PORT: int = 3310
+    CLAMAV_TIMEOUT_SECONDS: int = 60
+    EVIDENCE_REQUIRE_ANTIVIRUS: bool | None = None
+
     # MFA: bloqueo persistente por usuario, intentos por desafío y caducidades.
     MFA_LOCKOUT_MAX_FAILURES: int = 5
     MFA_LOCKOUT_MINUTES: int = 15
@@ -47,6 +54,12 @@ class Settings(BaseSettings):
     @property
     def max_evidence_file_size_bytes(self) -> int:
         return self.MAX_EVIDENCE_FILE_SIZE_MB * 1024 * 1024
+
+    @property
+    def antivirus_obligatorio(self) -> bool:
+        if self.EVIDENCE_REQUIRE_ANTIVIRUS is None:
+            return self.is_production
+        return self.EVIDENCE_REQUIRE_ANTIVIRUS
 
     @property
     def is_production(self) -> bool:

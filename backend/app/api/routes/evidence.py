@@ -1,4 +1,5 @@
 import hashlib
+import logging
 import uuid
 from datetime import date, timedelta
 from urllib.parse import quote
@@ -10,6 +11,7 @@ from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from app.api.deps import Actor, require_access, require_roles
+from app.core.antivirus import AntivirusNoDisponible, buscar_amenaza
 from app.core.audit import registrar_evento
 from app.core.config import settings
 from app.core.database import get_db
@@ -34,6 +36,7 @@ from app.schemas.evidence import (
 )
 
 router = APIRouter()
+logger = logging.getLogger("grcplatform")
 
 _ROLES_LECTURA = (UserRole.ADMIN, UserRole.GRC_MANAGER, UserRole.ANALYST, UserRole.VIEWER)
 _ROLES_ESCRITURA = (UserRole.ADMIN, UserRole.GRC_MANAGER, UserRole.ANALYST)
@@ -80,6 +83,29 @@ def _construir_detalle(evidencia: Evidence) -> EvidenceDetailRead:
     )
 
 
+async def _analizar_o_rechazar(contenido: bytes) -> None:
+    try:
+        amenaza = await run_in_threadpool(
+            buscar_amenaza,
+            contenido,
+            host=settings.CLAMAV_HOST,
+            puerto=settings.CLAMAV_PORT,
+            espera=settings.CLAMAV_TIMEOUT_SECONDS,
+        )
+    except AntivirusNoDisponible as exc:
+        logger.error("No se pudo analizar una evidencia con el antivirus: %s", exc)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="No se ha podido analizar el archivo con el antivirus. Inténtalo de nuevo más tarde.",
+        ) from None
+    if amenaza is not None:
+        logger.warning("El antivirus ha rechazado una evidencia: %s", amenaza)
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="El antivirus ha detectado una amenaza en el archivo. No se ha guardado.",
+        )
+
+
 @router.post("", response_model=EvidenceRead, status_code=status.HTTP_201_CREATED)
 async def upload_evidence(
     request: Request,
@@ -93,6 +119,11 @@ async def upload_evidence(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles(*_ROLES_ESCRITURA)),
 ) -> Evidence:
+    if settings.antivirus_obligatorio and not settings.CLAMAV_HOST:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="La subida de evidencias está desactivada: este servidor no tiene antivirus configurado.",
+        )
     try:
         metadata = EvidenceMetadata(
             name=name,
@@ -120,6 +151,9 @@ async def upload_evidence(
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from None
+
+    if settings.CLAMAV_HOST:
+        await _analizar_o_rechazar(contenido)
 
     sha256_hex = hashlib.sha256(contenido).hexdigest()
     storage_key = storage_service.generar_storage_key(current_user.organization_id, extension)

@@ -57,6 +57,10 @@ services:
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
       EVIDENCE_STORAGE_PATH: storage/evidence
       MAX_EVIDENCE_FILE_SIZE_MB: ${MAX_EVIDENCE_FILE_SIZE_MB:-20}
+      # En producción no se admiten evidencias sin antivirus: añadir
+      # `--profile antivirus` y CLAMAV_HOST=clamav en .env.prod.
+      CLAMAV_HOST: ${CLAMAV_HOST:-}
+      EVIDENCE_REQUIRE_ANTIVIRUS: "true"
     depends_on:
       postgres:
         condition: service_healthy
@@ -69,6 +73,15 @@ services:
     volumes:
       - evidence_storage:/app/storage/evidence
     # Sin "ports": solo accesible desde nginx (mismo network de Docker).
+
+  # Antivirus para las evidencias. Opcional: `--profile antivirus` y CLAMAV_HOST=clamav
+  # (ver docs/SECURITY.md). Necesita entre 1,5 y 3 GB de memoria.
+  clamav:
+    image: clamav/clamav:1.4
+    profiles: ["antivirus"]
+    restart: unless-stopped
+    volumes:
+      - clamav_data:/var/lib/clamav
 
   mcp:
     build: ./mcp
@@ -115,5 +128,6 @@ services:
 
 volumes:
   postgres_data:
+  clamav_data:
   evidence_storage:
   certbot_webroot:
