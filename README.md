@@ -182,6 +182,10 @@ Claude → MCP Server → HTTP → REST API → Autorización/RBAC → PostgreSQ
 Por defecto usa `stdio`. El transporte HTTP hay que activarlo y exige un token por cliente; cada
 llamada queda en el registro de auditoría con su usuario.
 
+**Decisión de diseño.** El servidor MCP queda fuera del arranque normal de Docker Compose y se usa
+por `stdio`. Para uso remoto, el transporte HTTP solo puede ir **detrás de Nginx con TLS y nunca
+expuesto directamente**. Esa configuración de Nginx no está incluida en el proyecto.
+
 **El servidor MCP nunca accede directamente a PostgreSQL.** Ver
 [docs/MCP.md](docs/MCP.md) y [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

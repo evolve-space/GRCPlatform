@@ -88,6 +88,11 @@ de estado indica qué se ha corregido después.
 | MCP-06 | Baja | La auditoría registra scope, método y ruta, pero no los parámetros ni la persona que pidió la acción; la IP es la del contenedor MCP | Revisión de código | Registrar nombre de herramienta y parámetros no sensibles; credencial por persona | **Corregido** (`7c47392`, `0ef8241`): evento por herramienta con usuario, parámetros depurados y resultado |
 | MCP-07 | Baja (disponibilidad) | El límite por IP (30/min) se aplica antes que el de credencial (120/min) y todo el MCP sale de una IP; `search_grc` consume 5 peticiones | Revisión de código | Limitar por IP solo los intentos fallidos | Abierto. Auditar tiene su propio cupo por IP, pero cuenta para el límite por credencial |
 
+**Decisión de diseño (diciembre de 2026).** El servidor MCP queda fuera del arranque normal de Docker
+Compose y se usa por `stdio`. Para uso remoto, HTTP solo detrás de Nginx con TLS, nunca expuesto
+directamente. El proyecto no incluye esa configuración: mientras no exista, no hay uso remoto
+soportado.
+
 Riesgos residuales tras la corrección de MCP-01:
 
 - El transporte HTTP no cifra: usarlo fuera de la propia máquina exige TLS por delante.
