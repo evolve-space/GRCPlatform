@@ -77,7 +77,8 @@ bytes" (no solo la extensión declarada), lista negra de firmas de
 ejecutables/scripts, límite de tamaño, nombre físico generado siempre por
 el servidor (nunca el nombre subido por el usuario), y comprobación de
 que la ruta resuelta nunca sale del directorio de almacenamiento (path
-traversal). El contenido nunca se sirve como estático — siempre pasa por
+traversal). Además se rechaza el contenido activo (macros, JavaScript en
+PDF) y, en producción, todo pasa por el antivirus ClamAV. El contenido nunca se sirve como estático — siempre pasa por
 un endpoint autenticado.
 
 **¿Por qué SHA-256 para la integridad de evidencias?**
@@ -198,7 +199,7 @@ en GitHub Actions de verdad, y añadir autenticación multifactor — el resto
 de controles de seguridad ya están implementados y verificados.
 
 **¿Qué mejorarías en una v2?**
-Rate limiting por usuario JWT (no solo por IP), un motor de antivirus real
-para las evidencias subidas, automatización de backups con cron/systemd,
+Rate limiting por usuario JWT (no solo por IP), cuarentena y reanálisis de las
+evidencias ya subidas, automatización de backups con cron/systemd,
 y probablemente SSO/OIDC si el proyecto fuera a usarse por varias
 organizaciones con su propio proveedor de identidad.

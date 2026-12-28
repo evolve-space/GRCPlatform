@@ -39,7 +39,7 @@ Evidence Vault almacena archivos subidos por cada organización cliente
 (políticas, certificados, capturas de pantalla, informes de auditoría,
 etc.). GRCPlatform **no inspecciona el contenido** de esos archivos más
 allá de las comprobaciones de seguridad de la subida (tipo, magic bytes,
-tamaño — ver `docs/SECURITY.md`): no hay ningún análisis de contenido, ni
+tamaño, contenido activo y antivirus local; ver `docs/SECURITY.md`): no hay ningún otro análisis, ni
 extracción de texto, ni envío a un servicio externo. Las evidencias
 clasificadas como `confidential` o `restricted` **nunca se envían a ningún
 servicio externo de ningún tipo** — clasificación y tratamiento son

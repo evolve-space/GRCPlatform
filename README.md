@@ -155,7 +155,7 @@ Autenticación JWT + bcrypt con verificación en dos pasos opcional (TOTP), RBAC
 verificado (un recurso ajeno responde `404`, nunca `403`), API keys de
 integración con scopes de mínimo privilegio y expiración/revocación, rate
 limiting (login y API keys), validación de entrada en dos capas,
-protección de archivos subidos (lista blanca, magic bytes, SHA-256),
+protección de archivos subidos (lista blanca, contenido activo, antivirus, SHA-256),
 cabeceras de seguridad HTTP, configuración de producción validada al
 arrancar, contenedores no-root, y separación de servicios (frontend,
 backend, MCP, base de datos). Detalle completo en
@@ -263,7 +263,7 @@ infraestructura pública real. No se presenta como "100% seguro" ni como
 **Limitaciones conocidas**, sin rodeos:
 
 - MFA (TOTP) opcional por usuario: no existe una política que lo exija por rol u organización, ni soporte de WebAuthn/passkeys.
-- Sin motor de antivirus/antimalware real sobre archivos subidos.
+- El antivirus de evidencias (ClamAV) hay que activarlo; en producción, sin él no se admiten subidas.
 - Rate limiting por IP/credencial, no todavía por usuario JWT autenticado.
 - Sin automatización periódica de backups (el procedimiento manual está
   documentado y probado de extremo a extremo).
@@ -473,7 +473,6 @@ sin mockear la lógica de negocio.
 No implementado en esta fase — posibles evoluciones futuras:
 
 - MFA obligatorio por política (rol u organización) y WebAuthn/passkeys.
-- Motor de antivirus/antimalware real para Evidence Vault.
 - Rate limiting por usuario JWT autenticado.
 - Automatización periódica de backups (cron/systemd timer).
 - HTTPS público verificado con Let's Encrypt y un dominio real.

@@ -56,7 +56,7 @@
 
 | Amenaza | Superficie | Control implementado | Riesgo residual |
 |---|---|---|---|
-| Subida de malware/ejecutable | `POST /evidence` | Lista blanca de extensiones, comprobación de magic bytes, lista negra de firmas peligrosas (`MZ`, ELF, `#!`, `<script`, `<?php`) | **Sin motor antivirus/antimalware real** — declarado explícitamente, ver `docs/SECURITY.md` |
+| Subida de malware/ejecutable | `POST /evidence` | Lista blanca de extensiones, comprobación de magic bytes, lista negra de firmas peligrosas (`MZ`, ELF, `#!`, `<script`, `<?php`) | Revisión de contenido activo y antivirus ClamAV (obligatorio en producción). Riesgo residual: un antivirus no detecta todo |
 | Path traversal en el nombre de archivo | Subida/descarga | Nombre físico generado siempre por el servidor (`{organization_id}/{uuid4}.{ext}`); `sanear_nombre_original` descarta cualquier componente de ruta; `_resolver_ruta` rechaza cualquier resultado fuera del directorio base | Ninguno conocido |
 | Acceso no autorizado a un archivo de otra organización | Descarga | Mismo patrón multi-tenant que el resto de la API; `404` si no pertenece a la organización del actor | Ninguno conocido |
 | Manipulación silenciosa de un archivo ya almacenado | Almacenamiento en disco | SHA-256 calculado al subir y comparado bajo demanda (`/integrity`) | Ninguno automático: la comprobación es bajo demanda, no continua/programada — mejora futura razonable |
@@ -107,15 +107,15 @@ organización resuelto en el backend, secretos fuera de las respuestas y sin con
 
 ### Revisión de la subida de evidencias (diciembre de 2026)
 
-| Id | Severidad | Hallazgo | Cómo se comprobó | Mitigación propuesta |
-|---|---|---|---|---|
-| EVD-01 | Media | `.docx` y `.xlsx` solo comprueban la firma ZIP: se acepta cualquier ZIP (con ejecutables dentro) y libros con macros, que otros usuarios descargan | Prueba con ficheros sintéticos | Verificar la estructura OOXML, rechazar `vbaProject.bin`, antivirus (ClamAV) |
-| EVD-02 | Media | Sin antivirus; se aceptan PDF con JavaScript | Prueba | ClamAV en un contenedor aparte, con cuarentena |
-| EVD-03 | Media | Vincular y desvincular evidencias con controles, riesgos, activos y requisitos no queda en la auditoría | Revisión de las 8 rutas | Registrar un evento en cada una |
-| EVD-04 | Baja | El archivo se lee entero en memoria antes de comprobar el tamaño; Nginx limita a 25 MB en producción, el backend directo no | Revisión de código | Leer por bloques y cortar al superar el máximo |
-| EVD-05 | Baja | Sin cuota por organización ni límite de frecuencia de subida | Revisión de código | Cuota y límite por usuario |
-| EVD-06 | Baja | Los archivos se guardan sin cifrar; la integridad solo se comprueba a petición | Revisión de código | Cifrado del volumen y verificación periódica |
-| EVD-07 | Baja | La lista de firmas peligrosas solo mira el inicio: un `.txt` con `<script>` tras un salto de línea pasa. Lo mitigan la descarga como adjunto y `nosniff` | Prueba | Mantener esas cabeceras; no previsualizar en línea |
+| Id | Severidad | Hallazgo | Cómo se comprobó | Mitigación propuesta | Estado |
+|---|---|---|---|---|---|
+| EVD-01 | Media | `.docx` y `.xlsx` solo comprueban la firma ZIP: se acepta cualquier ZIP (con ejecutables dentro) y libros con macros, que otros usuarios descargan | Prueba con ficheros sintéticos | Verificar la estructura OOXML, rechazar `vbaProject.bin`, antivirus (ClamAV) | **Corregido** (`a67030a`): se valida la estructura y se rechaza el contenido activo |
+| EVD-02 | Media | Sin antivirus; se aceptan PDF con JavaScript | Prueba | ClamAV en un contenedor aparte, con cuarentena | **Corregido** (`91ffde9`, `a67030a`): ClamAV, obligatorio en producción, y PDF sin JavaScript. Sin cuarentena: lo detectado no se guarda |
+| EVD-03 | Media | Vincular y desvincular evidencias con controles, riesgos, activos y requisitos no queda en la auditoría | Revisión de las 8 rutas | Registrar un evento en cada una | Abierto |
+| EVD-04 | Baja | El archivo se lee entero en memoria antes de comprobar el tamaño; Nginx limita a 25 MB en producción, el backend directo no | Revisión de código | Leer por bloques y cortar al superar el máximo | Abierto |
+| EVD-05 | Baja | Sin cuota por organización ni límite de frecuencia de subida | Revisión de código | Cuota y límite por usuario | Abierto |
+| EVD-06 | Baja | Los archivos se guardan sin cifrar; la integridad solo se comprueba a petición | Revisión de código | Cifrado del volumen y verificación periódica | Abierto |
+| EVD-07 | Baja | La lista de firmas peligrosas solo mira el inicio: un `.txt` con `<script>` tras un salto de línea pasa. Lo mitigan la descarga como adjunto y `nosniff` | Prueba | Mantener esas cabeceras; no previsualizar en línea | Abierto |
 
 Controles correctos: nombre físico generado por el servidor, comprobación de ruta, descarga como
 adjunto con `nosniff`, SHA-256 y aislamiento por organización.
@@ -135,7 +135,7 @@ adjunto con `nosniff`, SHA-256 y aislamiento por organización.
 
 - MFA opcional (TOTP), no obligatorio por política; sin WebAuthn/passkeys.
 - `localStorage` para el JWT (XSS residual si se introdujera uno en el futuro).
-- Sin antivirus/antimalware real sobre Evidence Vault.
+- El antivirus de las evidencias es opcional fuera de producción y no detecta todo.
 - Rate limiting por IP, no por usuario autenticado con JWT (bajo impacto: ya tiene acceso legítimo).
 - Sin automatización de backups periódicos (procedimiento manual documentado y probado).
 - HTTPS preparado y verificado funcionalmente, pero no contra un dominio/certificado público reales.

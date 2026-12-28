@@ -136,9 +136,8 @@ original."
 
 ## 13. Limitaciones (30s)
 
-"Soy explícito con lo que falta: no hay autenticación multifactor, no hay
-un antivirus real sobre los archivos subidos, el rate limiting es por IP y
-no todavía por usuario, y el despliegue en HTTPS lo he verificado
+"Soy explícito con lo que falta: el segundo factor es opcional, el rate
+limiting es por IP y no todavía por usuario, y el despliegue en HTTPS lo he verificado
 funcionalmente con un certificado de prueba, pero no todavía contra un
 dominio público real. Prefiero decir esto claramente a presentar el
 proyecto como algo que no es."

@@ -177,12 +177,16 @@ Implementado en `app/core/storage.py` (almacenamiento) y
   archivo del disco, recalcula el hash y compara, devolviendo `ok`,
   `mismatch` (el archivo cambió respecto al hash guardado) o `not_found`
   (el archivo ya no está en el almacenamiento).
-- **No hay integración de antivirus/antimalware real en esta fase.** Las
-  comprobaciones anteriores son una primera barrera razonable (lista blanca +
-  magic bytes + lista negra de firmas), no un reemplazo de un escáner real.
-  El diseño (una única función `determinar_tipo_seguro`, una única clase de
-  almacenamiento) deja preparado el punto de extensión para añadirlo más
-  adelante sin reescribir la lógica de Evidence.
+- **Contenido activo** (`app/core/contenido_activo.py`): un DOCX o XLSX debe tener la estructura de su
+  tipo y no llevar macros, ActiveX, objetos OLE, ejecutables incrustados ni plantillas externas; un PDF no
+  puede llevar JavaScript, acciones de ejecución ni formularios XFA, ni estar cifrado. Lo que no se puede
+  analizar se rechaza.
+- **Antivirus ClamAV** (`app/core/antivirus.py`): con `CLAMAV_HOST` cada subida se analiza antes de
+  guardarse; si el análisis falla, no se admite (`503`). En producción es obligatorio
+  (`EVIDENCE_REQUIRE_ANTIVIRUS`): sin antivirus configurado, la subida queda desactivada. Se activa con
+  `docker compose --profile antivirus up -d` y `CLAMAV_HOST=clamav`; necesita entre 1,5 y 3 GB de
+  memoria. El análisis es local; `freshclam` descarga las firmas de Internet.
+- Los ficheros subidos antes de estos controles **no se han vuelto a analizar**.
 - **Clasificación y datos sensibles**: la clasificación de una evidencia
   (`public/internal/confidential/restricted`, el mismo enum que Activos)
   determina cómo debe tratarse el documento. Las evidencias `confidential` y
@@ -515,7 +519,7 @@ verificado en un entorno real · **[P]** pendiente · **[NA]** no aplica.
 | Errores sin traza/SQL/secretos | [V] |
 | Sin secretos en logs ni en Git | [V] |
 | Hardening de subida de archivos (extensión, magic bytes, tamaño) | [V] |
-| Antivirus/antimalware real sobre archivos subidos | [P] |
+| Antivirus ClamAV sobre archivos subidos (opcional en desarrollo, obligatorio en producción) | [V] |
 | Path traversal en Evidence Vault | [V] |
 | SSRF | [NA] — no existe ninguna funcionalidad donde una entrada de usuario se convierta en una petición HTTP saliente (ver `docs/THREAT_MODEL.md`) |
 | MCP aislado de PostgreSQL | [V] |
@@ -534,7 +538,6 @@ verificado en un entorno real · **[P]** pendiente · **[NA]** no aplica.
 ## Pendiente (fases posteriores)
 
 - MFA obligatorio por política (por rol u organización) y soporte de WebAuthn/passkeys. El MFA TOTP opcional ya está implementado.
-- Integración real de antivirus/antimalware para archivos subidos.
 - Rate limiting también para usuarios JWT autenticados (no solo login/API key).
 - Automatización periódica de backups (cron/systemd timer) — el
   procedimiento manual ya está documentado y probado.

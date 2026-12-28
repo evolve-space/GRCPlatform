@@ -69,5 +69,4 @@
 - Ejecutar el pipeline de CI/CD en GitHub Actions real y sustituir el badge de CI por el dinámico.
 - Automatizar backups periódicos (cron/systemd timer).
 - MFA obligatorio por política (el MFA TOTP opcional ya está implementado).
-- Motor de antivirus/antimalware real sobre Evidence Vault.
 - Rate limiting por usuario JWT autenticado.
