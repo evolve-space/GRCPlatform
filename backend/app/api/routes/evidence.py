@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from urllib.parse import quote
 
 from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, Query, Request, Response, UploadFile, status
+from fastapi.concurrency import run_in_threadpool
 from pydantic import ValidationError
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
@@ -111,8 +112,9 @@ async def upload_evidence(
 
     try:
         nombre_saneado = sanear_nombre_original(file.filename or "")
-        mime_type, extension = determinar_tipo_seguro(
-            nombre_saneado, contenido, settings.max_evidence_file_size_bytes
+        # En un hilo aparte: analizar PDF y ZIP consume CPU.
+        mime_type, extension = await run_in_threadpool(
+            determinar_tipo_seguro, nombre_saneado, contenido, settings.max_evidence_file_size_bytes
         )
     except ArchivoInvalido as exc:
         raise HTTPException(

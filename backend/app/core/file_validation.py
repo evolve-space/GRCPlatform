@@ -1,13 +1,14 @@
 """Validación de archivos subidos como evidencia.
 
-Objetivo: una primera barrera de seguridad razonable para una plataforma GRC,
-no un antivirus. Se aplica una lista blanca de tipos permitidos, una
-comprobación de "magic bytes" para los formatos binarios, y una lista negra
-de firmas de archivos ejecutables/script aplicada a cualquier subida,
-independientemente del tipo declarado por el cliente.
+Lista blanca de tipos permitidos, comprobación de "magic bytes" para los
+formatos binarios, lista negra de firmas de ejecutables/script para cualquier
+subida y revisión de contenido activo en PDF, DOCX y XLSX
+(``app.core.contenido_activo``). El antivirus es un paso aparte.
 """
 
 from pathlib import PurePosixPath
+
+from app.core.contenido_activo import ContenidoNoPermitido, validar_ooxml, validar_pdf
 
 # extensión -> tipos MIME válidos para esa extensión.
 TIPOS_PERMITIDOS: dict[str, tuple[str, ...]] = {
@@ -94,6 +95,13 @@ def determinar_tipo_seguro(
                 "El contenido del archivo no coincide con su extensión (posible manipulación)."
             )
         mime_type = next(mime for mime in tipos_validos if mime in _FIRMAS_POR_MIME)
+        try:
+            if extension == ".pdf":
+                validar_pdf(contenido)
+            elif extension in (".docx", ".xlsx"):
+                validar_ooxml(contenido, extension)
+        except ContenidoNoPermitido as exc:
+            raise ArchivoInvalido(str(exc)) from None
     else:
         # .csv/.txt: no existe una firma binaria fiable; se exige que decodifique como texto.
         try:
