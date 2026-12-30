@@ -8,6 +8,7 @@ histórico completo de migraciones de Alembic, ya que en los tests los
 modelos son la fuente de verdad del esquema.
 """
 
+# ruff: noqa: E402  (la URL de la base se redirige antes de importar el resto de la aplicación)
 import hashlib
 import shutil
 import tempfile
@@ -22,10 +23,23 @@ import uuid as uuid_module
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event, text
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import settings
+
+from .guardia_base_de_datos import exigir_base_de_pruebas
+
+TEST_DB_NAME = "grcplatform_test"
+
+# Se redirige la configuración ANTES de importar la aplicación: así también su
+# propio motor (el de /health, el seed o la CLI) apunta a la base de pruebas.
+settings.DATABASE_URL = (
+    make_url(settings.DATABASE_URL).set(database=TEST_DB_NAME).render_as_string(hide_password=False)
+)
+
 from app.core.database import Base, get_db
+from app.core.database import engine as motor_de_la_aplicacion
 from app.core.rate_limit import (
     limitador_api_key_por_ip,
     limitador_api_key_por_token,
@@ -49,21 +63,10 @@ from app.models.vendor import Vendor, VendorDueDiligenceStatus, VendorStatus
 
 settings.RECOVERY_CODE_BCRYPT_ROUNDS = 4  # bcrypt barato: la suite genera cientos de juegos de códigos
 
-TEST_DB_NAME = "grcplatform_test"
-
-
-def _admin_database_url() -> str:
-    base_url = settings.DATABASE_URL.rsplit("/", 1)[0]
-    return f"{base_url}/postgres"
-
-
-def _test_database_url() -> str:
-    base_url = settings.DATABASE_URL.rsplit("/", 1)[0]
-    return f"{base_url}/{TEST_DB_NAME}"
-
 
 def _ensure_test_database_exists() -> None:
-    admin_engine = create_engine(_admin_database_url(), isolation_level="AUTOCOMMIT")
+    admin_url = make_url(settings.DATABASE_URL).set(database="postgres")
+    admin_engine = create_engine(admin_url, isolation_level="AUTOCOMMIT")
     with admin_engine.connect() as connection:
         existe = connection.execute(
             text("SELECT 1 FROM pg_database WHERE datname = :nombre"),
@@ -74,14 +77,20 @@ def _ensure_test_database_exists() -> None:
     admin_engine.dispose()
 
 
+# Antes de conectar: ni la suite ni la aplicación pueden apuntar a otra base.
+# El motor de la aplicación sería otro si algo la hubiera importado antes.
+exigir_base_de_pruebas(settings.DATABASE_URL)
+exigir_base_de_pruebas(motor_de_la_aplicacion.url)
+
 _ensure_test_database_exists()
 
-engine = create_engine(_test_database_url())
+engine = create_engine(settings.DATABASE_URL)
 TestingSessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
 @pytest.fixture(scope="session", autouse=True)
 def _setup_database() -> Generator[None, None, None]:
+    exigir_base_de_pruebas(engine.url)  # aquí se crean y se borran tablas
     Base.metadata.create_all(bind=engine)
     yield
     Base.metadata.drop_all(bind=engine)
