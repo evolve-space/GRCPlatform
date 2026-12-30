@@ -93,6 +93,13 @@ Compose y se usa por `stdio`. Para uso remoto, HTTP solo detrás de Nginx con TL
 directamente. El proyecto no incluye esa configuración: mientras no exista, no hay uso remoto
 soportado.
 
+**Decisión de diseño (diciembre de 2026): evidencias reservadas.** Lo que devuelve una herramienta MCP
+llega a un proveedor de IA. Por eso las herramientas del ENS (todavía no implementadas) no enviarán el
+nombre, la descripción ni el nombre de fichero de las evidencias `confidential` o `restricted`: solo su
+clasificación y vigencia. El filtro irá en la API, para credenciales de integración, de modo que no se
+pueda saltar desde el cliente. `list_evidence`, `get_evidence` y `search_grc` siguen enviando esos datos:
+**MCP-04 continúa abierto** para ellas.
+
 Riesgos residuales tras la corrección de MCP-01:
 
 - El transporte HTTP no cifra: usarlo fuera de la propia máquina exige TLS por delante.

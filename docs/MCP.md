@@ -166,6 +166,11 @@ Propuesta **no implementada**, toda de solo lectura:
 Necesita: un scope nuevo `ens:read`, que las lecturas del ENS admitan API key (hoy solo JWT) y
 validar los UUID.
 
+**Evidencias reservadas (decisión de diseño, pendiente de implementar con estas herramientas).** De las
+evidencias `confidential` o `restricted` solo se enviarán la clasificación y la vigencia, nunca el
+nombre, la descripción ni el fichero, porque la respuesta llega a un proveedor de IA. La regla no se
+aplica todavía a `list_evidence`, `get_evidence` ni `search_grc` (hallazgo MCP-04, abierto).
+
 ## Ejemplos de uso (flujos reales, no simulados)
 
 Preguntas en lenguaje natural y la herramienta MCP que las resuelve, contra
